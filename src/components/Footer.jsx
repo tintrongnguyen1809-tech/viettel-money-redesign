@@ -28,8 +28,8 @@ export default function Footer({ onDownload, initiallyExpanded = true }) {
           <div>
             <section><h2>Thông tin liên hệ</h2><ul><li><a href="tel:18009000">1800 9000</a> <small>(miễn phí)</small></li><li>Email</li></ul></section>
             <section><h2>Tải ứng dụng</h2><div className="store-buttons">
-              <Button onClick={onDownload}><img src="/figma/10-IconChPlay.png" alt="" />Google Play</Button>
-              <Button onClick={onDownload}><img src="/figma/10-IconAppStore.png" alt="" />App Store</Button>
+              <Button href="https://apps.apple.com/us/app/viettel-money/id1344204781" target="_blank" rel="noopener noreferrer"><img src="/figma/10-IconChPlay.png" alt="" />Google Play</Button>
+              <Button href="https://apps.apple.com/us/app/viettel-money/id1344204781" target="_blank" rel="noopener noreferrer"><img src="/figma/10-IconAppStore.png" alt="" />App Store</Button>
             </div></section>
           </div>
         </div>

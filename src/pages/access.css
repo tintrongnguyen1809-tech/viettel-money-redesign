@@ -16,10 +16,29 @@ dialog.download-modal { padding: 0; width: min(960px, calc(100% - 32px)); max-he
   .download-modal[open] .download-scan { animation: download-scan 2s linear infinite; }
   @keyframes download-scan { 0% { transform: translateY(-400%); animation-timing-function: ease-out; } 25%,100% { transform: translateY(0); } }
 }
-.login-board .field input:focus { outline: none; border-color: var(--color-border); caret-color: var(--color-text); }
-.login-board .field input[aria-invalid=true] { border-color: #d92d20; }
-#login-phone-error { display: flex; align-items: center; gap: 4px; margin-top: -14px; color: #d92d20; font: 300 12px/1.3 var(--font-body); }
-#login-phone-error img { width: 12px; height: 12px; }
+.access-field-wrap { display: grid; gap: 8px; }
+.access-field-heading { font-size: 14px; font-weight: 500; color: var(--color-text); }
+.register-form .access-field-heading { font-size: 16px; font-weight: 600; }
+.access-floating-field { position: relative; display: flex; flex-direction: column; justify-content: center; height: 56px; padding: 0 16px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); cursor: text; transition: border-color 0.16s ease; }
+.access-floating-field:focus-within { border: 2px solid var(--color-border); }
+.access-floating-field.has-error, .access-floating-field.has-error:focus-within { border: 2px solid #d92d20; }
+.access-floating-label { position: absolute; left: 16px; right: 48px; top: 50%; transform: translateY(-50%); font-size: 16px; font-weight: 400; color: var(--color-text-secondary); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: top 0.16s ease, transform 0.16s ease, font-size 0.16s ease, font-weight 0.16s ease; }
+.access-floating-field.is-floating .access-floating-label { top: 8px; transform: translateY(0); font-size: 12px; font-weight: 300; }
+.login-board .access-floating-field input,
+.login-board .access-floating-field input:focus,
+.login-board .access-floating-field input[aria-invalid=true] { width: 100%; height: 100%; min-height: 0; border: 0; border-radius: 0; padding: 20px 36px 4px 0; background: transparent; box-shadow: none; font-family: var(--font-body); font-size: 18px; font-weight: 500; line-height: 1.3; color: var(--color-text); caret-color: var(--color-text); outline: none; }
+.access-clear-btn, .access-eye-btn { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; color: var(--color-text); cursor: pointer; }
+.access-clear-btn img { width: 24px; height: 24px; }
+.access-error, #login-phone-error { display: flex; align-items: center; gap: 4px; margin-top: -12px; color: #d92d20; font: 300 12px/1.3 var(--font-body); }
+.access-error img, #login-phone-error img { width: 12px; height: 12px; }
+.login-mode-toggle { justify-self: center; font-size: 14px; font-weight: 500; color: var(--color-primary); padding: 4px 8px; }
+.register-info-note { display: flex; align-items: center; gap: 4px; margin-top: -10px; font-size: 12px; font-weight: 400; color: #246bce; }
+.register-info-note img { width: 12px; height: 12px; }
+.register-pw-hint { margin-top: -10px; font-size: 14px; font-weight: 400; color: var(--color-text-secondary); }
+.register-pw-hint.is-error { color: #d92d20; }
+.register-terms { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--color-text-secondary); cursor: pointer; }
+.register-terms input { width: 18px; height: 18px; accent-color: var(--color-primary); flex-shrink: 0; }
+.register-terms a { text-decoration: underline; }
 dialog.otp-dialog { width: min(577px,calc(100% - 32px)); padding: 32px; border-radius: 20px; }
 .otp-body { display: grid; justify-items: center; gap: 20px; text-align: center; color: var(--color-text-secondary); font: 500 14px/1.3 var(--font-body); }
 .otp-body h2 { font: 600 24px/34px var(--font-body); color: var(--color-text); }
@@ -58,8 +77,14 @@ dialog.otp-dialog { width: min(577px,calc(100% - 32px)); padding: 32px; border-r
 .login-board a { font-size: 14px; }
 .login-board form { display: grid; gap: 18px; width: min(100%,480px); align-self: center; }
 .login-board h1 { font-size: 36px; }
+.login-board .login-form-subtitle { font-size: 16px; font-weight: 400; }
+.login-board .login-switch-link, .login-board .login-switch-link .text-action { font-size: 14px; font-weight: 400; }
+.login-board .login-switch-link .text-action { font-weight: 500; }
+.login-board .register-switch-link, .login-board .register-switch-link .text-action { font-size: 16px; font-weight: 400; }
+.login-board .register-switch-link .text-action { font-weight: 600; }
 .login-board form p, .login-board > small, .login-brand p { color: var(--color-text-secondary); }
-.login-board .button { min-height: 52px; }
+.login-board > small { font-size: 14px; font-weight: 400; }
+.login-board .button { min-height: 60px; border-radius: 13px; font-size: 18px; font-weight: 500; }
 .login-board form p:last-child, .login-board > small, .login-or { text-align: center; }
 .login-or { display: flex; gap: 12px; align-items: center; font-size: 14px; color: var(--color-text-secondary); }
 .login-or::before, .login-or::after { content: ''; height: 1px; flex: 1; background: var(--color-border); }

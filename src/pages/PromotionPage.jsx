@@ -14,6 +14,7 @@ const promotionCards = [
     title: 'Nhận ngay 25.000đ khi mở tài khoản Tiền di động trên Viettel Money',
     date: '30/10/2026',
     image: '/figma/promotions/card1.png',
+    href: '/khuyen-mai/nhan-25k-tien-di-dong',
   },
   {
     title: 'Viettel Money x BOE: Chọn đúng gu, nhận ưu đãi đến 40%',
@@ -45,9 +46,9 @@ const promotionCards = [
 export default function PromotionPage({ onDemo }) {
   const [page, setPage] = useState(1)
 
-  function goHome(e) {
+  function navigateTo(e, target) {
     e.preventDefault()
-    history.pushState(null, '', '/')
+    history.pushState(null, '', target)
     window.dispatchEvent(new PopStateEvent('popstate'))
     window.scrollTo(0, 0)
   }
@@ -55,7 +56,7 @@ export default function PromotionPage({ onDemo }) {
   return (
     <main className="promo-page container">
       <nav className="promo-breadcrumb" aria-label="Breadcrumb">
-        <a href="/" onClick={goHome}>Trang chủ</a>
+        <a href="/" onClick={e => navigateTo(e, '/')}>Trang chủ</a>
         <span aria-hidden="true">/</span>
         <span>Khuyến mãi</span>
       </nav>
@@ -70,9 +71,9 @@ export default function PromotionPage({ onDemo }) {
           <span className="promo-eyebrow">{featuredPromotion.eyebrow}</span>
           <h2>{featuredPromotion.title}</h2>
           <time>{featuredPromotion.date}</time>
-          <Button onClick={onDemo}>Xem chi tiết</Button>
+          <Button href="/khuyen-mai/xe-buyt-mien-phi-tphcm" onClick={e => navigateTo(e, '/khuyen-mai/xe-buyt-mien-phi-tphcm')}>Xem chi tiết</Button>
         </div>
-        <a href="#featured-promo" className="promo-featured-media" onClick={e => { e.preventDefault(); onDemo() }}>
+        <a href="/khuyen-mai/xe-buyt-mien-phi-tphcm" className="promo-featured-media" onClick={e => navigateTo(e, '/khuyen-mai/xe-buyt-mien-phi-tphcm')}>
           <img src={featuredPromotion.image} alt={featuredPromotion.title} />
         </a>
       </section>
@@ -80,7 +81,7 @@ export default function PromotionPage({ onDemo }) {
       <section className="promo-grid" aria-label="Danh sách khuyến mãi">
         {promotionCards.map(card => (
           <article key={card.title} className="promo-card">
-            <button type="button" className="promo-card-btn" onClick={onDemo}>
+            <button type="button" className="promo-card-btn" onClick={e => (card.href ? navigateTo(e, card.href) : onDemo())}>
               <div className="promo-card-thumb">
                 <img src={card.image} alt={card.title} loading="lazy" />
               </div>

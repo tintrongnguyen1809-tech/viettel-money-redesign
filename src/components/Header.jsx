@@ -17,15 +17,25 @@ const dropdownRoutes = {
   'Dịch vụ — Mua data 4G/5G': '/dich-vu-vien-thong?tab=data',
   'Dịch vụ — Nạp tiền điện thoại': '/dich-vu-vien-thong?tab=topup',
   'Khuyến mãi — Khuyến mãi - Voucher': '/khuyen-mai',
+  'Khuyến mãi — Tin tức': '/tin-tuc',
   'Hỗ trợ — Câu hỏi thường gặp': '/cau-hoi-thuong-gap',
+  'Về VM — Giới thiệu về Viettel Money - Sản phẩm': '/gioi-thieu',
 }
 
-export default function Header({ onDownload, loginPage, telecomPage, promotionPage, faqPage, onLogout }) {
+export default function Header({ onDownload, loginPage, telecomPage, promotionPage, newsPage, faqPage, aboutPage, onLogout }) {
   const signedIn = isDemoSignedIn()
   const [openNav, setOpenNav] = useState(null)
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
-  const matches = navigation.filter(([label]) => label.toLowerCase().includes(query.trim().toLowerCase()))
+  const [searchHistory, setSearchHistory] = useState([
+    'Gói cước data 30 ngày',
+    'Thẻ game 20k',
+    'Thanh toán internet',
+  ])
+  const trimmedQuery = query.trim().toLowerCase()
+  const matches = trimmedQuery
+    ? navigation.filter(([label]) => label.toLowerCase().includes(trimmedQuery))
+    : []
 
   function navigateTo(e, target) {
     e.preventDefault()
@@ -44,8 +54,8 @@ export default function Header({ onDownload, loginPage, telecomPage, promotionPa
         <nav aria-label="Điều hướng chính">
           {navigation.map(([label, href], index) => {
             const isActive = index === 0
-              ? (!loginPage && !telecomPage && !promotionPage && !faqPage && location.pathname !== '/ho-tro')
-              : (telecomPage && index === 1) || (promotionPage && index === 2) || ((faqPage || location.pathname === '/ho-tro') && index === 3)
+              ? (!loginPage && !telecomPage && !promotionPage && !newsPage && !faqPage && !aboutPage && location.pathname !== '/ho-tro')
+              : (telecomPage && index === 1) || ((promotionPage || newsPage) && index === 2) || ((faqPage || location.pathname === '/ho-tro') && index === 3) || (aboutPage && index === 4)
             return (
               <div className="nav-dropdown-host" key={href} onMouseEnter={() => setOpenNav(index || null)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpenNav(null) }}>
                 {index === 0 ? (
@@ -78,12 +88,87 @@ export default function Header({ onDownload, loginPage, telecomPage, promotionPa
           </details> : <Button variant="outline" href="/dang-nhap" aria-current={loginPage ? 'page' : undefined}>Đăng nhập</Button>}
         </div>
         {searchOpen && (
-          <div className="header-search">
-            <Input label="Tìm kiếm" type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
-            <ul>
-              {matches.map(([label, href]) => <li key={href}><a href={'/' + href} onClick={() => setSearchOpen(false)}>{label}</a></li>)}
-            </ul>
-            {matches.length === 0 && <p>Không tìm thấy mục phù hợp.</p>}
+          <div className="header-search" role="dialog" aria-label="Tìm kiếm">
+            <div className="header-search-top">
+              <button
+                type="button"
+                className="header-search-close"
+                aria-label="Đóng tìm kiếm"
+                onClick={() => setSearchOpen(false)}
+              >
+                <img src="/figma/navigation/close-circle.svg" alt="" />
+              </button>
+            </div>
+            <form
+              className="header-search-input"
+              onSubmit={e => {
+                e.preventDefault()
+                const val = query.trim()
+                if (!val) return
+                setSearchHistory(prev => [val, ...prev.filter(item => item !== val)].slice(0, 5))
+              }}
+            >
+              <img src="/figma/navigation/search-normal.svg" alt="" />
+              <input
+                type="search"
+                placeholder="Tìm kiếm"
+                aria-label="Tìm kiếm"
+                value={query}
+                autoFocus
+                onChange={event => setQuery(event.target.value)}
+              />
+            </form>
+            {trimmedQuery ? (
+              <div className="header-search-results">
+                {matches.length > 0 ? (
+                  <ul>
+                    {matches.map(([label, href]) => (
+                      <li key={href}>
+                        <a href={'/' + href} onClick={() => setSearchOpen(false)}>{label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>Không tìm thấy mục phù hợp.</p>
+                )}
+              </div>
+            ) : (
+              <div className="header-search-history">
+                <div className="header-search-history-head">
+                  <strong>Lịch sử tìm kiếm</strong>
+                  {searchHistory.length > 0 && (
+                    <button type="button" onClick={() => setSearchHistory([])}>
+                      Xóa lịch sử
+                    </button>
+                  )}
+                </div>
+                {searchHistory.length > 0 ? (
+                  <div className="header-search-history-list">
+                    {searchHistory.map(item => (
+                      <div className="header-search-history-item" key={item}>
+                        <button
+                          type="button"
+                          className="header-search-history-label"
+                          onClick={() => setQuery(item)}
+                        >
+                          {item}
+                        </button>
+                        <button
+                          type="button"
+                          className="header-search-history-remove"
+                          aria-label={`Xóa "${item}"`}
+                          onClick={() => setSearchHistory(prev => prev.filter(x => x !== item))}
+                        >
+                          <img src="/figma/telecom/cross-circle.svg" alt="" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="header-search-empty">Chưa có lịch sử tìm kiếm.</p>
+                )}
+              </div>
+            )}
           </div>
         )}
       </div>

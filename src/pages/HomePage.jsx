@@ -12,7 +12,10 @@ import LoginSuccessPage from './LoginSuccessPage.jsx'
 import ProfilePage from './ProfilePage.jsx'
 import TelecomServicePage from './TelecomServicePage.jsx'
 import PromotionPage from './PromotionPage.jsx'
+import NewsPage from './NewsPage.jsx'
+import NewsDetailPage from './NewsDetailPage.jsx'
 import FaqPage from './FaqPage.jsx'
+import AboutPage from './AboutPage.jsx'
 import { signOutDemo } from '../demoSession.js'
 import './access.css'
 
@@ -147,8 +150,8 @@ function QuickServices({ onDownload, onDemo }) {
                 <img src={asset('2-QrViettelmoneyVn.svg')} alt="Mã QR Viettel Money" />
               </div>
               <div className="actions">
-                <Button variant="outline" onClick={onDownload}><img src={asset('2-IconAppStore.png')} alt="" /> App Store</Button>
-                <Button variant="outline" onClick={onDownload}><img src={asset('2-IconChPlay.png')} alt="" /> CH Play</Button>
+                <Button variant="outline" href="https://apps.apple.com/us/app/viettel-money/id1344204781" target="_blank" rel="noopener noreferrer"><img src={asset('2-IconAppStore.png')} alt="" /> App Store</Button>
+                <Button variant="outline" href="https://apps.apple.com/us/app/viettel-money/id1344204781" target="_blank" rel="noopener noreferrer"><img src={asset('2-IconChPlay.png')} alt="" /> CH Play</Button>
               </div>
             </aside>
           </div>
@@ -159,6 +162,8 @@ function QuickServices({ onDownload, onDemo }) {
 }
 
 function Benefits() {
+  const [active, setActive] = useState(null)
+  const tags = [['CHUYỂN TIỀN VÀ THANH TOÁN', 'NẠP/RÚT TIỀN', 'AN TOÀN BẢO MẬT'], ['KHUYẾN MÃI', 'QUẢN LÝ', 'VAY TIÊU DÙNG']]
   return (
     <section className="container content-section benefits" id="gioi-thieu">
       <h2>Viettel Money – Hệ sinh thái số tài chính toàn diện</h2>
@@ -166,10 +171,34 @@ function Benefits() {
       <div className="benefit-layout">
         {[benefits.slice(0, 3), benefits.slice(3)].map((column, index) => (
           <div className={`benefit-column benefit-column--${index + 1}`} key={column[0][0]}>
-            {column.map(([title, description], i) => <article key={title}><strong className="benefit-tag">{[['CHUYỂN TIỀN VÀ THANH TOÁN', 'NẠP/RÚT TIỀN', 'AN TOÀN BẢO MẬT'], ['KHUYẾN MÃI', 'QUẢN LÝ', 'VAY TIÊU DÙNG']][index][i]}</strong><h3>{title}</h3><p>{description}</p></article>)}
+            {column.map(([title, description], i) => {
+              const featureIndex = index * 3 + i
+              const isFocused = active === featureIndex
+              return (
+                <button
+                  type="button"
+                  key={title}
+                  className={`benefit-item ${isFocused ? 'is-focused' : ''}`}
+                  aria-pressed={isFocused}
+                  onClick={() => setActive(current => (current === featureIndex ? null : featureIndex))}
+                >
+                  {!isFocused && <strong className="benefit-tag">{tags[index][i]}</strong>}
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </button>
+              )
+            })}
           </div>
         ))}
-        <div className="benefit-phone"><div><img src={asset('3-Image17.png')} alt="Ứng dụng Viettel Money" loading="lazy" /></div></div>
+        <div className={`benefit-phone ${active !== null ? 'is-feature' : ''}`}>
+          <div>
+            <img
+              src={asset(active !== null ? `3-Feature${active}.png` : '3-Image17.png')}
+              alt={active !== null ? benefits[active][0] : 'Ứng dụng Viettel Money'}
+              loading="lazy"
+            />
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -204,10 +233,17 @@ function Products({ onDemo }) {
   )
 }
 
-function StorySection({ title, stories, imageGroup, filters = [], id, onDemo }) {
+function StorySection({ title, stories, imageGroup, filters = [], id, moreHref, cardLinks = {}, onDemo }) {
   const [filter, setFilter] = useState(filters[0])
   const visibleStories = stories.map((story, index) => ({ story, index }))
     .filter(({ story }) => filter === filters[0] || story[2] === filter)
+
+  function navigateTo(target, event) {
+    if (event) event.preventDefault()
+    history.pushState(null, '', target)
+    window.dispatchEvent(new PopStateEvent('popstate'))
+    window.scrollTo(0, 0)
+  }
 
   return (
     <section className={`container content-section ${filters.length ? 'promotions' : 'news'}`} id={id}>
@@ -218,14 +254,33 @@ function StorySection({ title, stories, imageGroup, filters = [], id, onDemo }) 
         </div>
       )}
       <div className="story-grid">
-        {visibleStories.map(({ story: [headline, date], index }) => (
-          <article className="story panel" key={headline}>
-            <img src={numberedAsset(`${imageGroup}-Thumbnail`, index, 'png')} alt="" loading="lazy" />
-            <div><p>{date}</p><h3>{headline}</h3></div>
-          </article>
-        ))}
+        {visibleStories.map(({ story: [headline, date], index }) => {
+          const target = cardLinks[index]
+          return (
+            <article
+              className={`story panel ${target ? 'story--clickable' : ''}`}
+              key={headline}
+              role={target ? 'link' : undefined}
+              tabIndex={target ? 0 : undefined}
+              onClick={target ? () => navigateTo(target) : undefined}
+              onKeyDown={target ? e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  navigateTo(target)
+                }
+              } : undefined}
+            >
+              <img src={numberedAsset(`${imageGroup}-Thumbnail`, index, 'png')} alt="" loading="lazy" />
+              <div><p>{date}</p><h3>{headline}</h3></div>
+            </article>
+          )
+        })}
       </div>
-      <Button variant="outline" onClick={onDemo}>Xem thêm</Button>
+      {moreHref ? (
+        <Button href={moreHref} onClick={e => navigateTo(moreHref, e)}>Xem thêm</Button>
+      ) : (
+        <Button onClick={onDemo}>Xem thêm</Button>
+      )}
     </section>
   )
 }
@@ -367,7 +422,7 @@ const guides = [
 ]
 
 function RegistrationGuide({ support = false }) {
-  const [active, setActive] = useState(0)
+  const [active, setActive] = useState(1)
   const [tab, setTab] = useState(0)
   const steps = guides[tab].steps
   const selected = steps[(active || 1) - 1]
@@ -376,7 +431,7 @@ function RegistrationGuide({ support = false }) {
         {!support && <h2>Trở thành khách hàng của Viettel Money</h2>}
         <div className="guide-labels" role="group" aria-label="Chủ đề hướng dẫn">
           {guides.map((guide, index) => <button type="button" key={guide.name} aria-pressed={index === tab} onClick={() => {
-            if (index !== tab) { setTab(index); setActive(0) }
+            if (index !== tab) { setTab(index); setActive(1) }
           }}>{guide.name}</button>)}
         </div>
         <div className="guide-body">
@@ -385,7 +440,7 @@ function RegistrationGuide({ support = false }) {
           </div></div>
           <div className="guide-instructions"><ol>
             {steps.map(({ label, description, angle }, i) => <li key={label} style={{ "--guide-angle": angle }} className={active === i + 1 ? 'selected' : ''}>
-              <button type="button" aria-pressed={active === i + 1} onClick={() => setActive(i + 1)}><span>{label}</span>{active === i + 1 && description && <small>{description}</small>}</button>
+              <button type="button" aria-pressed={active === i + 1} onClick={() => setActive(current => (current === i + 1 ? 0 : i + 1))}><span>{label}</span>{active === i + 1 && description && <small>{description}</small>}</button>
             </li>)}
           </ol><a className="guide-all" href={support ? '#faq' : '/ho-tro'}>Xem tất cả</a></div>
         </div>
@@ -486,8 +541,6 @@ function Security() {
 }
 
 export default function HomePage() {
-  const loginPage = window.location.pathname.replace(/\/$/, '') === '/dang-nhap'
-  const loginSuccess = window.location.pathname.replace(/\/$/, '') === '/dang-nhap-thanh-cong'
   const [paymentPath, setPaymentPath] = useState(location.pathname)
   const [routeSearch, setRouteSearch] = useState(location.search)
   useEffect(() => {
@@ -498,9 +551,22 @@ export default function HomePage() {
     window.addEventListener('popstate', sync)
     return () => window.removeEventListener('popstate', sync)
   }, [])
-  const telecomPage = paymentPath.replace(/\/$/, '') === '/dich-vu-vien-thong'
-  const promotionPage = paymentPath.replace(/\/$/, '') === '/khuyen-mai'
-  const faqPage = paymentPath.replace(/\/$/, '') === '/cau-hoi-thuong-gap'
+  const cleanPath = paymentPath.replace(/\/$/, '')
+  const loginPage = cleanPath === '/dang-nhap'
+  const registerPage = cleanPath === '/dang-ky'
+  const loginSuccess = cleanPath === '/dang-nhap-thanh-cong'
+  const detailRoutes = {
+    '/tin-tuc/viettel-digital-hop-tac-visa': 'visa',
+    '/tin-tuc/voba-2025': 'voba',
+    '/khuyen-mai/xe-buyt-mien-phi-tphcm': 'bus',
+    '/khuyen-mai/nhan-25k-tien-di-dong': 'promo-25k',
+  }
+  const detailSlug = detailRoutes[cleanPath]
+  const telecomPage = cleanPath === '/dich-vu-vien-thong'
+  const promotionPage = cleanPath === '/khuyen-mai' || detailSlug === 'bus' || detailSlug === 'promo-25k'
+  const newsPage = cleanPath === '/tin-tuc' || detailSlug === 'visa' || detailSlug === 'voba'
+  const faqPage = cleanPath === '/cau-hoi-thuong-gap'
+  const aboutPage = cleanPath === '/gioi-thieu'
   const payment = paymentPath.startsWith('/thanh-toan')
   const profilePage = window.location.pathname.startsWith('/ho-so')
   const dialog = useRef(null)
@@ -518,21 +584,21 @@ export default function HomePage() {
 
   return (
     <>
-      <Header onLogout={onLogout} onDownload={onDownload} loginPage={loginPage} telecomPage={telecomPage} promotionPage={promotionPage} faqPage={faqPage} loginSuccess={loginSuccess} />
-      {paymentPath.replace(/\/$/, '') === '/ho-tro' ? <SupportPage /> : telecomPage ? <TelecomServicePage search={routeSearch} onDemo={onDemo} /> : promotionPage ? <PromotionPage onDemo={onDemo} /> : faqPage ? <FaqPage onDownload={onDownload} /> : payment ? <PaymentPage path={paymentPath} /> : profilePage ? <ProfilePage onLogout={onLogout} /> : loginSuccess ? <LoginSuccessPage /> : loginPage ? <LoginPage onDemo={onDemo} onDownload={onDownload} /> : <main>
+      <Header onLogout={onLogout} onDownload={onDownload} loginPage={loginPage || registerPage} telecomPage={telecomPage} promotionPage={promotionPage} newsPage={newsPage} faqPage={faqPage} aboutPage={aboutPage} loginSuccess={loginSuccess} />
+      {cleanPath === '/ho-tro' ? <SupportPage /> : telecomPage ? <TelecomServicePage search={routeSearch} onDemo={onDemo} /> : detailSlug ? <NewsDetailPage slug={detailSlug} onDemo={onDemo} onDownload={onDownload} /> : promotionPage ? <PromotionPage onDemo={onDemo} /> : newsPage ? <NewsPage onDemo={onDemo} /> : faqPage ? <FaqPage onDownload={onDownload} /> : aboutPage ? <AboutPage onDownload={onDownload} onDemo={onDemo} /> : payment ? <PaymentPage path={paymentPath} /> : profilePage ? <ProfilePage onLogout={onLogout} /> : loginSuccess ? <LoginSuccessPage /> : (loginPage || registerPage) ? <LoginPage initialMode={registerPage ? 'register' : 'login'} /> : <main>
         <Hero onDownload={onDownload} />
         <div className="home-main">
           <QuickServices onDownload={onDownload} onDemo={onDemo} />
           <Benefits />
           <Products onDemo={onDemo} />
-          <StorySection title="Ưu đãi hôm nay" stories={promotions} imageGroup={5} filters={['Tất cả', 'Di chuyển', 'Mua sắm', 'Tài khoản']} id="khuyen-mai" onDemo={onDemo} />
-          <StorySection title="Hôm nay có gì ?" stories={news} imageGroup={6} onDemo={onDemo} />
+          <StorySection title="Ưu đãi hôm nay" stories={promotions} imageGroup={5} filters={['Tất cả', 'Di chuyển', 'Mua sắm', 'Tài khoản']} id="khuyen-mai" moreHref="/khuyen-mai" cardLinks={{ 0: '/khuyen-mai/xe-buyt-mien-phi-tphcm', 1: '/khuyen-mai/nhan-25k-tien-di-dong' }} onDemo={onDemo} />
+          <StorySection title="Hôm nay có gì ?" stories={news} imageGroup={6} moreHref="/tin-tuc" cardLinks={{ 0: '/tin-tuc/voba-2025' }} onDemo={onDemo} />
           <GettingStarted />
         </div>
         <Security />
       </main>}
-      <Footer onDownload={onDownload} initiallyExpanded={!payment && !loginPage && !loginSuccess} />
-      {!loginPage && !loginSuccess && <>{!payment && <FloatingSupport hideQr={telecomPage || promotionPage || faqPage} />}
+      <Footer onDownload={onDownload} initiallyExpanded={!payment && !loginPage && !registerPage && !loginSuccess} />
+      {!loginPage && !registerPage && !loginSuccess && <>{!payment && <FloatingSupport hideQr={telecomPage || promotionPage || newsPage || faqPage || aboutPage} />}
       <a className="back-to-top icon-button" href="#top" aria-label="Về đầu trang"><img src={asset('13-SimpleLineIconsArrowUp.svg')} alt="" /></a></>}
       <dialog ref={logoutDialog} className="logout-dialog" aria-labelledby="logout-title" aria-describedby="logout-message">
         <h2 id="logout-title">Thông báo !</h2>

@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="428" viewBox="0 0 1440 428" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="overlay-gradient" d="M0 0H1440V428H0V0Z" fill="url(#paint0_linear_0_232)"/>
+<defs>
+<linearGradient id="paint0_linear_0_232" x1="0" y1="214" x2="1440" y2="214" gradientUnits="userSpaceOnUse">
+<stop stop-color="#090609" stop-opacity="0.98"/>
+<stop offset="0.0001" stop-color="#090609" stop-opacity="0.91"/>
+<stop offset="0.350962" stop-color="#090609" stop-opacity="0.2"/>
+<stop offset="1" stop-color="#090609" stop-opacity="0.05"/>
+</linearGradient>
+</defs>
+</svg>

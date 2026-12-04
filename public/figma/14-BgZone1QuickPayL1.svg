@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1864" height="780" viewBox="0 0 1864 780" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="BG / Zone 1 &#226;&#128;&#148; Quick pay (L1)">
+<g id="Mist brand" opacity="0.5" filter="url(#filter0_f_0_49)">
+<ellipse cx="430" cy="330" rx="310" ry="210" fill="#FDDBE3"/>
+</g>
+<circle id="Focus disc brand" opacity="0.55" cx="1534" cy="332" r="200" fill="#FDDBE3"/>
+<circle id="Ring 1" opacity="0.2" cx="1534" cy="332" r="249" stroke-width="2" stroke="#F892A8"/>
+<circle id="Ring 2" opacity="0.14" cx="1534" cy="450" r="329" stroke-width="2" stroke="#F892A8"/>
+<g id="Triangle brand" opacity="0.6">
+<path id="Vector" d="M293 474.333L302.75 490.583H283.25L293 474.333Z" fill="#F892A8" stroke-width="3.25" stroke-linejoin="round" stroke="#F892A8"/>
+</g>
+<g id="Triangle peach" opacity="0.8">
+<path id="Vector_2" d="M1260 347.333L1272 367.333H1248L1260 347.333Z" fill="#FFC3A8" stroke-width="4" stroke-linejoin="round" stroke="#FFC3A8"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_49" x="0" y="0" width="860" height="660" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="60" result="effect1_foregroundBlur_0_49"/>
+</filter>
+</defs>
+</svg>

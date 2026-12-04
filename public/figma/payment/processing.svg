@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="240" height="160" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Illustrative Giao d&#225;&#187;&#139;ch &#196;&#145;ang x&#225;&#187;&#173; l&#195;&#189;">
+<circle id="Soft ambient circle" cx="120" cy="80" r="65" fill="#FFF1F4"/>
+<circle id="Decorative dot left" cx="38" cy="96" r="6" fill="#FFB2C2"/>
+<circle id="Decorative dot right" cx="204.5" cy="44.5" r="4.5" fill="#F9A23B"/>
+<circle id="Clock outer rim" cx="120" cy="80" r="47" fill="white" stroke-width="6" stroke="#EE0033"/>
+<circle id="Clock center" cx="120.5" cy="79.5" r="4.5" fill="#EE0033"/>
+<rect id="Minute hand" x="119" y="50" width="5" height="31" rx="2.5" fill="#EE0033"/>
+<rect id="Hour hand" x="120" y="75" width="26" height="5" rx="2.5" fill="#EE0033"/>
+<circle id="Progress orbit upper" cx="176.5" cy="35.5" r="5.5" fill="#EE0033"/>
+<circle id="Progress orbit lower" cx="68" cy="128" r="4" fill="#F9A23B"/>
+</g>
+</svg>

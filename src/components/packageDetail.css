@@ -1,0 +1,26 @@
+﻿dialog.package-detail { width:min(966px,calc(100% - 32px)); padding:30px clamp(16px,5vw,55px) 50px; max-height:calc(100dvh - 32px); overflow:auto; border-radius:20px; text-align:left; }
+.package-detail header { position:relative; display:flex; align-items:center; justify-content:center; gap:8px; height:48px; margin-bottom:15px; }
+.package-detail-icon { position:relative; width:48px; height:48px; flex-shrink:0; }
+.package-detail-icon-frame { position:absolute; left:5px; top:5px; width:38px; height:38px; border-radius:6px; overflow:hidden; }
+.package-detail-icon-frame img { position:absolute; left:-34.78%; top:-33.93%; width:168.42%; height:168.42%; max-width:none; margin:0; }
+.package-detail header h2 { margin:0; font:600 24px/1.3 var(--font-body); }
+.package-detail header .guide-close { top:8px; right:0; }
+.package-summary { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,31%); align-items:start; gap:24px; padding:25px; border:1px solid #ffd2df; border-radius:15px; background:linear-gradient(135deg,white,#fff3f8); font:300 12px/1.35 var(--font-body); }
+.package-notes { margin:15px 0 0 24px; }
+.package-notes ul { padding-left:18px; margin:0; }
+.package-notes ul:first-of-type { margin-bottom:16px; }
+.package-summary aside { border-left:1px solid #f892a8; padding:0 0 0 24px; }
+.package-summary dl { display:grid; gap:14px; margin:0 0 15px; }
+.package-summary dl div { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.package-summary dd { margin:0; font-size:16px; font-weight:500; }
+.package-summary dl div:nth-child(3) dd { color:var(--color-primary); }
+.email-saving { display:block; text-align:center; padding:11px; border:1px solid #168a61; color:#08754e; background:#eaf6ef; border-radius:8px; font-size:14px; }
+.package-detail form { display:grid; max-width:650px; margin:40px auto 0; gap:14px; }
+.package-detail .detail-phone,.package-detail input[type=email],.package-detail form small { width:min(512px,100%); justify-self:center; }
+.detail-phone,.package-detail input[type=email] { height:56px; border:1px solid var(--color-border); border-radius:10px; padding:0 16px; }
+.detail-phone { display:grid; align-content:center; gap:2px; font-size:12px; color:#686868; }
+.detail-phone input { width:100%; padding:0; border:none; font:500 18px/1.3 var(--font-body); }
+.package-detail input:focus { outline:none; box-shadow:none; caret-color:#111; }
+.package-detail form small { color:#246bce; font-size:12px; }
+.package-detail form .button { height:60px; margin-top:14px; border-radius:13px; }
+@media(max-width:640px){ .package-summary { grid-template-columns:1fr; padding:16px; } .package-summary aside { border-left:none; padding:0; } .package-notes { margin-left:0; } }

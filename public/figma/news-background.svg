@@ -1,0 +1,58 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1360" height="605" viewBox="0 0 1360 605" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="BG / Zone 2 &#226;&#128;&#148; Services panel (L2)">
+<g clip-path="url(#clip0_0_123)">
+<rect width="1360" height="605" rx="48" fill="#FFF2F7"/>
+<g id="Mist peach" opacity="0.6" filter="url(#filter0_f_0_123)">
+<ellipse cx="140" cy="710" rx="260" ry="190" fill="#FFE0D2"/>
+</g>
+<circle id="Disc brand" opacity="0.9" cx="1130" cy="90" r="230" fill="#FDDBE3"/>
+<circle id="Ring 1" opacity="0.3" cx="1130" cy="90" r="199" stroke-width="2" stroke="#F892A8"/>
+<circle id="Ring 2" opacity="0.2" cx="1130" cy="90" r="279" stroke-width="2" stroke="#F892A8"/>
+<g id="Slashes peach" opacity="0.8">
+<path id="Vector" d="M1164 724L1176 714" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_2" d="M1190 724L1202 714" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_3" d="M1216 724L1228 714" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_4" d="M1242 724L1254 714" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_5" d="M1268 724L1280 714" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_6" d="M1294 724L1306 714" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_7" d="M1164 748L1176 738" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_8" d="M1190 748L1202 738" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_9" d="M1216 748L1228 738" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_10" d="M1242 748L1254 738" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_11" d="M1268 748L1280 738" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_12" d="M1294 748L1306 738" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_13" d="M1164 772L1176 762" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_14" d="M1190 772L1202 762" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_15" d="M1216 772L1228 762" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_16" d="M1242 772L1254 762" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_17" d="M1268 772L1280 762" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_18" d="M1294 772L1306 762" stroke-width="2" stroke-linecap="round" stroke="#FFC3A8"/>
+</g>
+<g id="Wave peach" opacity="0.9" clip-path="url(#clip1_0_123)">
+<path id="Vector_19" d="M60 796C83.3333 786.667 106.667 786.667 130 796C153.333 805.333 176.667 805.333 200 796C223.333 786.667 246.667 786.667 270 796C293.333 805.333 316.667 805.333 340 796C363.333 786.667 386.667 786.667 410 796C433.333 805.333 456.667 805.333 480 796" stroke-width="3" stroke-linecap="round" stroke="#FFC3A8"/>
+</g>
+<g id="Triangle brand" opacity="0.6">
+<path id="Vector_20" d="M94 84.6667L104.5 102.167H83.5L94 84.6667Z" fill="#F892A8" stroke-width="3.5" stroke-linejoin="round" stroke="#F892A8"/>
+</g>
+<g id="Plus peach" opacity="0.9" clip-path="url(#clip2_0_123)">
+<path id="Vector_21" d="M712 122.4V141.6M702.4 132H721.6" stroke-width="3.6" stroke-linecap="round" stroke="#FFC3A8"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_123" x="-220" y="420" width="720" height="580" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="50" result="effect1_foregroundBlur_0_123"/>
+</filter>
+<clipPath id="clip0_0_123">
+<rect width="1360" height="605" rx="48" fill="white"/>
+</clipPath>
+<clipPath id="clip1_0_123">
+<rect width="420" height="32" fill="white" transform="translate(60 780)"/>
+</clipPath>
+<clipPath id="clip2_0_123">
+<rect width="24" height="24" fill="white" transform="translate(700 120)"/>
+</clipPath>
+</defs>
+</svg>

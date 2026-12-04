@@ -1,0 +1,124 @@
+.header-demo-user { text-decoration: none; border-radius: 24px; }
+.header-demo-user:hover { color: var(--color-primary); }
+.header-demo-user:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
+.profile-page { padding-block: 33px; }
+.profile-breadcrumb { display: flex; align-items: center; gap: 12px; font-size: 14px; min-height: 18px; margin-bottom: 33px; }
+.profile-breadcrumb a { color: var(--color-text-secondary); text-decoration: none; }
+.profile-layout { display: grid; grid-template-columns: 290px minmax(0,1fr); gap: 21px; min-height: 531px; padding-bottom: 32px; }
+.profile-sidebar { border-right: 1px solid #f892a8; padding-right: 21px; }
+.profile-page h1, .profile-page h2, .profile-modal h2 { font-family: var(--font-body); margin: 0; }
+.profile-sidebar h2, .profile-workspace > h1 { font-size: 24px; font-weight: 700; line-height: 31px; }
+.profile-sidebar nav { display: flex; flex-direction: column; gap: 18px; margin-top: 24px; }
+.profile-sidebar nav a, .profile-sidebar nav button { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 16px; border: 1px solid transparent; background: #f3f4f5; border-radius: 10px; font: 500 18px/1.3 var(--font-body); color: #111; text-decoration: none; text-align: left; }
+.profile-sidebar nav a[aria-current] { background: #fddbe380; border-color: #f892a8; color: var(--color-primary); }
+.profile-sidebar nav a:hover { background: #fddbe380; }
+.profile-sidebar img { flex-shrink: 0; }
+.profile-sidebar hr { margin: 0; border: 0; border-top: 1px solid var(--color-border); }
+.profile-sidebar nav button { background: #f3f4f54d; }
+.profile-workspace { min-width: 0; }
+.profile-workspace > h1 { margin-bottom: 20px; }
+.profile-page .field { font-size: 16px; font-weight: 600; gap: 8px; }
+.profile-page .field input { width: 100%; height: 56px; min-width: 0; border-radius: 10px; padding: 16px; font: 500 18px/1.3 var(--font-body); }
+.profile-page .field input:focus, .profile-modal .field input:focus { outline: none; border-color: #111; }
+.profile-page .field input:disabled { background: #dedede; border-color: #dedede; color: #929292; opacity: 1; }
+.profile-form { display: flex; flex-direction: column; gap: 20px; max-width: 512px; }
+.profile-page .button { min-height: 60px; border-radius: 13px; font: 500 18px/1.3 var(--font-body); }
+.profile-page .button img { flex-shrink: 0; }
+.profile-notice { font-size: 14px; color: #168a61; margin-top: 20px; }
+.profile-error { color: #d92d20; font-size: 14px; }
+.password-control { position: relative; }
+.password-control input { padding-right: 56px !important; }
+.password-control small { display: block; margin-top: 8px; font-size: 14px; color: var(--color-text-secondary); }
+.password-eye { position: absolute; right: 16px; top: 45px; padding: 0; border: 0; background: transparent; display: grid; place-items: center; }
+.password-form > .button { margin-top: 47px; }
+.saved-cards { width: min(463px,100%); display: flex; flex-direction: column; gap: 20px; }
+.saved-cards h2, .contacts-form h2 { font: 600 18px/23px var(--font-body); }
+.saved-card { position: relative; width: 100%; display: flex; align-items: center; gap: 16px; padding: 20px 24px; min-height: 91px; border: 1px solid #929292; border-radius: 12px; background: white; text-align: left; }
+.saved-card[aria-pressed=true] { background: #fddbe380; border-color: var(--color-primary); }
+.saved-card > span { display: grid; gap: 8px; }
+.saved-card strong { font-size: 16px; font-weight: 500; }
+.saved-card small { font-size: 14px; color: var(--color-text-secondary); }
+.saved-card .card-selected { position: absolute; right: -12px; background: white; border-radius: 50%; }
+.contacts-form { display: flex; flex-direction: column; gap: 20px; }
+.contacts-form h2 span, .contacts-form > .button span { color: var(--color-text-secondary); }
+.contact-row { display: grid; grid-template-columns: minmax(0,512px) minmax(0,300px); gap: 16px; }
+.contact-name { position: relative; }
+.contact-name img { position: absolute; top: 45px; left: 16px; }
+.contact-name input { padding-left: 52px !important; }
+.contact-item { display: grid; gap: 20px; }
+.remove-contact { justify-self: start; font-size: 16px; font-weight: 500; }
+.contacts-form > .button--outline { border-color: #fafafa; }
+.contacts-form .profile-save { width: min(512px,100%); }
+dialog.profile-modal { width: min(560px,calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 32px; border-radius: 20px; }
+.profile-modal[open] { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.profile-modal h2 { padding-inline: 16px; font: 600 24px/34px var(--font-body); }
+.profile-modal p { margin: 0; font-size: 16px; color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.profile-modal .button { width: 100%; min-height: 56px; }
+.profile-modal .verification-email { font-size: 24px; font-weight: 500; overflow-wrap: anywhere; max-width: 100%; }
+.email-caution { padding: 16px 21px; border: 1px solid #246bce; border-radius: 10px; background: #ecf4ff; text-align: left; }
+.email-caution strong { display: flex; align-items: center; gap: 6px; font-size: 14px; margin-bottom: 6px; }
+.email-caution p { font-size: 14px; }
+.profile-otp .otp-entry { flex-shrink: 0; }
+dialog.bank-card-modal { width: min(494px,calc(100% - 32px)); border: 1px solid #f892a8; border-radius: 12px; padding: 24px 15px; gap: 20px; }
+.bank-card-modal h2 { font-size: 18px; line-height: 24px; }
+.bank-card-modal form { display: grid; gap: 20px; width: 100%; text-align: left; }
+.card-type-tabs { display: flex; padding: 4px; gap: 4px; background: #f3f4f54d; border-radius: 8px; }
+.card-type-tabs button { flex: 1; height: 40px; border: 0; border-radius: 6px; background: transparent; color: #686868; font-size: 16px; }
+.card-type-tabs button[aria-selected=true] { background: white; color: var(--color-primary); font-weight: 600; }
+.bank-preview { background: #f0f1f4; border-radius: 17px; padding: 23px; min-height: 183px; margin-inline: 6px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; color: #686868; font-size: 12.5px; }
+.bank-preview > div { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.bank-preview b { font-size: 19px; color: #173f73; }
+.bank-preview strong { font-size: 21px; color: #4b5563; letter-spacing: 1px; font-weight: 500; }
+.bank-card-modal .field { font-size: 14px; font-weight: 500; }
+.bank-card-modal .field input { width: 100%; min-width: 0; height: 48px; font-size: 16px; padding: 14px; border-radius: 8px; }
+.card-expiry { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.default-card { display: flex; gap: 12px; align-items: center; font-size: 14px; }
+.default-card input { width: 24px; height: 24px; accent-color: var(--color-primary); }
+.demo-note { color: #686868; font-size: 12px; }
+.bank-card-modal .button { height: 60px; font-size: 16px; }
+.bank-card-modal .button--outline { color: var(--color-primary); border-color: var(--color-primary); }
+.history-content { display: flex; flex-direction: column; gap: 20px; }
+.history-search { display: flex; align-items: center; gap: 12px; width: min(635px,100%); height: 56px; padding: 16px; border: 1px solid var(--color-border); border-radius: 10px; }
+.history-search input { min-width: 0; width: 100%; border: 0; outline: none; font: 500 18px/1.3 var(--font-body); }
+.history-search:focus-within { border-color: #111; }
+.history-filters { display: flex; gap: 20px; flex-wrap: wrap; }
+.history-filters select { max-width: 100%; appearance: none; border: 0; border-radius: 6px; background: #f3f4f5 url('/figma/profile/34024-imgVuesaxLinearArrowDown.svg') right 8px center no-repeat; padding: 7px 32px 7px 12px; font: 400 16px/24px var(--font-body); height: 38px; }
+.transaction-grid { display: grid; grid-template-columns: repeat(2,minmax(0,460px)); gap: 20px; }
+.transaction-card { display: flex; flex-direction: column; justify-content: center; gap: 24px; min-height: 290px; padding: 24px; border: 1px solid var(--color-border); border-radius: 16px; box-shadow: 0 13px 8.2px #00000014; }
+.transaction-body { display: flex; align-items: stretch; gap: 12px; }
+.transaction-icon { display: grid; place-items: center; width: 60px; flex-shrink: 0; border-right: 1px solid #dedede; padding-right: 12px; }
+.transaction-icon img { max-width: 48px; max-height: 48px; object-fit: contain; }
+.transaction-card dl { display: grid; gap: 10px; font-size: 14px; margin: 0; width: 100%; min-width: 0; }
+.transaction-card dl > div { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.transaction-card dt { color: #686868; }
+.transaction-card dd { margin: 0; text-align: right; font-weight: 600; }
+.transaction-card .transaction-date { padding-bottom: 8px; border-bottom: 1px solid #dedede; }
+.transaction-date dd { font-weight: 400; color: #686868; }
+.transaction-state { color: #168a61; }
+.transaction-failed .transaction-state { color: #f00; }
+.transaction-pending .transaction-state { color: #b85b00; }
+.copy-transaction { display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; font-size: 14px; }
+.copy-transaction span { background: #dedede; border-radius: 4px; padding: 4px; }
+.transaction-card .button { min-height: 40px; height: 40px; padding: 8px; border-radius: 10px; border-color: var(--color-primary); color: var(--color-primary); }
+.transaction-card.transaction-pending .button { color: #b85b00; border-color: #b85b00; }
+.history-pagination { display: flex; justify-content: center; gap: 12px; }
+.history-pagination button { width: 58px; height: 44px; border: 1px solid var(--color-border); border-radius: 24px; background: white; color: #686868; font-size: 14px; }
+.history-pagination [aria-current=page] { color: white; background: var(--color-primary); border-color: var(--color-primary); }
+.history-pagination button:disabled { opacity: .4; cursor: default; }
+@media (prefers-reduced-motion: no-preference) { .profile-sidebar a, .saved-card { transition: background-color .18s ease, border-color .18s ease; } .profile-modal[open] { animation: profile-enter .18s ease-out; } @keyframes profile-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } } }
+@media (max-width: 1100px) { .profile-layout { grid-template-columns: 240px minmax(0,1fr); } .profile-sidebar nav a { font-size: 16px; } .transaction-grid { grid-template-columns: 1fr; } .contact-row { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
+@media (max-width: 640px) { .profile-layout { display: flex; flex-direction: column; gap: 24px; } .profile-sidebar { padding-right: 0; border: 0; } .profile-sidebar nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 16px; } .profile-sidebar nav a, .profile-sidebar nav button { font-size: 14px; padding: 10px; gap: 8px; } .profile-sidebar hr { display: none; } .contact-row { grid-template-columns: 1fr; } .transaction-card { padding: 16px; } .transaction-icon { width: 36px; padding-right: 6px; } .transaction-icon img { max-width: 28px; } .transaction-body { gap: 8px; } .transaction-card dl, .copy-transaction { font-size: 12px; } .history-filters { gap: 8px; } .history-pagination { gap: 5px; } .profile-page .button { font-size: 16px; } .contacts-form > .button--outline { flex-wrap: wrap; padding: 12px; } .profile-modal h2 { font-size: 21px; } .profile-modal[open] { padding: 24px 16px; } .bank-preview { margin: 0; } }
+
+.transaction-card .button { background: white; width: 100%; flex-shrink: 0; }
+.transaction-card .button:hover { background: #fddbe380; }
+.transaction-grid > .transaction-card { min-width: 0; }
+.transaction-grid > .transaction-card.transaction-card:not(.transaction-data):not(.transaction-failed):not(.transaction-pending) .button { color: #246bce; border-color: #246bce; }
+.account-dropdown { position: relative; }
+.account-dropdown summary { cursor: pointer; list-style: none; }
+.account-dropdown summary::-webkit-details-marker { display: none; }
+.account-links { position: absolute; z-index: 20; right: 0; top: calc(100% + 20px); width: 290px; max-width: calc(100vw - 48px); padding: 24px 12px 12px; border-radius: 6px; box-shadow: var(--shadow-panel); background: white; display: grid; gap: 16px; }
+.account-links a, .account-links button { padding: 12px; display: grid; gap: 4px; text-align: left; text-decoration: none; border: 0; background: white; border-radius: 6px; }
+.account-links strong { font-size: 16px; font-weight: 500; }
+.account-links span { color: #686868; font-size: 12px; }
+.account-links small { color: var(--color-primary); background: #fddbe380; padding: 2px 4px; border-radius: 10px; font-size: 12px; }
+.account-links a:hover, .account-links button:hover { background: #fddbe380; }

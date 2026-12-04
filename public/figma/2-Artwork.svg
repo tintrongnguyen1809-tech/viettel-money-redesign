@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Artwork">
+<path id="Vector" d="M12 3.33333H20.6667C22.5076 3.33333 24 4.82572 24 6.66667V24.6667C24 26.5076 22.5076 28 20.6667 28H12C10.1591 28 8.66667 26.5076 8.66667 24.6667V6.66667C8.66667 4.82572 10.1591 3.33333 12 3.33333Z" stroke-width="1.5" stroke="#111111"/>
+<path id="Vector_2" d="M19.3333 6.66667H13.3333C12.2288 6.66667 11.3333 7.5621 11.3333 8.66667V22C11.3333 23.1046 12.2288 24 13.3333 24H19.3333C20.4379 24 21.3333 23.1046 21.3333 22V8.66667C21.3333 7.5621 20.4379 6.66667 19.3333 6.66667Z" fill="#FDDBE3" fill-opacity="0.5"/>
+<path id="Vector_3" d="M27.6296 18.6667H21.7037C20.3946 18.6667 19.3333 19.7903 19.3333 21.1765V26.8235C19.3333 28.2097 20.3946 29.3333 21.7037 29.3333H27.6296C28.9388 29.3333 30 28.2097 30 26.8235V21.1765C30 19.7903 28.9388 18.6667 27.6296 18.6667Z" fill="white"/>
+<path id="Vector_4" d="M21.3333 24H28M24.6667 20.6667V27.3333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#EE0033"/>
+<path id="Vector_5" d="M13.3333 8.66667H18.6667M14 22H18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#EE0033"/>
+</g>
+</svg>

@@ -1,0 +1,50 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1397" height="782" viewBox="0 0 1397 782" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="BG / Zone 2 &#226;&#128;&#148; Services panel (L2)">
+<g clip-path="url(#clip0_0_4)">
+<path d="M0 24C0 10.7452 10.7452 0 24 0H1256C1333.87 0 1397 63.1279 1397 141V769.163C1397 776.253 1391.25 782 1384.16 782H176C78.7979 782 0 703.202 0 606V24Z" fill="#F3F4F5" fill-opacity="0.3"/>
+<circle id="Disc brand" opacity="0.9" cx="1208.84" cy="259.953" r="246.047" fill="#FFE0D2"/>
+<circle id="Ring 1" opacity="0.3" cx="1208.84" cy="259.953" r="212.884" stroke-width="2.13953" stroke="#F892A8"/>
+<circle id="Ring 2" opacity="0.2" cx="1208.84" cy="259.953" r="298.465" stroke-width="2.13953" stroke="#F892A8"/>
+<g id="Slashes peach" opacity="0.8">
+<path id="Vector" d="M1245.21 938.186L1258.05 927.488" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_2" d="M1273.02 938.186L1285.86 927.488" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_3" d="M1300.84 938.186L1313.67 927.488" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_4" d="M1328.65 938.186L1341.49 927.488" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_5" d="M1356.47 938.186L1369.3 927.488" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_6" d="M1384.28 938.186L1397.12 927.488" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_7" d="M1245.21 963.86L1258.05 953.163" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_8" d="M1273.02 963.86L1285.86 953.163" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_9" d="M1300.84 963.86L1313.67 953.163" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_10" d="M1328.65 963.86L1341.49 953.163" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_11" d="M1356.47 963.86L1369.3 953.163" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_12" d="M1384.28 963.86L1397.12 953.163" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_13" d="M1245.21 989.535L1258.05 978.837" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_14" d="M1273.02 989.535L1285.86 978.837" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_15" d="M1300.84 989.535L1313.67 978.837" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_16" d="M1328.65 989.535L1341.49 978.837" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_17" d="M1356.47 989.535L1369.3 978.837" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+<path id="Vector_18" d="M1384.28 989.535L1397.12 978.837" stroke-width="2.13953" stroke-linecap="round" stroke="#FFC3A8"/>
+</g>
+<g id="Wave peach" opacity="0.9" clip-path="url(#clip1_0_4)">
+<path id="Vector_19" d="M64.186 1015.21C89.1472 1005.23 114.108 1005.23 139.07 1015.21C164.031 1025.19 188.992 1025.19 213.953 1015.21C238.915 1005.23 263.876 1005.23 288.837 1015.21C313.798 1025.19 338.76 1025.19 363.721 1015.21C388.682 1005.23 413.643 1005.23 438.605 1015.21C463.566 1025.19 488.527 1025.19 513.488 1015.21" stroke-width="3.2093" stroke-linecap="round" stroke="#FFC3A8"/>
+</g>
+<g id="Triangle brand" opacity="0.6">
+<path id="Vector_20" d="M100.558 254.248L111.791 272.969H89.3256L100.558 254.248Z" fill="#F892A8" stroke-width="3.74419" stroke-linejoin="round" stroke="#F892A8"/>
+</g>
+<g id="Plus peach" opacity="0.9" clip-path="url(#clip2_0_4)">
+<path id="Vector_21" d="M761.674 294.614V315.154M751.405 304.884H771.944" stroke-width="3.85116" stroke-linecap="round" stroke="#FFC3A8"/>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<path d="M0 24C0 10.7452 10.7452 0 24 0H1256C1333.87 0 1397 63.1279 1397 141V769.163C1397 776.253 1391.25 782 1384.16 782H176C78.7979 782 0 703.202 0 606V24Z" fill="white"/>
+</clipPath>
+<clipPath id="clip1_0_4">
+<rect width="449.302" height="34.2326" fill="white" transform="translate(64.186 998.093)"/>
+</clipPath>
+<clipPath id="clip2_0_4">
+<rect width="25.6744" height="25.6744" fill="white" transform="translate(748.837 292.047)"/>
+</clipPath>
+</defs>
+</svg>

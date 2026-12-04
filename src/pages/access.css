@@ -1,0 +1,86 @@
+dialog.download-modal { padding: 0; width: min(960px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; }
+.download-guide { position: relative; display: grid; grid-template-columns: minmax(0,420fr) minmax(0,540fr); }
+.download-guide h2 { font-size: 28px; }
+.download-guide p, .download-guide img { margin: 0; }
+.download-steps { padding: 40px 32px 40px 40px; }
+.download-steps ol { display: grid; gap: 16px; margin: 24px 0 0; padding: 0; }
+.download-steps li { display: grid; grid-template-columns: 80px 1fr; align-items: center; gap: 16px; }
+.download-steps li p { margin-top: 8px; font-size: 16px; }
+.step-phone { display: grid; place-items: center; width: 80px; height: 128px; border: 1px solid var(--color-border); border-radius: 16px; background: linear-gradient(145deg,white,#fff2f7); }
+.step-phone img { width: 28px; }
+.download-code { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; padding: 48px; color: white; background: url('/figma/access/SongTrangTri.svg') right -130px top -170px / 480px no-repeat, url('/figma/access/SongTrangTri1.svg') left bottom / 65% auto no-repeat, linear-gradient(134deg,#ee0033,#8f001f); }
+.download-code img { width: min(257px,100%); padding: 22px; border-radius: 16px; background: white; }
+.download-qr-tile { width: min(256px,100%); position: relative; overflow: hidden; border-radius: 16px; }
+.download-scan { position: absolute; inset: auto 0 0; height: 19.53%; background: url('/figma/access/download-motion.png') center / cover; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .download-modal[open] .download-scan { animation: download-scan 2s linear infinite; }
+  @keyframes download-scan { 0% { transform: translateY(-400%); animation-timing-function: ease-out; } 25%,100% { transform: translateY(0); } }
+}
+.login-board .field input:focus { outline: none; border-color: var(--color-border); caret-color: var(--color-text); }
+.login-board .field input[aria-invalid=true] { border-color: #d92d20; }
+#login-phone-error { display: flex; align-items: center; gap: 4px; margin-top: -14px; color: #d92d20; font: 300 12px/1.3 var(--font-body); }
+#login-phone-error img { width: 12px; height: 12px; }
+dialog.otp-dialog { width: min(577px,calc(100% - 32px)); padding: 32px; border-radius: 20px; }
+.otp-body { display: grid; justify-items: center; gap: 20px; text-align: center; color: var(--color-text-secondary); font: 500 14px/1.3 var(--font-body); }
+.otp-body h2 { font: 600 24px/34px var(--font-body); color: var(--color-text); }
+.otp-body .guide-close { top: 32px; right: 24px; }
+.otp-body p { margin: 0; font-size: 16px; font-weight: 400; }
+.otp-entry { position: relative; display: grid; grid-template-columns: repeat(6,minmax(0,40px)); gap: clamp(4px,2vw,15px); width: min(315px,100%); }
+.otp-entry input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: text; }
+.otp-entry span { display: grid; place-items: center; height: 48px; border: 1px solid #d8dadf; border-radius: 8px; font-size: 16px; }
+.otp-entry:focus-within .current { border-color: var(--color-text-secondary); }
+.otp-result { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; min-height: 193px; justify-content: center; }
+.otp-result h2 { margin: 0; padding-inline: 24px; font: 600 24px/34px var(--font-body); }
+.otp-result .guide-close { top: 32px; right: 24px; }
+.otp-result p { margin: 0; font: 400 18px/1.3 var(--font-body); }
+.success-badge { display: grid; place-items: center; flex-shrink: 0; width: 64px; height: 64px; border-radius: 50%; background: #f3f4f54d; color: #168a61; font-size: 36px; font-weight: 700; }
+.otp-spinner { width: 48px; height: 48px; border: 4px solid #fddbe3; border-top-color: var(--color-primary); border-radius: 50%; animation: otp-spin .75s linear infinite; }
+@keyframes otp-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .otp-spinner { animation: none; } }
+.login-success-page { min-height: 1024px; padding: 62px clamp(24px,4.5vw,65px) 92px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 48px; }
+.success-navigation { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.success-navigation a { color: var(--color-primary); font-size: 14px; font-weight: 600; text-decoration: none; }
+.login-success-content { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; width: min(512px,100%); }
+.login-success-content .success-badge { background: #fddbe380; }
+.login-success-content h1 { font-size: 36px; line-height: 1.3; margin: 0; }
+.login-success-content p { font-size: 16px; line-height: 1.3; color: var(--color-text-secondary); margin: 8px 0 0; }
+.login-success-content > div { max-width: 468px; }
+.login-success-content .button { width: 100%; min-height: 56px; font-size: 18px; font-weight: 500; }
+.success-privacy { margin: 0; color: var(--color-text-secondary); text-align: center; font-size: 14px; }
+.header-demo-user { display: flex; align-items: center; justify-content: flex-end; gap: 6px; width: 166px; color: #929292; font-size: 16px; font-weight: 500; white-space: nowrap; }
+.header-demo-user span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fcc2cf; color: #8f001f; font: 400 14px/1 var(--font-body); }
+@media (max-width: 640px) { .login-success-page { min-height: 740px; padding-block: 32px; } .login-success-content h1 { font-size: 30px; } .header-demo-user { width: auto; font-size: 14px; } }
+.guide-close { position: absolute; right: 12px; top: 12px; border: 0; border-radius: 50%; width: 32px; height: 32px; color: #111; background: white; font-size: 24px; line-height: 1; }
+.login-layout { display: grid; grid-template-columns: 740fr 700fr; min-height: min(1024px, max(740px, 100dvh)); }
+.login-board, .login-brand { display: flex; flex-direction: column; padding: clamp(24px,4.5vw,65px); }
+.login-board { justify-content: space-between; gap: 40px; }
+.login-board a, .login-brand a, .text-action { color: var(--color-primary); font-weight: 600; text-decoration: none; }
+.login-board a { font-size: 14px; }
+.login-board form { display: grid; gap: 18px; width: min(100%,480px); align-self: center; }
+.login-board h1 { font-size: 36px; }
+.login-board form p, .login-board > small, .login-brand p { color: var(--color-text-secondary); }
+.login-board .button { min-height: 52px; }
+.login-board form p:last-child, .login-board > small, .login-or { text-align: center; }
+.login-or { display: flex; gap: 12px; align-items: center; font-size: 14px; color: var(--color-text-secondary); }
+.login-or::before, .login-or::after { content: ''; height: 1px; flex: 1; background: var(--color-border); }
+.text-action { background: transparent; border: 0; padding: 0; }
+.login-brand { background: #fddbe380; justify-content: center; gap: 16px; }
+.login-brand strong { color: var(--color-primary); font-size: 14px; }
+.login-brand h2 { font-size: clamp(32px,4vw,52px); }
+.login-art { display: block; width: 100%; max-width: 570px; align-self: center; }
+.login-brand a { text-align: center; font-size: 16px; }
+@media (max-width: 640px) {
+  .download-guide, .login-layout { grid-template-columns: 1fr; }
+  .download-steps, .download-code { padding: 28px 20px; }
+  .download-guide h2 { font-size: 22px; }
+  .download-steps li { grid-template-columns: 44px 1fr; }
+  .step-phone { width: 44px; height: 64px; border-radius: 10px; }
+  .login-board { min-height: 570px; }
+  .header-inner .header-actions a.button--outline { display: inline-flex; }
+}
+dialog.logout-dialog { width: min(560px,calc(100% - 32px)); padding: 32px; text-align: center; border-radius: 20px; }
+.logout-dialog h2 { margin: 0; font: 600 24px/34px var(--font-body); }
+.logout-dialog .guide-close { top: 32px; right: 32px; }
+.logout-dialog p { margin: 24px 0; color: var(--color-text); font: 400 18px/1.3 var(--font-body); }
+.logout-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.logout-actions .button { min-height: 60px; border-radius: 13px; font: 500 18px/1.3 var(--font-body); }

@@ -18,6 +18,7 @@ const dropdownRoutes = {
   'Dịch vụ — Nạp tiền điện thoại': '/dich-vu-vien-thong?tab=topup',
   'Khuyến mãi — Khuyến mãi - Voucher': '/khuyen-mai',
   'Khuyến mãi — Tin tức': '/tin-tuc',
+  'Hỗ trợ — Hướng dẫn dịch vụ': '/ho-tro',
   'Hỗ trợ — Câu hỏi thường gặp': '/cau-hoi-thuong-gap',
   'Về VM — Giới thiệu về Viettel Money - Sản phẩm': '/gioi-thieu',
 }

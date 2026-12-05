@@ -5,6 +5,7 @@
   --color-text: #111;
   --color-text-secondary: #686868;
   --color-border: #dedede;
+  --color-border-on-dark: #737680;
   --color-surface: #fff;
   --color-disabled: #929292;
   --font-body: "Roboto Variable", Roboto, Arial, sans-serif;
@@ -52,7 +53,7 @@ h3 { font-size: 24px; }
 .button img { width: 20px; height: 20px; object-fit: contain; }
 .button--primary { background: var(--color-primary); color: var(--color-surface); }
 .button--outline { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
-.button--glass { background: #ffffff1a; color: var(--color-surface); border-color: #ffffff52; }
+.button--ghost { background: transparent; color: var(--color-surface); border-color: var(--color-border-on-dark); }
 .button:hover:enabled, a.button:hover { filter: brightness(.94); }
 .button:disabled { color: var(--color-disabled); background: var(--color-border); cursor: default; }
 .field { display: grid; gap: 8px; font-weight: 500; }

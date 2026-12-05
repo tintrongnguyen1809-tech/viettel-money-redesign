@@ -607,16 +607,28 @@
   .about-vision,
   .about-products,
   .about-closing-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-products {
+    overflow: hidden;
   }
 
   .about-story-copy {
     margin-left: 0;
   }
 
+  .about-story-visual {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    gap: 16px;
+  }
+
   .about-quote-card {
     position: static;
-    margin-top: 20px;
+    width: 100%;
+    margin-top: 0;
   }
 
   .about-laurel-grid {
@@ -624,9 +636,121 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
+  .about-hero {
+    min-height: 0;
+    align-items: flex-start;
+  }
+
+  .about-hero-inner {
+    padding: 48px 0 88px;
+  }
+
+  .about-story {
+    padding-top: 40px;
+  }
+
+  .about-story-ribbon {
+    width: 100%;
+    right: 0;
+    opacity: 0.18;
+  }
+
+  .about-story-copy h2 {
+    font-size: 28px;
+  }
+
+  .about-story-copy p {
+    font-size: 16px;
+  }
+
+  .about-quote-card {
+    padding: 20px;
+  }
+
+  .about-quote-card strong {
+    font-size: 24px;
+  }
+
+  .about-stats {
+    padding-block: 48px;
+  }
+
+  .about-stats-header {
+    margin-bottom: 24px;
+  }
+
+  .about-stats-header h2 {
+    font-size: 28px;
+  }
+
   .about-laurel-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .about-laurel-item {
+    min-height: 210px;
+    padding: 24px 72px;
+  }
+
+  .about-laurel-item strong {
+    font-size: 18px;
+  }
+
+  .about-vision {
+    padding-block: 36px;
+    gap: 24px;
+  }
+
+  .about-vision-copy h2 {
+    font-size: 28px;
+  }
+
+  .about-vision-copy p {
+    font-size: 16px;
+  }
+
+  .about-products {
+    padding-block: 40px;
+    gap: 24px;
+  }
+
+  .about-mist {
+    width: 100%;
+    left: 0;
+    opacity: 0.4;
+  }
+
+  .about-products-copy h2 {
+    font-size: 28px;
+  }
+
+  .about-product-card {
+    min-height: 340px;
+    padding: 20px;
+  }
+
+  .about-product-text h3 {
+    font-size: 24px;
+  }
+
+  .about-product-text p {
+    font-size: 18px;
+  }
+
+  .about-product-media {
+    width: 220px;
+    height: 190px;
+    margin-top: 8px;
+  }
+
+  .about-closing {
+    padding-block: 48px 88px;
+  }
+
+  .about-closing-copy p {
+    font-size: 20px;
   }
 
   .about-chip {

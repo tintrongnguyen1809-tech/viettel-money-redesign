@@ -30,3 +30,8 @@
 .chat-window input { flex: 1; min-width: 0; border: 0; padding: 8px; }
 .chat-window form img { width: 24px; }
 .chat-window form button:disabled { opacity: .45; }
+@media (max-width: 640px) {
+  .floating-support { bottom: 12px; right: 12px; gap: 8px; }
+  .qr-chip { padding: 8px 12px; font-size: 13px; }
+  .chat-launcher img.chat-mascot, .chat-launcher > img { width: 52px; height: 52px; }
+}

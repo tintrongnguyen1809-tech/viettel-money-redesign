@@ -14,4 +14,23 @@
 .account-links img { grid-row: span 2; }
 .account-links > a > span, .account-links > button > span { grid-column: 2; }
 .account-links > button:last-child { display: flex; justify-content: center; gap: 12px; background: #f3f4f54d; font-size: 16px; font-weight: 600; color: #686868; }
+.icon-button.mobile-menu-btn { display: none; font-size: 26px; line-height: 1; color: #111; }
+.mobile-drawer { display: none; }
+@media(max-width: 960px) {
+  .icon-button.mobile-menu-btn { display: grid; place-items: center; width: 44px; height: 44px; }
+  .mobile-drawer { position: fixed; inset: 0; z-index: 60; background: white; display: flex; flex-direction: column; overflow-y: auto; }
+  .mobile-drawer-top { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--color-border); flex-shrink: 0; }
+  .mobile-drawer-top .brand-logo { width: 88px; height: 40px; }
+  .mobile-drawer-list { display: flex; flex-direction: column; }
+  .mobile-accordion-row { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 56px; padding: 16px; border: 0; border-bottom: 1px solid var(--color-border); background: white; color: var(--color-text); font-size: 18px; font-weight: 500; text-decoration: none; text-align: left; }
+  .mobile-accordion-row.is-open { color: var(--color-primary); }
+  .mobile-accordion-row.is-open img { transform: rotate(180deg); }
+  .mobile-accordion-row img { width: 24px; height: 24px; transition: transform 0.16s ease; }
+  .mobile-accordion-panel { display: grid; background: #fafafa; border-bottom: 1px solid var(--color-border); }
+  .mobile-accordion-panel a { display: grid; gap: 4px; padding: 12px 16px 12px 32px; text-decoration: none; }
+  .mobile-accordion-panel strong { font-size: 16px; font-weight: 500; color: var(--color-text); }
+  .mobile-accordion-panel small { font-size: 14px; color: var(--color-text-secondary); }
+  .mobile-drawer-actions { margin-top: auto; padding: 16px 16px 24px; background: white; }
+  .mobile-drawer-actions .button { width: 100%; min-height: 52px; border-radius: 13px; }
+}
 @media(max-width: 900px) { .nav-dropdown-host { position: static; } .nav-dropdown-panel { left: 0; top: 100%; max-width: calc(100vw - 48px); max-height: 65vh; overflow: auto; } .nav-panel-1 { grid-auto-flow: row; grid-template-rows: none; } }

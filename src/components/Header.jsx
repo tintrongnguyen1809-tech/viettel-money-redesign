@@ -26,6 +26,8 @@ const dropdownRoutes = {
 export default function Header({ onDownload, loginPage, telecomPage, promotionPage, newsPage, faqPage, aboutPage, onLogout }) {
   const signedIn = isDemoSignedIn()
   const [openNav, setOpenNav] = useState(null)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [mobileExpanded, setMobileExpanded] = useState(null)
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [searchHistory, setSearchHistory] = useState([
@@ -41,6 +43,7 @@ export default function Header({ onDownload, loginPage, telecomPage, promotionPa
   function navigateTo(e, target) {
     e.preventDefault()
     setOpenNav(null)
+    setMobileMenuOpen(false)
     history.pushState(null, '', target)
     window.dispatchEvent(new PopStateEvent('popstate'))
     window.scrollTo(0, 0)
@@ -73,8 +76,17 @@ export default function Header({ onDownload, loginPage, telecomPage, promotionPa
           })}
         </nav>
         <div className="header-actions">
-          <button className="icon-button" type="button" aria-label="Tìm kiếm" aria-expanded={searchOpen} onClick={() => setSearchOpen(!searchOpen)}>
+          <button className="icon-button" type="button" aria-label="Tìm kiếm" aria-expanded={searchOpen} onClick={() => { setMobileMenuOpen(false); setSearchOpen(!searchOpen) }}>
             <img src="/figma/0-VuesaxLinearSearchApple.svg" alt="" />
+          </button>
+          <button
+            className="icon-button mobile-menu-btn"
+            type="button"
+            aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => { setSearchOpen(false); setMobileMenuOpen(open => !open) }}
+          >
+            {mobileMenuOpen ? <span aria-hidden="true">×</span> : <img src="/figma/navigation/mobile-menu.svg" alt="" />}
           </button>
           <Button onClick={onDownload}><img src="/figma/0-VuesaxLinearDownload.svg" alt="" /> Tải Viettel Money</Button>
           {signedIn ? <details className="account-dropdown" onKeyDown={e => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary').focus() } }}>
@@ -173,6 +185,72 @@ export default function Header({ onDownload, loginPage, telecomPage, promotionPa
           </div>
         )}
       </div>
+      {mobileMenuOpen && (
+        <div className="mobile-drawer" role="dialog" aria-label="Menu điều hướng">
+          <div className="mobile-drawer-top">
+            <a href="/#top" aria-label="Viettel Money — Trang chủ" onClick={() => setMobileMenuOpen(false)}>
+              <img className="brand-logo" src="/figma/0-HeaderIcon.png" alt="Viettel Money" />
+            </a>
+            <button type="button" className="icon-button mobile-menu-btn" aria-label="Đóng menu" onClick={() => setMobileMenuOpen(false)}>
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+          <div className="mobile-drawer-list">
+            {navigation.map(([label, href], index) => {
+              const hasChildren = index > 0
+              const isOpen = mobileExpanded === index
+              const items = hasChildren
+                ? navigationItems.filter(item => item.name.startsWith(index === 4 ? 'Về VM' : label))
+                : []
+              return (
+                <div className="mobile-accordion" key={href}>
+                  {hasChildren ? (
+                    <>
+                      <button
+                        type="button"
+                        className={`mobile-accordion-row ${isOpen ? 'is-open' : ''}`}
+                        aria-expanded={isOpen}
+                        onClick={() => setMobileExpanded(cur => (cur === index ? null : index))}
+                      >
+                        <span>{label}</span>
+                        <img src="/figma/navigation/mobile-arrow-down.svg" alt="" />
+                      </button>
+                      {isOpen && (
+                        <div className="mobile-accordion-panel">
+                          {items.map(item => {
+                            const targetRoute = dropdownRoutes[item.name]
+                            return (
+                              <a
+                                key={item.name}
+                                href={targetRoute || ('/' + href)}
+                                onClick={e => targetRoute ? navigateTo(e, targetRoute) : setMobileMenuOpen(false)}
+                              >
+                                <strong>{item.text[0]}</strong>
+                                <small>{item.text[1]}</small>
+                              </a>
+                            )
+                          })}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <a className="mobile-accordion-row" href={'/' + href} onClick={() => setMobileMenuOpen(false)}>
+                      <span>{label}</span>
+                    </a>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+          <div className="mobile-drawer-actions">
+            {signedIn ? (
+              <Button variant="outline" href="/ho-so" onClick={() => setMobileMenuOpen(false)}>Tài khoản (Tín)</Button>
+            ) : (
+              <Button variant="outline" href="/dang-nhap" onClick={() => setMobileMenuOpen(false)}>Đăng nhập</Button>
+            )}
+          </div>
+        </div>
+      )}
     </header>
   )
 }

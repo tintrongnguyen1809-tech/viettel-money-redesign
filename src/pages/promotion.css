@@ -209,7 +209,12 @@
   }
 
   .promo-featured-media {
-    height: 240px;
+    height: auto;
+  }
+
+  .promo-featured-media img {
+    height: auto;
+    object-fit: contain;
   }
 
   .promo-grid {
@@ -218,7 +223,66 @@
 }
 
 @media (max-width: 640px) {
+  .promo-page {
+    padding-top: 16px;
+    padding-bottom: 88px;
+  }
+
+  .promo-breadcrumb {
+    margin-bottom: 20px;
+  }
+
+  .promo-heading {
+    margin-bottom: 24px;
+  }
+
+  .promo-featured {
+    padding: 16px;
+    gap: 16px;
+    margin-bottom: 24px;
+    border-radius: 20px;
+  }
+
+  .promo-featured-copy {
+    gap: 12px;
+  }
+
+  .promo-featured-copy .button {
+    width: 100%;
+    min-height: 48px;
+  }
+
   .promo-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .promo-card-btn {
+    border-radius: 20px;
+  }
+
+  .promo-card-thumb {
+    height: auto;
+  }
+
+  .promo-card-thumb img {
+    height: auto;
+    object-fit: contain;
+  }
+
+  .promo-card-body {
+    padding: 16px;
+  }
+
+  .promo-card-body h3 {
+    min-height: 0;
+    font-size: 17px;
+  }
+
+  .promo-pagination button,
+  .promo-ellipsis {
+    min-width: 40px;
+    height: 40px;
   }
 }

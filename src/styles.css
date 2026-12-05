@@ -417,9 +417,10 @@ dialog :is(p, form, img) { margin-top: 16px; }
   .site-footer:has(.footer-toggle[aria-expanded=false]) { min-height: 0; }
 }
 @media (max-width: 960px) {
-  .header-inner { flex-wrap: wrap; gap: 0 12px; }
-  .site-header nav { order: 1; width: 100%; overflow-x: auto; white-space: nowrap; }
-  .site-header nav a { min-height: 42px; }
+  .header-inner { min-height: 64px; flex-wrap: nowrap; gap: 8px; }
+  .site-header .brand-logo { width: 88px; height: 40px; }
+  .site-header nav { display: none; }
+  .header-actions > .button { display: none; }
   .hero-inner { padding-inline: 0; grid-template-columns: 1fr 1fr; gap: 12px; }
   .hero-arrow { display: none; }
   .quick-columns, .product-grid { grid-template-columns: 1fr; }
@@ -427,26 +428,70 @@ dialog :is(p, form, img) { margin-top: 16px; }
 }
 @media (max-width: 640px) {
   .container { width: calc(100% - 32px); }
-  .header-actions { gap: 6px; }
+  .header-actions { gap: 4px; }
   .header-actions .button { min-height: 36px; font-size: 13px; }
   .header-actions .button img { display: none; }
   .header-actions .button--outline { display: none; }
-  .hero-inner { display: block; padding-block: 45px; min-height: 0; }
+  .hero-overlay { background: linear-gradient(180deg, rgba(22, 9, 10, 0.72) 0%, rgba(22, 9, 10, 0.84) 100%); }
+  .hero-inner { display: block; padding: 28px 0 64px; min-height: 0; }
   .hero-art { display: none; }
-  .hero-motif { top: 25px; }
+  .hero-motif { top: 20px; width: 220px; }
+  .hero-logo { position: static; font-size: 28px; }
+  .hero-logo img { width: 36px; }
+  .hero-copy { padding-top: 0; gap: 14px; }
+  .hero .actions { gap: 10px; }
+  .hero .actions .button { min-height: 44px; padding: 8px 14px; font-size: 15px; }
+  .campaign { min-height: 320px; }
+  .campaign--2 .campaign-art { display: none; }
+  .campaign-copy { width: 100%; margin-left: 0; padding: 24px 16px 64px; }
+  .quick-services { border-radius: 16px; }
+  .service-categories { padding: 24px 12px 0; }
+  .service-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 16px 0 0; }
+  .service-list button { min-width: 0; padding: 10px 4px; font-size: 12px; gap: 4px; border-radius: 12px 12px 0 0; }
+  .service-list img { width: 24px; height: 24px; }
+  .filter-row { gap: 8px; padding-inline: 12px; }
+  .filter-row .button { min-height: 36px; padding: 8px 12px; font-size: 13px; }
   .quick-columns, .guide { padding-inline: 16px; }
-  .hero-logo { position: static; }
-  .hero-copy { padding-top: 0; }
-  .service-list { gap: 8px; }
-  .service-list button { min-width: 74px; font-size: 14px; }
-  .content-section { padding-block: 40px; }
+  .quick-columns { padding-block: 20px; gap: 20px; }
+  .content-section { padding-block: 36px; gap: 20px; }
   .benefit-layout, .guide-body, .security-detail { grid-template-columns: 1fr; gap: 16px; }
+  .benefit-column { padding-top: 8px; gap: 12px; }
+  .benefit-column--1 .benefit-item, .benefit-column--2 .benefit-item { align-items: flex-start; text-align: left; padding: 12px 16px; min-height: 0; }
+  .benefit-column--1 .benefit-item.is-focused, .benefit-column--2 .benefit-item.is-focused { border-radius: 20px; }
   .benefit-column--2, .benefit-phone { grid-column: auto; grid-row: auto; }
-  .benefit-phone { height: 300px; }
-  .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .story-grid { gap: 12px; }
+  .benefit-phone { height: 280px; max-width: 200px; }
+  .product { height: auto; min-height: 200px; padding: 20px; }
+  .product--main { height: auto; min-height: 320px; padding: 20px; }
+  .product--main h3 { font-size: 28px; }
+  .product p, .product--main p { max-width: 100%; padding-right: 112px; font-size: 15px; }
+  .product-art { width: 38%; right: 12px; bottom: 12px; }
+  .product--gift::after, .product--payment::after { width: 104px; right: 12px; top: auto; bottom: 12px; }
+  .promotions .filter-row .button { padding: 8px 14px; font-size: 13px; }
+  .story-grid { grid-template-columns: 1fr; gap: 16px; }
+  .story > div { padding: 16px; }
   .story h3 { font-size: 16px; }
-  .footer-legal { flex-wrap: wrap; }
+  .news { padding-inline: 16px; }
+  .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .partner-grid > div { min-height: 80px; padding: 12px; }
+  .partner-grid > div:last-child { grid-column: 1 / -1; }
+  .guide-labels { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .guide-labels button { min-height: 44px; padding: 8px 14px; border-radius: 12px; background: #f3f4f5; font-size: 14px; }
+  .guide-labels button + button { margin-left: 0; }
+  .guide-labels button[aria-pressed=true] { background: var(--color-primary); color: white; }
+  .guide-phone { transform: scale(0.84); transform-origin: top center; margin-bottom: -68px; }
+  .guide-instructions { gap: 24px; }
+  .guide-instructions ol { gap: 14px; }
+  .guide-instructions li { gap: 16px; font-size: 16px; }
+  .security-expanded .security-tabs { gap: 4px; padding: 44px 8px 0; }
+  .security-expanded .security-tabs button { padding: 10px 4px; font-size: 13px; }
+  .security-extra { padding: 20px 16px; gap: 20px; }
+  .security-extra li { font-size: 15px; padding-left: 36px; }
+  .security-extra li::before { width: 24px; height: 24px; background-size: 14px; }
+  .security-bank-grid { max-width: 100%; gap: 6px; }
+  .site-footer { padding-bottom: 84px; }
+  .footer-groups { gap: 24px 16px; font-size: 14px; }
+  .footer-legal { flex-wrap: wrap; padding-bottom: 8px; }
+  .back-to-top { bottom: 12px; left: 12px; width: 40px; height: 40px; }
 }
 .campaign { min-height: 428px; position: relative; display: grid; align-items: center; background: linear-gradient(90deg,#fffcfe,#fff4f8 48%,#ffd1db); color: var(--color-text); }
 .campaign-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
@@ -484,6 +529,18 @@ dialog :is(p, form, img) { margin-top: 16px; }
   .carousel-controls { inset: auto 12px 6px; }
   .hero-inner { padding-bottom: 60px; }
   .campaign-copy { margin-left: 5%; width: 64%; padding-bottom: 60px; }
+}
+@media (max-width: 640px) {
+  .carousel-controls { inset: auto 12px 10px; }
+  .carousel-controls button { width: 36px; height: 36px; }
+  .campaign-copy { width: 100%; margin-left: 0; padding: 24px 16px 56px; }
+  .campaign--4 { height: 220px; min-height: 220px; }
+  .savings-copy { top: 28%; left: 6%; }
+  .guide-labels button,
+  .guide-labels button:first-child,
+  .guide-labels button:first-child[aria-pressed=true],
+  .guide-labels button:nth-child(2)[aria-pressed=true],
+  .guide-labels button:nth-child(3)[aria-pressed=true] { background-image: none; }
 }
 .guide-instructions .selected::before { background: var(--color-primary); color: white; }
 .guide-labels button:first-child { background-image: url('/figma/guide-Tab1.svg'); }

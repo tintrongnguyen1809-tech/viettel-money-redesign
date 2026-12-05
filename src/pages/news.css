@@ -427,7 +427,12 @@
   }
 
   .news-featured-media {
-    height: 240px;
+    height: auto;
+  }
+
+  .news-featured-media img {
+    height: auto;
+    object-fit: contain;
   }
 
   .news-grid {
@@ -436,18 +441,135 @@
 
   .news-article-figure,
   .news-article-figure--second {
-    height: 280px;
+    height: auto;
+  }
+
+  .news-article-figure img {
+    height: auto;
+    object-fit: contain;
   }
 }
 
 @media (max-width: 640px) {
+  .news-page {
+    padding-top: 16px;
+    padding-bottom: 88px;
+  }
+
+  .news-breadcrumb {
+    margin-bottom: 20px;
+  }
+
+  .news-heading {
+    margin-bottom: 24px;
+  }
+
+  .news-featured {
+    padding: 16px;
+    gap: 16px;
+    margin-bottom: 24px;
+    border-radius: 20px;
+  }
+
+  .news-featured-copy {
+    gap: 12px;
+  }
+
+  .news-featured-copy .button {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .news-categories {
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .news-categories button {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .news-section {
+    margin-bottom: 28px;
+  }
+
+  .news-section-header {
+    margin-bottom: 16px;
+  }
+
+  .news-section-header h2 {
+    font-size: 20px;
+  }
+
+  .news-section-header a {
+    padding: 8px 4px;
+  }
+
   .news-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .news-card-btn {
+    border-radius: 20px;
+  }
+
+  .news-card-thumb {
+    height: auto;
+  }
+
+  .news-card-thumb img {
+    height: auto;
+    object-fit: contain;
+  }
+
+  .news-card-body {
+    padding: 16px;
+  }
+
+  .news-card-body h3 {
+    min-height: 0;
+    font-size: 17px;
+  }
+
+  .news-pagination button,
+  .news-ellipsis {
+    min-width: 40px;
+    height: 40px;
+  }
+
+  .news-article {
+    margin-bottom: 36px;
+  }
+
+  .news-reading-col {
+    gap: 16px;
+  }
+
+  .news-reading-col p,
+  .news-list {
+    font-size: 16px;
   }
 
   .news-app-cta {
     flex-direction: column;
     align-items: flex-start;
-    padding: 24px;
+    padding: 24px 16px;
+    gap: 16px;
+  }
+
+  .news-app-cta-copy {
+    width: 100%;
+  }
+
+  .news-store-badges {
+    width: 100%;
+  }
+
+  .news-store-badge {
+    width: 100%;
+    height: 36px;
   }
 }

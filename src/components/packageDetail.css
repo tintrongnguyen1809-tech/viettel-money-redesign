@@ -23,4 +23,13 @@
 .package-detail input:focus { outline:none; box-shadow:none; caret-color:#111; }
 .package-detail form small { color:#246bce; font-size:12px; }
 .package-detail form .button { height:60px; margin-top:14px; border-radius:13px; }
-@media(max-width:640px){ .package-summary { grid-template-columns:1fr; padding:16px; } .package-summary aside { border-left:none; padding:0; } .package-notes { margin-left:0; } }
+@media(max-width:640px){
+  dialog.package-detail { padding: 20px 16px 24px; }
+  .package-detail header { margin-bottom: 12px; height: auto; }
+  .package-detail header h2 { font-size: 20px; }
+  .package-summary { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
+  .package-summary aside { border-left: none; padding: 0; }
+  .package-notes { margin-left: 0; }
+  .package-detail form { margin-top: 16px; gap: 10px; }
+  .package-detail form .button { height: 50px; margin-top: 6px; }
+}

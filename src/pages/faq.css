@@ -289,12 +289,70 @@
 
 @media (max-width: 900px) {
   .faq-body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 
   .faq-download-cta {
     flex-direction: column;
     align-items: flex-start;
     padding: 28px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .faq-page {
+    padding-top: 16px;
+    padding-bottom: 88px;
+  }
+
+  .faq-breadcrumb {
+    margin-bottom: 20px;
+  }
+
+  .faq-hero {
+    padding: 24px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+
+  .faq-search {
+    width: 100%;
+  }
+
+  .faq-sidebar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 0 0 8px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .faq-sidebar button {
+    width: auto;
+    white-space: nowrap;
+    flex-shrink: 0;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: white;
+  }
+
+  .faq-sidebar button.is-active {
+    border-color: var(--color-primary);
+  }
+
+  .faq-copy-link {
+    padding: 10px 16px;
+    min-height: 40px;
+  }
+
+  .faq-download-copy .button {
+    width: 100%;
   }
 }

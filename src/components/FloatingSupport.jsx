@@ -14,7 +14,7 @@ function reply(message) {
 }
 
 export default function FloatingSupport({ hideQr = false }) {
-  const [qr, setQr] = useState(true)
+  const [qr, setQr] = useState(() => (typeof window !== 'undefined' ? window.innerWidth > 768 : true))
   const [chat, setChat] = useState(false)
   const [draft, setDraft] = useState('')
   const [messages, setMessages] = useState(() => greetings.map(text => ({ text, user: false })))

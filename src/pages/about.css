@@ -1,4 +1,6 @@
 .about-page {
+  /* Biến cũ --font-heading chưa từng được khai báo nên tiêu đề rơi về Roboto */
+  --font-heading: var(--font-title);
   overflow-x: clip;
   background: white;
 }
@@ -13,6 +15,8 @@
 }
 
 /* Hero */
+/* Khung hình hero: desktop/tablet giữ bố cục cũ (display: contents), mobile thành ô ảnh bo góc */
+.about-hero-visual { display: contents; }
 .about-hero {
   position: relative;
   min-height: 740px;
@@ -756,4 +760,131 @@
   .about-chip {
     display: none;
   }
+}
+
+/* ===== Desktop ≥ 1024px — Figma: About Viettel Money — Story (3081:34659) ===== */
+@media (min-width: 1024px) {
+  /* Hero 810px gồm cả thanh điều hướng 82px */
+  .about-hero { min-height: 728px; align-items: flex-start; }
+  .about-hero-cutout {
+    top: -522px; width: 918px; height: 1000px;
+    /* Figma: lớp mây che đáy thúng — làm mờ dần đáy giỏ */
+    -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+  }
+  .about-app-glass { left: 16.7%; top: 158px; }
+  .about-hero-inner { padding-block: 185px 0; }
+
+  /* Trợ lý AI: stage 600×480, vị trí các phần tử theo Figma */
+  .about-assistant { padding-block: 146px; grid-template-columns: 560px 600px; }
+  .about-stage { display: block; width: 600px; height: 480px; }
+  .about-stage-glow { left: 50px; top: 40px; width: 500px; height: 500px; }
+  .about-stage-orb { position: absolute; left: 130px; top: 70px; }
+  .about-stage-mascot { left: 175px; top: 125px; width: 250px; height: 250px; }
+  .about-stage-sparkle { left: 430px; right: auto; top: 50px; width: 48px; height: 48px; }
+  .about-chip { padding: 12px 24px; font-size: 16px; box-shadow: 0 4px 13.1px rgba(238, 0, 51, 0.4); }
+  .about-chip--1 { left: 0; top: 50px; }
+  .about-chip--2 { left: 10px; top: 310px; bottom: auto; }
+  .about-chip--3 { left: 402px; right: auto; top: 150px; }
+  .about-chip--4 { left: 417px; right: auto; top: 330px; bottom: auto; }
+
+  /* Con số: vòng nguyệt quế 300×300 */
+  .about-stats { padding-block: 164px 147px; }
+  .about-stats-header { margin-bottom: 134px; }
+  .about-laurel-grid { grid-template-columns: repeat(4, 300px); justify-content: center; }
+  .about-laurel-item { min-height: 300px; padding: 0 64px; }
+
+  /* Sản phẩm: cột chữ đứng yên (Figma: Copy cố định), thẻ 520×540 cuộn qua */
+  .about-products { grid-template-columns: minmax(0, 1fr) 520px; padding-block: 80px; }
+  .about-products-copy { position: sticky; top: 61px; margin-top: -19px; }
+  .about-products-copy h2 { max-width: 560px; }
+  .about-product-card { height: 540px; min-height: 540px; padding: 31px; justify-content: flex-start; }
+  .about-product-text { gap: 16px; }
+  .about-product-text h3 { font-size: 36px; line-height: 1.3; }
+  .about-product-text p { margin: -8px 0 0; font-size: 24px; line-height: 1.3; }
+  .about-product-text .button { font-size: 18px; }
+  .about-product-media { position: absolute; left: 129px; top: 159px; width: 380px; height: 380px; margin: 0; }
+  .about-product-stage { top: 30px; width: 400px; height: 400px; }
+}
+
+/* ===== Mobile < 768px — Figma: About Viettel Money — Story (Mobile) 2676:19103 ===== */
+@media (max-width: 767px) {
+  .about-page { display: flex; flex-direction: column; gap: 40px; padding: 16px 16px 40px; }
+  .about-page > section, .about-page .container { width: 100%; margin: 0; padding: 0; }
+  .about-page h1, .about-page h2 { line-height: 1.3; }
+
+  /* Hero: ô ảnh 255px bo 24, chữ căn trái bên dưới */
+  .about-hero { flex-direction: column; align-items: stretch; gap: 16px; min-height: 0; overflow: visible; background: none; }
+  .about-hero-visual { display: block; position: relative; height: 255px; overflow: hidden; border-radius: 24px; background: linear-gradient(180deg, #a8d4f0 0%, #e3f0fa 50%, #fff2f7 78%, #fff2f7 100%); }
+  .about-hero-cutout {
+    display: block; left: -33.65px; top: -187.41px; width: 391px; height: 425.93px;
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 96%);
+    mask-image: linear-gradient(180deg, #000 72%, transparent 96%);
+  }
+  .about-cloud, .about-scroll-pill { display: none; }
+  .about-app-glass { display: flex; justify-content: flex-end; left: 107px; top: 103px; width: 106px; height: 30px; padding: 2px 8px; border-width: 0.5px; border-radius: 10px; }
+  .about-app-badge { width: 25.5px; height: 25.5px; border-radius: 5.3px; }
+  .about-app-badge img { width: 21.3px; height: 21.3px; }
+  .about-hero-inner { width: 100%; padding: 0; justify-content: flex-start; }
+  .about-hero-copy { align-items: flex-start; gap: 24px; max-width: none; text-align: left; }
+  .about-hero-copy h1 { font-size: 36px; }
+  .about-hero-copy p { max-width: none; font-size: 18px; line-height: 1.3; }
+
+  /* Trợ lý AI: stage 358×286, chip xếp hàng bên dưới */
+  .about-assistant { display: flex; flex-direction: column; gap: 16px; }
+  .about-assistant-copy h2 { margin: 0 0 24px; font-size: 36px; }
+  .about-assistant-copy p { line-height: 1.3; }
+  .about-stage { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; height: auto; padding-top: 302.4px; }
+  .about-stage-glow { left: calc(50% - 149.2px); top: 23.9px; width: 298.3px; height: 298.3px; }
+  .about-stage-orb { position: absolute; left: calc(50% - 101.4px); top: 41.8px; width: 202.9px; height: 202.9px; }
+  .about-stage-mascot { left: calc(50% - 74.6px); top: 74.6px; width: 149.2px; height: 149.2px; }
+  .about-stage-sparkle { left: calc(50% + 77.6px); right: auto; top: 29.8px; width: 28.6px; height: 28.6px; }
+  .about-chip { display: inline-flex; position: relative; inset: auto; padding: 12px 24px; font-size: 16px; box-shadow: 0 4px 13.1px rgba(238, 0, 51, 0.4); }
+
+  /* Câu chuyện: chữ → thẻ trích dẫn → ảnh nhóm bạn trẻ */
+  .about-story { overflow: visible; }
+  .about-story-ribbon { display: none; }
+  .about-story-inner { width: 100%; gap: 16px; }
+  .about-story-copy { gap: 12px; }
+  .about-story-copy h2 { font-size: 28px; }
+  .about-story-copy p { font-size: 18px; line-height: 1.3; }
+  .about-story-copy p.about-story-org { font-size: 16px; }
+  .about-story-visual { flex-direction: column-reverse; gap: 16px; }
+  .about-story-group { width: 100%; height: 101px; object-fit: cover; border-radius: 24px; }
+  .about-quote-card { padding: 24px 16px; }
+  .about-quote-card strong { font-size: 28px; line-height: 1.3; }
+
+  /* Con số: lưới 2×2, mỗi vòng 150×150 */
+  .about-stats-header { margin-bottom: 16px; text-align: left; }
+  .about-stats-header h2 { font-size: 28px; }
+  .about-laurel-grid { grid-template-columns: repeat(2, 150px); justify-content: center; gap: 16px; }
+  .about-laurel-item { height: 150px; min-height: 150px; padding: 0 32px; gap: 4px; }
+  .about-laurel-item strong { font-size: 12px; line-height: 1.3; }
+  .about-laurel-item span { font-size: 8px; }
+
+  /* Tầm nhìn */
+  .about-vision { display: flex; flex-direction: column; gap: 16px; }
+  .about-vision-art img { width: 100%; height: 300px; object-fit: contain; }
+  .about-vision-copy h2 { margin: 12px 0 24px; font-size: 28px; }
+  .about-vision-copy p { font-size: 18px; line-height: 1.3; }
+
+  /* Sản phẩm: thẻ 358×540, minh hoạ lớn tràn mép phải */
+  .about-products { display: flex; flex-direction: column; gap: 16px; overflow: visible; }
+  .about-products-copy h2 { font-size: 28px; }
+  .about-product-cards { gap: 16px; }
+  .about-product-card { height: 540px; min-height: 540px; padding: 31px; justify-content: flex-start; }
+  .about-product-text { width: 244px; gap: 16px; }
+  .about-product-text h3 { font-size: 28px; line-height: 1.3; }
+  .about-product-text p { margin: -8px 0 0; font-size: 24px; line-height: 1.3; }
+  .about-product-text .button { font-size: 18px; }
+  .about-product-media { position: absolute; left: 129px; top: 159px; width: 380px; height: 380px; margin: 0; }
+  .about-product-stage { top: 30px; width: 400px; height: 400px; }
+
+  /* Kết trang: hình trước, chữ sau, nền trắng */
+  .about-closing { background: none; }
+  .about-closing-inner { display: flex; flex-direction: column-reverse; gap: 16px; width: 100%; }
+  .about-closing-art img { width: 100%; height: 300px; object-fit: contain; }
+  .about-closing-copy { gap: 24px; }
+  .about-closing-copy p { font-size: 20px; line-height: 1.3; }
+  .about-closing-copy .button { min-height: 40px; font-size: 18px; }
 }

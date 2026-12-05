@@ -187,6 +187,7 @@ function Benefits() {
                   type="button"
                   key={title}
                   className={`benefit-item ${isFocused ? 'is-focused' : ''}`}
+                  style={{ '--item-order': featureIndex * 2 }}
                   aria-pressed={isFocused}
                   onClick={() => setActive(current => (current === featureIndex ? null : featureIndex))}
                 >
@@ -198,7 +199,8 @@ function Benefits() {
             })}
           </div>
         ))}
-        <div className={`benefit-phone ${active !== null ? 'is-feature' : ''}`}>
+        {/* Mobile (Figma 2691:7668): điện thoại ở đầu khi chưa chọn, nằm ngay dưới mục đang chọn khi có chọn */}
+        <div className={`benefit-phone ${active !== null ? 'is-feature' : ''}`} style={{ '--phone-order': active === null ? -1 : active * 2 + 1 }}>
           <div>
             <img
               src={asset(active !== null ? `3-Feature${active}.png` : '3-Image17.png')}

@@ -6,6 +6,8 @@
   --color-text-secondary: #686868;
   --color-border: #dedede;
   --color-border-on-dark: #737680;
+  --color-brand-100: #fcc2cf;
+  --color-surface-subtle: #f3f4f5;
   --color-surface: #fff;
   --color-disabled: #929292;
   --font-body: "Roboto Variable", Roboto, Arial, sans-serif;
@@ -565,3 +567,70 @@ dialog :is(p, form, img) { margin-top: 16px; }
 .support-faq ul { list-style: none; text-align: left; padding: 0; margin: 24px 0 44px; }
 .support-faq li { padding: 18px; background: white; border-bottom: 1px solid #dedede; }
 .support-faq li::after { content: '▾'; float: right; }
+
+/* Trở thành khách hàng — Tablet & Mobile (Figma: Mobile / Home — Getting Started) */
+.content-section.guide.guide--compact {
+  width: calc(100% - 64px);
+  padding: 40px 0;
+  gap: 24px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-surface-subtle);
+  box-shadow: 0 0 0 100vmax var(--color-surface-subtle);
+  clip-path: inset(0 -100vmax);
+}
+.guide--compact > h2 { font-size: 28px; }
+.guide-panel { width: 100%; overflow: hidden; border: 1px solid var(--color-brand-100); border-radius: var(--radius-panel); background: var(--color-surface); }
+.guide-flow-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%; min-height: 56px; padding: 16px;
+  border: 0; border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface); color: var(--color-text);
+  font: 500 18px/1.3 var(--font-body); text-align: left;
+}
+.guide-flow-toggle::after,
+.guide-arrow::before {
+  content: ''; flex: none; background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+}
+.guide-flow-toggle::after { --icon: url('/figma/10-Chevron.svg'); width: 24px; height: 24px; transform: rotate(180deg); }
+.guide-flow-toggle[aria-expanded=true] { background: var(--color-primary); color: var(--color-surface); cursor: default; }
+.guide-flow-toggle[aria-expanded=true]::after { transform: none; }
+.guide-step { display: grid; justify-items: center; gap: 16px; padding: 24px 16px; }
+.guide-stepper { display: flex; align-items: center; width: 100%; margin: 0; padding: 0; list-style: none; }
+.guide-stepper li { display: flex; align-items: center; }
+.guide-stepper li + li { flex: 1; }
+.guide-stepper li + li::before { content: ''; flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--color-border) 0 4px, transparent 4px 8px); }
+.guide-stepper button {
+  display: grid; place-items: center; flex: none;
+  width: 36px; height: 36px; padding: 4px;
+  border: 0; border-radius: 999px;
+  background: var(--color-brand-light) content-box;
+  color: var(--color-primary);
+  font: 700 18px/1 var(--font-title);
+}
+.guide-stepper button[aria-current=step] {
+  padding: 2px; border: 2px solid var(--color-primary); color: var(--color-surface);
+  background: linear-gradient(158.55deg, var(--color-primary) 6.55%, #b85b00 89.42%) content-box, var(--color-surface);
+}
+.guide-step-title { width: 100%; text-align: center; color: var(--color-primary); font: 700 18px/1.3 var(--font-title); }
+.guide-carousel { position: relative; display: flex; justify-content: center; width: 100%; padding-block: 24px; }
+.guide--compact .guide-phone { transform: none; margin: 0; }
+.guide-arrow {
+  position: absolute; z-index: 1; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 0; border-radius: 999px; background: var(--color-brand-light); color: var(--color-primary);
+}
+.guide-arrow::before { --icon: url('/figma/1-VuesaxLinearArrowRight.svg'); width: 20px; height: 20px; }
+.guide-arrow--prev { left: 0; }
+.guide-arrow--prev::before { transform: scaleX(-1); }
+.guide-arrow--next { right: 0; }
+.guide-arrow:disabled { background: var(--color-surface-subtle); color: var(--color-disabled); cursor: default; }
+.guide-step-desc { width: 100%; white-space: pre-line; font: 400 14px/1.3 var(--font-body); }
+.guide--compact > .guide-all { min-height: 40px; padding: 0 16px; border-radius: var(--radius-control); font-size: 16px; }
+.support-page .content-section.guide.guide--compact { padding-top: 24px; background: transparent; box-shadow: none; clip-path: none; }
+@media (max-width: 767px) {
+  .content-section.guide.guide--compact { width: calc(100% - 32px); }
+  .guide--compact > .guide-all { display: none; }
+}

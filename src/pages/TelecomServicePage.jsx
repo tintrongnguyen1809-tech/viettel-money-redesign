@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Button from '../components/Button.jsx'
 import PackageDetail from '../components/PackageDetail.jsx'
 import './telecom.css'
+import useMediaQuery, { MOBILE_QUERY } from '../useMediaQuery.js'
 
 const sidebarItems = [
   { id: 'data', label: 'Data 4G/5G', breadcrumb: 'Mua data' },
@@ -165,8 +166,9 @@ function parseCapacityGb(size) {
 
 function formatPhoneNumber(raw) {
   const digits = raw.replace(/\D/g, '').slice(0, 10)
-  if (digits.length > 6) return `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`
-  if (digits.length > 3) return `${digits.slice(0, 3)} ${digits.slice(3)}`
+  // Figma: 096-133-3167
+  if (digits.length > 6) return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`
+  if (digits.length > 3) return `${digits.slice(0, 3)}-${digits.slice(3)}`
   return digits
 }
 
@@ -181,13 +183,33 @@ function PlanCarouselSection({ section, onSelectPlan }) {
   const [dragOffset, setDragOffset] = useState(0)
   const [dragging, setDragging] = useState(false)
   const dragRef = useRef({ active: false, startX: 0, moved: false })
+  // Mobile (Figma 2665:13081): hàng thẻ cuộn ngang tự nhiên thay cho kéo theo trang
+  const mobile = useMediaQuery(MOBILE_QUERY)
+  const viewportRef = useRef(null)
 
   useEffect(() => {
     if (slide >= totalSlides) setSlide(0)
   }, [slide, totalSlides])
 
+  function goToSlide(index) {
+    setSlide(index)
+    const viewport = viewportRef.current
+    const target = viewport?.children[0]?.children[index]
+    if (mobile && target) viewport.scrollTo({ left: target.offsetLeft, behavior: 'smooth' })
+  }
+
+  function syncSlideFromScroll() {
+    const viewport = viewportRef.current
+    if (!mobile || !viewport) return
+    const slidesEls = [...viewport.children[0].children]
+    const nearest = slidesEls.reduce((best, el, index) => (
+      Math.abs(el.offsetLeft - viewport.scrollLeft) < Math.abs(slidesEls[best].offsetLeft - viewport.scrollLeft) ? index : best
+    ), 0)
+    if (nearest !== slide) setSlide(nearest)
+  }
+
   function handlePointerDown(e) {
-    if (totalSlides <= 1 || e.button !== 0) return
+    if (mobile || totalSlides <= 1 || e.button !== 0) return
     dragRef.current = { active: true, startX: e.clientX, moved: false }
     setDragging(true)
   }
@@ -218,7 +240,9 @@ function PlanCarouselSection({ section, onSelectPlan }) {
     <div className="telecom-plan-section">
       <h4 className="telecom-plan-heading">{section.title}</h4>
       <div
-        className={`telecom-carousel-viewport ${totalSlides > 1 ? 'is-draggable' : ''} ${dragging ? 'is-dragging' : ''}`}
+        ref={viewportRef}
+        onScroll={syncSlideFromScroll}
+        className={`telecom-carousel-viewport ${totalSlides > 1 && !mobile ? 'is-draggable' : ''} ${dragging ? 'is-dragging' : ''}`}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={finishDrag}
@@ -227,7 +251,7 @@ function PlanCarouselSection({ section, onSelectPlan }) {
       >
         <div
           className="telecom-carousel-track"
-          style={{
+          style={mobile ? undefined : {
             transform: `translate3d(calc(-${slide * 100}% - ${slide * 16}px + ${dragOffset}px), 0, 0)`,
             transition: dragging ? 'none' : 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)',
           }}
@@ -281,7 +305,7 @@ function PlanCarouselSection({ section, onSelectPlan }) {
               aria-selected={slide === dotIdx}
               aria-label={`Trang ${dotIdx + 1}`}
               className={slide === dotIdx ? 'is-active' : ''}
-              onClick={() => setSlide(dotIdx)}
+              onClick={() => goToSlide(dotIdx)}
             />
           ))}
         </div>

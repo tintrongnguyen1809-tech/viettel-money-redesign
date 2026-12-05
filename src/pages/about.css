@@ -1,6 +1,4 @@
 .about-page {
-  /* Biến cũ --font-heading chưa từng được khai báo nên tiêu đề rơi về Roboto */
-  --font-heading: var(--font-title);
   overflow-x: clip;
   background: white;
 }

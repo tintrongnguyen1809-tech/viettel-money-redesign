@@ -10,6 +10,8 @@
   --color-surface-subtle: #f3f4f5;
   --color-surface-brand-subtle: #fddbe380;
   --color-brand-200: #f892a8;
+  /* Tiêu đề trang con (about, telecom, faq, news, promotion) dùng biến này — trước đây chưa khai báo nên rơi về Roboto */
+  --font-heading: var(--font-title);
   --color-surface: #fff;
   --color-disabled: #929292;
   --font-body: "Roboto Variable", Roboto, Arial, sans-serif;

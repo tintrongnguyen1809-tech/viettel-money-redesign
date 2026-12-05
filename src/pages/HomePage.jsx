@@ -67,8 +67,8 @@ function Hero({ onDownload }) {
           <h1 id="hero-title">Tài chính số <span>Cho mọi người Việt</span></h1>
           <p>Kết nối nhịp sống Việt qua chuyển tiền, thanh toán QR và nạp tiền. An toàn, dễ dàng, dành cho tất cả mọi người.</p>
           <div className="actions">
-            <Button href="#gioi-thieu">Tìm hiểu thêm <img src={asset('1-VuesaxLinearArrowRight.svg')} alt="" /></Button>
-            <Button variant="glass" onClick={onDownload}><img src={asset('1-Download.svg')} alt="" /> Tải ứng dụng</Button>
+            <Button variant="ghost" href="#gioi-thieu">Tìm hiểu thêm <img src={asset('1-VuesaxLinearArrowRight.svg')} alt="" /></Button>
+            <Button onClick={onDownload}><img src={asset('1-Download.svg')} alt="" /> Tải ứng dụng</Button>
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">

@@ -421,18 +421,66 @@ const guides = [
   }
 ]
 
+// Figma breakpoint: Tablet 768–1023, Mobile < 768 dùng chung bố cục accordion
+const COMPACT_GUIDE_QUERY = '(max-width: 1023px)'
+
+function useMediaQuery(query) {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches)
+  useEffect(() => {
+    const media = window.matchMedia(query)
+    const update = () => setMatches(media.matches)
+    update()
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [query])
+  return matches
+}
+
 function RegistrationGuide({ support = false }) {
   const [active, setActive] = useState(1)
   const [tab, setTab] = useState(0)
+  const compact = useMediaQuery(COMPACT_GUIDE_QUERY)
   const steps = guides[tab].steps
-  const selected = steps[(active || 1) - 1]
+  const current = active || 1
+  const selected = steps[current - 1]
+  const openFlow = index => { if (index !== tab) { setTab(index); setActive(1) } }
+
+  if (compact) return (
+      <section className="container content-section guide guide--compact">
+        {!support && <h2>Trở thành khách hàng của Viettel Money</h2>}
+        <div className="guide-panel">
+          {guides.map((guide, index) => {
+            const open = index === tab
+            return <div key={guide.name}>
+              <button type="button" className="guide-flow-toggle" aria-expanded={open} aria-controls={`guide-flow-${index}`} onClick={() => openFlow(index)}>{guide.name}</button>
+              {open && <div className="guide-step" id={`guide-flow-${index}`}>
+                <ol className="guide-stepper" aria-label={`Các bước ${guide.name}`}>
+                  {steps.map((step, i) => <li key={step.label}>
+                    <button type="button" aria-current={current === i + 1 ? 'step' : undefined} aria-label={`Bước ${i + 1}: ${step.label}`} onClick={() => setActive(i + 1)}>{i + 1}</button>
+                  </li>)}
+                </ol>
+                <h3 className="guide-step-title" aria-live="polite">{selected.label}</h3>
+                <div className="guide-carousel">
+                  <button type="button" className="guide-arrow guide-arrow--prev" aria-label="Bước trước" disabled={current === 1} onClick={() => setActive(current - 1)} />
+                  <div className="guide-phone"><div className="guide-screen">
+                    <img src={asset(selected.image)} alt={selected.label} loading="lazy" />
+                  </div></div>
+                  <button type="button" className="guide-arrow guide-arrow--next" aria-label="Bước tiếp theo" disabled={current === steps.length} onClick={() => setActive(current + 1)} />
+                </div>
+                {selected.description && <p className="guide-step-desc">{selected.description}</p>}
+              </div>}
+            </div>
+          })}
+        </div>
+        {!support && <a className="guide-all" href="/ho-tro">Xem tất cả</a>}
+      </section>
+  )
+
   return (
       <section className="container content-section guide">
         {!support && <h2>Trở thành khách hàng của Viettel Money</h2>}
         <div className="guide-labels" role="group" aria-label="Chủ đề hướng dẫn">
-          {guides.map((guide, index) => <button type="button" key={guide.name} aria-pressed={index === tab} onClick={() => {
-            if (index !== tab) { setTab(index); setActive(1) }
-          }}>{guide.name}</button>)}
+          {guides.map((guide, index) => <button type="button" key={guide.name} aria-pressed={index === tab} onClick={() => openFlow(index)}>{guide.name}</button>)}
         </div>
         <div className="guide-body">
           <div className="guide-phone"><div className="guide-screen">

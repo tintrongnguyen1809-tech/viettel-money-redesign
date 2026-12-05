@@ -783,3 +783,37 @@ dialog :is(p, form, img) { margin-top: 16px; }
   body:has(.download-bar) .qr-chip { display: none; }
   body:has(.download-bar) .floating-support, body:has(.download-bar) .back-to-top { bottom: 92px; }
 }
+
+/* ===== Pop-up responsive — Figma: Popups — Tablet (2983:12203), Popups — Mobile (2678:19103) =====
+   Selector "dialog, dialog[class]" để thắng các quy tắc riêng từng trang (cùng độ ưu tiên, nạp sau). */
+/* Tablet & mobile: nền tối 45%, hộp thoại 480px, bo 24, đệm 24/16; nút 56px bo 13 xếp dọc */
+@media (max-width: 1023px) {
+  dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+  dialog:not(.download-modal), dialog[class]:not(.download-modal) { width: min(480px, calc(100% - 32px)); padding: 24px 16px; border-radius: 24px; }
+  .pay-cancel-head h2, .package-detail header h2, .profile-modal h2, .logout-dialog h2 { font: 600 20px/34px var(--font-body); }
+  .pay-cancel-actions { grid-template-columns: 1fr; gap: 16px; }
+  .pay-cancel-actions .button { min-height: 56px; border-radius: 13px; font-size: 18px; }
+  .pay-cancel-actions .button--primary { order: -1; }
+  .pay-cancel-actions a.button--outline { color: var(--color-text); }
+  .pay-cancel-edit { font: 600 16px/1.3 var(--font-body); text-decoration: none; }
+  /* Chi tiết gói: 1 cột, chữ 14/16, nút Mua ngay 56px (Figma Popup — Chi tiết gói Data) */
+  .package-summary { grid-template-columns: 1fr; gap: 16px; padding: 16px; font-size: 14px; }
+  .package-summary aside { border-left: 0; padding: 0; }
+  .package-summary dt { font-size: 14px; }
+  .package-notes { margin-left: 0; }
+  .package-detail form { margin-top: 24px; gap: 16px; }
+  .package-detail form .button { height: 56px; margin-top: 8px; }
+}
+
+/* Mobile: bottom sheet tràn ngang, bo 2 góc trên, có thanh kéo 40×4 */
+@media (max-width: 767px) {
+  dialog, dialog[class]:not(.download-modal), dialog.download-modal {
+    width: 100%; max-width: 100%; max-height: calc(100dvh - 52px); overflow-y: auto;
+    margin: auto 0 0; padding: 12px 16px 24px; border-radius: 24px 24px 0 0;
+  }
+  dialog::before {
+    content: ''; display: block; flex: none; justify-self: center; align-self: center;
+    width: 40px; height: 4px; margin: 0 auto 16px; border-radius: 2px; background: var(--color-surface-subtle);
+  }
+  dialog .guide-close { top: 32px; }
+}

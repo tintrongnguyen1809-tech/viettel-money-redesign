@@ -17,6 +17,7 @@ import NewsDetailPage from './NewsDetailPage.jsx'
 import FaqPage from './FaqPage.jsx'
 import AboutPage from './AboutPage.jsx'
 import { signOutDemo } from '../demoSession.js'
+import useMediaQuery, { COMPACT_QUERY, MOBILE_QUERY } from '../useMediaQuery.js'
 import './access.css'
 
 const promotions = [
@@ -50,11 +51,18 @@ const numberedAsset = (name, index, extension) => asset(`${name}${index || ''}.$
 function Hero({ onDownload }) {
   const [slide, setSlide] = useState(0)
   const titles = ['Tài chính số', 'Vay tiền linh hoạt', 'Banner 3', 'Tích lũy']
+  const touchStart = useRef(null)
   function move(step) {
     setSlide(current => (current + step + titles.length) % titles.length)
   }
+  function endSwipe(event) {
+    if (touchStart.current === null) return
+    const distance = event.changedTouches[0].clientX - touchStart.current
+    touchStart.current = null
+    if (Math.abs(distance) > 40) move(distance < 0 ? 1 : -1)
+  }
   return (
-    <section className="hero" aria-label="Banner nổi bật">
+    <section className="hero" aria-label="Banner nổi bật" onTouchStart={event => { touchStart.current = event.touches[0].clientX }} onTouchEnd={endSwipe}>
       {slide === 0 ? <>
       <img className="hero-photo" src={asset('1-BgPhoto.png')} alt="" />
       <img className="hero-overlay" src={asset('1-OverlayGradient.svg')} alt="" />
@@ -206,7 +214,7 @@ function Benefits() {
 
 function Products({ onDemo }) {
   return (
-    <section className="container content-section">
+    <section className="container content-section products">
       <h2>Sản phẩm</h2>
       <p className="section-intro">Viettel Money cung cấp cho Khách hàng những sản phẩm với tính năng nổi trội</p>
       <div className="product-grid">
@@ -233,8 +241,40 @@ function Products({ onDemo }) {
   )
 }
 
+// Chấm phân trang cho hàng thẻ cuộn ngang trên mobile (Figma: Carousel → Pagination)
+function CarouselDots({ track, itemCount }) {
+  const [pages, setPages] = useState(1)
+  const [page, setPage] = useState(0)
+  useEffect(() => {
+    const element = track.current
+    if (!element) return
+    const update = () => {
+      const total = Math.max(1, Math.round(element.scrollWidth / element.clientWidth))
+      const maxScroll = element.scrollWidth - element.clientWidth
+      setPages(total)
+      setPage(maxScroll > 0 ? Math.round(element.scrollLeft / maxScroll * (total - 1)) : 0)
+    }
+    update()
+    element.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      element.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [track, itemCount])
+  if (pages < 2) return null
+  const goTo = index => {
+    const element = track.current
+    element.scrollTo({ left: (element.scrollWidth - element.clientWidth) * index / (pages - 1), behavior: 'smooth' })
+  }
+  return <div className="carousel-dots">
+    {Array.from({ length: pages }, (_, index) => <button type="button" key={index} aria-label={`Trang ${index + 1}`} aria-current={index === page ? 'true' : undefined} onClick={() => goTo(index)} />)}
+  </div>
+}
+
 function StorySection({ title, stories, imageGroup, filters = [], id, moreHref, cardLinks = {}, onDemo }) {
   const [filter, setFilter] = useState(filters[0])
+  const track = useRef(null)
   const visibleStories = stories.map((story, index) => ({ story, index }))
     .filter(({ story }) => filter === filters[0] || story[2] === filter)
 
@@ -253,7 +293,7 @@ function StorySection({ title, stories, imageGroup, filters = [], id, moreHref, 
           {filters.map((item) => <Button key={item} variant={item === filter ? 'primary' : 'outline'} aria-pressed={item === filter} onClick={() => setFilter(item)}>{item}</Button>)}
         </div>
       )}
-      <div className="story-grid">
+      <div className="story-grid" ref={track}>
         {visibleStories.map(({ story: [headline, date], index }) => {
           const target = cardLinks[index]
           return (
@@ -276,6 +316,7 @@ function StorySection({ title, stories, imageGroup, filters = [], id, moreHref, 
           )
         })}
       </div>
+      <CarouselDots track={track} itemCount={visibleStories.length} />
       {moreHref ? (
         <Button href={moreHref} onClick={e => navigateTo(moreHref, e)}>Xem thêm</Button>
       ) : (
@@ -286,15 +327,17 @@ function StorySection({ title, stories, imageGroup, filters = [], id, moreHref, 
 }
 
 function GettingStarted() {
+  const track = useRef(null)
   return (
     <>
       <section className="container content-section partners">
         <h2>Đối tác của Viettel Money</h2>
-        <div className="partner-grid">
+        <div className="partner-grid" ref={track}>
           {Array.from({ length: 5 }, (_, index) => (
             <div className="panel" key={index}><img src={numberedAsset('7-Logo', index, 'png')} alt="" loading="lazy" /></div>
           ))}
         </div>
+        <CarouselDots track={track} itemCount={5} />
       </section>
       <RegistrationGuide />
     </>
@@ -421,25 +464,10 @@ const guides = [
   }
 ]
 
-// Figma breakpoint: Tablet 768–1023, Mobile < 768 dùng chung bố cục accordion
-const COMPACT_GUIDE_QUERY = '(max-width: 1023px)'
-
-function useMediaQuery(query) {
-  const [matches, setMatches] = useState(() => window.matchMedia(query).matches)
-  useEffect(() => {
-    const media = window.matchMedia(query)
-    const update = () => setMatches(media.matches)
-    update()
-    media.addEventListener('change', update)
-    return () => media.removeEventListener('change', update)
-  }, [query])
-  return matches
-}
-
 function RegistrationGuide({ support = false }) {
   const [active, setActive] = useState(1)
   const [tab, setTab] = useState(0)
-  const compact = useMediaQuery(COMPACT_GUIDE_QUERY)
+  const compact = useMediaQuery(COMPACT_QUERY)
   const steps = guides[tab].steps
   const current = active || 1
   const selected = steps[current - 1]
@@ -588,6 +616,20 @@ function Security() {
   )
 }
 
+function MobileDownloadBar({ onDownload }) {
+  const mobile = useMediaQuery(MOBILE_QUERY)
+  const [open, setOpen] = useState(true)
+  if (!mobile || !open) return null
+  return (
+    <aside className="download-bar" aria-label="Tải ứng dụng Viettel Money">
+      <button type="button" className="download-bar-close" aria-label="Đóng thanh tải ứng dụng" onClick={() => setOpen(false)}>×</button>
+      <img src={asset('0-HeaderIcon.png')} alt="Viettel Money" />
+      <p>Thanh toán nhanh hơn, nhận thêm nhiều ưu đãi mỗi ngày.</p>
+      <Button onClick={onDownload}>Tải ngay</Button>
+    </aside>
+  )
+}
+
 export default function HomePage() {
   const [paymentPath, setPaymentPath] = useState(location.pathname)
   const [routeSearch, setRouteSearch] = useState(location.search)
@@ -644,6 +686,7 @@ export default function HomePage() {
           <GettingStarted />
         </div>
         <Security />
+        <MobileDownloadBar onDownload={onDownload} />
       </main>}
       <Footer onDownload={onDownload} initiallyExpanded={!payment && !loginPage && !registerPage && !loginSuccess} />
       {!loginPage && !registerPage && !loginSuccess && <>{!payment && <FloatingSupport hideQr={telecomPage || promotionPage || newsPage || faqPage || aboutPage} />}

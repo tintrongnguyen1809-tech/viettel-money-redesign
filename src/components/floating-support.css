@@ -35,3 +35,9 @@
   .qr-chip { padding: 8px 12px; font-size: 13px; }
   .chat-launcher img.chat-mascot, .chat-launcher > img { width: 52px; height: 52px; }
 }
+/* Lời nhắc trợ lý: hiện ~3s rồi mờ dần 0,3s (Figma: Dissolve, ease-out) */
+.chat-prompt-bubble { transition: opacity 0.3s ease-out; }
+.chat-prompt-bubble.is-leaving { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .chat-prompt-bubble { transition: none; }
+}

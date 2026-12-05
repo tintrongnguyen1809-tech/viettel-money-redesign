@@ -684,9 +684,16 @@ dialog :is(p, form, img) { margin-top: 16px; }
 
   /* Hệ sinh thái: điện thoại ở trên, danh sách lợi ích ở dưới */
   .benefit-layout { display: flex; flex-direction: column; gap: 24px; }
-  .benefit-phone { order: -1; width: 100%; height: auto; max-width: 264px; margin: 24px auto 0; }
-  .benefit-column { gap: 24px; padding-top: 0; }
-  .benefit-column--1 .benefit-item, .benefit-column--2 .benefit-item { gap: 8px; padding: 0; }
+  .benefit-layout { gap: 24px; }
+  .benefit-column { display: contents; }
+  .benefit-phone { order: var(--phone-order, -1); width: 100%; height: auto; max-width: 264px; margin: 0 auto; }
+  .benefit-column--1 .benefit-item, .benefit-column--2 .benefit-item { order: var(--item-order); gap: 8px; padding: 0; }
+  /* Mục đang chọn (Figma Feature Block — Focus): khung bo 16, đệm 16, gradient vàng → đỏ */
+  .benefit-column--1 .benefit-item.is-focused, .benefit-column--2 .benefit-item.is-focused {
+    gap: 4px; padding: 16px; border-radius: 16px;
+    background: linear-gradient(226deg, #c9a15a 4%, #be0029 34.4%, #ee0033 84%);
+    box-shadow: 0 8px 12px rgba(32, 33, 38, 0.08);
+  }
   .benefit-tag { padding: 4px 8px; font-size: 14px; }
   .benefit-column h3 { font-size: 16px; }
   .benefit-column p { font-size: 14px; }

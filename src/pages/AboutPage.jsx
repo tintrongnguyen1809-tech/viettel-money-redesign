@@ -37,12 +37,14 @@ export default function AboutPage({ onDownload, onDemo }) {
   return (
     <main className="about-page">
       <section className="about-hero" aria-label="Giới thiệu Viettel Money">
-        <img className="about-hero-cutout" src="/figma/about/hero-cutout.png" alt="" />
-        <img className="about-cloud about-cloud--1" src="/figma/about/cloud.svg" alt="" />
-        <img className="about-cloud about-cloud--2" src="/figma/about/cloud.svg" alt="" />
-        <div className="about-app-glass" aria-hidden="true">
-          <div className="about-app-badge">
-            <img src="/figma/1-VmHeroIconVm.png" alt="" />
+        <div className="about-hero-visual" aria-hidden="true">
+          <img className="about-hero-cutout" src="/figma/about/hero-cutout.png" alt="" />
+          <img className="about-cloud about-cloud--1" src="/figma/about/cloud.svg" alt="" />
+          <img className="about-cloud about-cloud--2" src="/figma/about/cloud.svg" alt="" />
+          <div className="about-app-glass">
+            <div className="about-app-badge">
+              <img src="/figma/1-VmHeroIconVm.png" alt="" />
+            </div>
           </div>
         </div>
         <div className="container about-hero-inner">

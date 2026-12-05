@@ -688,7 +688,7 @@ export default function HomePage() {
         <Security />
         <MobileDownloadBar onDownload={onDownload} />
       </main>}
-      <Footer onDownload={onDownload} initiallyExpanded={!payment && !loginPage && !registerPage && !loginSuccess} />
+      <Footer onDownload={onDownload} initiallyExpanded={!payment && !loginPage && !registerPage && !loginSuccess && !aboutPage} />
       {!loginPage && !registerPage && !loginSuccess && <>{!payment && <FloatingSupport hideQr={telecomPage || promotionPage || newsPage || faqPage || aboutPage} />}
       <a className="back-to-top icon-button" href="#top" aria-label="Về đầu trang"><img src={asset('13-SimpleLineIconsArrowUp.svg')} alt="" /></a></>}
       <dialog ref={logoutDialog} className="logout-dialog" aria-labelledby="logout-title" aria-describedby="logout-message">

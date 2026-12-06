@@ -16,6 +16,8 @@ import PromotionPage from './PromotionPage.jsx'
 import NewsPage from './NewsPage.jsx'
 import NewsDetailPage from './NewsDetailPage.jsx'
 import FaqPage from './FaqPage.jsx'
+import FaqAccordion from '../components/FaqAccordion.jsx'
+import { commonFaqs, FAQ_PAGE_PATH } from '../faqData.js'
 import AboutPage from './AboutPage.jsx'
 import { signOutDemo } from '../demoSession.js'
 import useMediaQuery, { COMPACT_QUERY, MOBILE_QUERY } from '../useMediaQuery.js'
@@ -534,21 +536,15 @@ function SupportPage() {
     <header className="support-banner"><h1>Hướng dẫn dịch vụ</h1><p>Hệ thống hỗ trợ hoàn toàn miễn phí qua tổng đài và trực tuyến<br />Mạng lưới hơn 200.000 điểm giao dịch trên toàn quốc</p></header>
     <small><a href="/">Trang chủ</a> / Hỗ trợ</small>
     <RegistrationGuide support />
+    {/* Figma: Support FAQ — Giải đáp thường gặp (3081:34475). 6 câu đầu của trang Hỏi đáp (Kevin chọn 06/12/2026, có câu trả lời nguyên văn từ viettelmoney.vn) */}
     <section className="support-faq container" id="faq"><h2>Giải đáp thường gặp</h2>
-      <ul>{supportQuestions.map(question => <li key={question}>{question}</li>)}</ul>
-      <span className="guide-all">Xem tất cả</span>
+      <FaqAccordion items={supportFaqs} />
+      <Button className="support-faq-all" href={FAQ_PAGE_PATH}>Xem tất cả</Button>
     </section>
   </main>
 }
 
-const supportQuestions = [
-  "1. Tôi muốn đổi thông tin cá nhân trên Viettel Money được không?",
-  "2. Hướng dẫn nâng cấp gói dịch vụ Viettel Money?",
-  "3. Làm sao để nạp tiền vào tài khoản ViettelPay?",
-  "4. Tôi quên mật khẩu đăng nhập Viettel Money có cách nào cấp lại mật khẩu không?",
-  "5. Cách xem lại thẻ cào đã mua trên Viettel Money?",
-  "6. Hạn mức chuyển tiền trên Viettel Money là bao nhiêu vậy?"
-]
+const supportFaqs = commonFaqs.slice(0, 6).map((item, index) => ({ ...item, number: index + 1 }))
 
 const securityNotes = [
   [
@@ -730,6 +726,7 @@ export default function HomePage() {
         <Security />
         <MobileDownloadBar onDownload={onDownload} />
       </main>}
+      {faqPage && <Security />}
       <Footer onDownload={onDownload} initiallyExpanded={!payment && !loginPage && !registerPage && !loginSuccess && !aboutPage} />
       {!loginPage && !registerPage && !loginSuccess && <>{!payment && <FloatingSupport hideQr={telecomPage || promotionPage || newsPage || faqPage || aboutPage} />}
       <a className="back-to-top icon-button" href="#top" aria-label="Về đầu trang"><img src={asset('13-SimpleLineIconsArrowUp.svg')} alt="" /></a></>}

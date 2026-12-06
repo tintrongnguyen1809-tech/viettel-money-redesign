@@ -51,13 +51,71 @@ const phoneServices = ['Nạp data', 'Nạp ĐT', 'Mua Thẻ ĐT', 'ĐT trả sa
 const asset = (name) => `/figma/${name}`
 const numberedAsset = (name, index, extension) => asset(`${name}${index || ''}.${extension}`)
 
+// Tự chuyển banner mỗi 3,5s (Kevin yêu cầu 06/12/2026). Dừng khi rê chuột/focus vào banner,
+// khi tab bị ẩn, hoặc khi người dùng bật "giảm chuyển động". Bấm chuyển tay thì đếm lại từ đầu.
+const HERO_AUTOPLAY_MS = 3500
+
+// Banner 2–4 trên tablet/mobile theo Figma "Mobile / Home — Hero Carousel" (2997:13125) và
+// "Tablet / Home — Hero Carousel" (2997:12334): khung 560px, chữ góc trên trái, ảnh neo đáy phải.
+function CompactCampaign({ slide, onDownload }) {
+  const brand = <strong className="cm-brand"><img src={asset('1-VmHeroIconVm.png')} alt="" />viettel money</strong>
+  if (slide === 1) return (
+    <div className="cm cm--loan">
+      <img className="cm-loan-art" src={asset('banner-2.png')} alt="" />
+      <div className="cm-copy">
+        {brand}
+        <span className="cm-category">GIẢI PHÁP TÀI CHÍNH</span>
+        <h1>Vay tiền linh hoạt</h1>
+        <p>Khám phá các khoản vay từ đối tác và xem điều kiện đăng ký trên ứng dụng Viettel Money.</p>
+        <div className="cm-actions">
+          <Button onClick={onDownload}>Xem lựa chọn vay</Button>
+          <button type="button" className="cm-link" onClick={onDownload}>Tìm hiểu thêm <span aria-hidden="true">→</span></button>
+        </div>
+        <small>Lãi suất, phí và điều kiện tùy từng sản phẩm vay.</small>
+      </div>
+    </div>
+  )
+  if (slide === 2) return (
+    <div className="cm cm--flight">
+      <span className="cm-crop cm-plane" aria-hidden="true"><img src={asset('banner-3.png')} alt="" /></span>
+      <span className="cm-crop cm-attendant" aria-hidden="true"><img src={asset('banner-3.png')} alt="" /></span>
+      <div className="cm-copy">
+        {brand}
+        <h1>BÍ QUYẾT</h1>
+        <p className="cm-search"><img src={asset('0-VuesaxLinearSearchApple.svg')} alt="" />MUA VÉ MÁY BAY GIÁ RẺ</p>
+        <p>10 MẸO GIÚP TIẾT KIỆM TỐI ĐA</p>
+      </div>
+    </div>
+  )
+  return (
+    <div className="cm cm--savings">
+      <span className="cm-crop cm-savings-art" aria-hidden="true"><img src={asset('banner-4.png')} alt="" /></span>
+      <div className="cm-copy">
+        {brand}
+        <div className="cm-rate">
+          <div className="cm-rate-lead"><Button onClick={onDownload}>TÍCH LŨY</Button><span>LỜI TỚI</span></div>
+          <h1 aria-label="9,2 phần trăm mỗi năm"><b>9,2</b><span><strong>%</strong>Năm</span></h1>
+        </div>
+        <p>Nhận tiền lời mỗi ngày - Thao tác dễ dàng - An toàn tuyệt đối</p>
+      </div>
+    </div>
+  )
+}
+
 function Hero({ onDownload }) {
   const [slide, setSlide] = useState(0)
-  const titles = ['Tài chính số', 'Vay tiền linh hoạt', 'Banner 3', 'Tích lũy']
+  const [paused, setPaused] = useState(false)
+  const compact = useMediaQuery(COMPACT_QUERY)
+  const titles = ['Tài chính số', 'Vay tiền linh hoạt', 'Bí quyết mua vé máy bay giá rẻ', 'Tích lũy']
   const touchStart = useRef(null)
   function move(step) {
     setSlide(current => (current + step + titles.length) % titles.length)
   }
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const timer = setTimeout(() => { if (!document.hidden) move(1) }, HERO_AUTOPLAY_MS)
+    return () => clearTimeout(timer)
+  }, [slide, paused])
   function endSwipe(event) {
     if (touchStart.current === null) return
     const distance = event.changedTouches[0].clientX - touchStart.current
@@ -65,7 +123,10 @@ function Hero({ onDownload }) {
     if (Math.abs(distance) > 40) move(distance < 0 ? 1 : -1)
   }
   return (
-    <section className="hero" aria-label="Banner nổi bật" onTouchStart={event => { touchStart.current = event.touches[0].clientX }} onTouchEnd={endSwipe}>
+    <section className="hero" aria-label="Banner nổi bật" aria-roledescription="carousel"
+      onPointerEnter={event => { if (event.pointerType === 'mouse') setPaused(true) }} onPointerLeave={event => { if (event.pointerType === 'mouse') setPaused(false) }}
+      onFocus={event => { if (event.target.matches(':focus-visible')) setPaused(true) }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false) }}
+      onTouchStart={event => { touchStart.current = event.touches[0].clientX }} onTouchEnd={endSwipe}>
       {slide === 0 ? <>
       <img className="hero-photo" src={asset('1-BgPhoto.png')} alt="" />
       <img className="hero-overlay" src={asset('1-OverlayGradient.svg')} alt="" />
@@ -87,7 +148,7 @@ function Hero({ onDownload }) {
           <div className="hero-qr"><img src={asset('1-VietqrImage1.png')} alt="" /><div><strong>VietQR</strong><br />Quét — Trả ngay</div></div>
         </div>
       </div>
-      </> : (
+      </> : compact ? <CompactCampaign slide={slide} onDownload={onDownload} /> : (
         <div className={`campaign campaign--${slide + 1}`}>
           <img className="campaign-art" src={asset(`banner-${slide + 1}.png`)} alt={slide === 2 ? titles[slide] : ''} />
           {slide === 1 && <div className="campaign-copy">

@@ -34,6 +34,16 @@ const productCards = [
   },
 ]
 
+// Mây mobile theo Figma "Hero visual" (2676:19200): Clouds (2676:19140) + Mây che đáy thúng (2676:19157).
+// [x, y, rộng, cao, độ mờ đục, độ nhoè] — toạ độ trong ô ảnh (358×255 mobile, 373×299 tablet);
+// bỏ các đám mây nằm ngoài cả hai ô.
+const heroClouds = [
+  [-51, -26, 221, 111, 0.95, 15], [51, -38, 196, 102, 0.9, 15], [162, -17, 162, 85, 0.8, 15], [298, -47, 179, 98, 0.85, 15],
+  [-68, 60, 179, 94, 0.7, 15], [-43, 164, 153, 77, 0.55, 15], [239, 239, 179, 72, 0.6, 15],
+  [-85, 273, 298, 111, 0.95, 15], [128, 290, 324, 102, 0.95, 15],
+  [-65, 231, 196, 60, 0.96, 12], [114, 210, 221, 68, 0.96, 12], [241, 201, 153, 60, 0.96, 12], [24, 227, 179, 51, 0.96, 12],
+]
+
 export default function AboutPage({ onDownload, onDemo }) {
   // Trang dựng sau khi tải nên trình duyệt không tự cuộn tới #san-pham (link "Sản phẩm" ở footer).
   useEffect(() => {
@@ -47,6 +57,11 @@ export default function AboutPage({ onDownload, onDemo }) {
           <img className="about-hero-cutout" src="/figma/about/hero-cutout.png" alt="" />
           <img className="about-cloud about-cloud--1" src="/figma/about/cloud.svg" alt="" />
           <img className="about-cloud about-cloud--2" src="/figma/about/cloud.svg" alt="" />
+          <div className="about-hero-clouds">
+            {heroClouds.map(([x, y, w, h, opacity, blur]) => (
+              <span key={`${x},${y}`} style={{ left: x, top: y, width: w, height: h, opacity, filter: `blur(${blur}px)` }} />
+            ))}
+          </div>
           <div className="about-app-glass">
             <div className="about-app-badge">
               <img src="/figma/1-VmHeroIconVm.png" alt="" />

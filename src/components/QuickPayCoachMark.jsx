@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Button from './Button.jsx'
-import useMediaQuery, { COMPACT_QUERY } from '../useMediaQuery.js'
+import useMediaQuery from '../useMediaQuery.js'
 import './coach-mark.css'
 
 // Figma: Desktop - Prototype › "Coach mark — Dịch vụ nhanh" (3599:30292).
@@ -12,7 +12,14 @@ const OPEN_DELAY_MS = 600
 const HOLE_PADDING = { x: 36, y: 32 }
 const VIEWPORT_GAP = 8
 
+// Bản đầy đủ (mascot + bong bóng phía trên vùng rọi) cần ~700px chiều cao: 420 phía trên + lỗ 228 + lề.
+// Màn hẹp hoặc thấp hơn dùng bản gọn: bong bóng ngay dưới vùng rọi.
+const COMPACT_COACH_QUERY = '(max-width: 1023px), (max-height: 699px)'
+const COMPACT_BUBBLE_ESTIMATE = 230
+
+// Thêm ?huong-dan vào địa chỉ để xem lại hướng dẫn dù đã xem trong phiên này (tiện khi duyệt thiết kế).
 function alreadySeen() {
+  if (new URLSearchParams(location.search).has('huong-dan')) return false
   try { return sessionStorage.getItem(STORAGE_KEY) === '1' } catch { return false }
 }
 
@@ -43,7 +50,7 @@ function dimPath({ left: x, top: y, width: w, height: h }) {
 }
 
 export default function QuickPayCoachMark({ targetRef }) {
-  const compact = useMediaQuery(COMPACT_QUERY)
+  const compact = useMediaQuery(COMPACT_COACH_QUERY)
   const [open, setOpen] = useState(false)
   const [leaving, setLeaving] = useState(false)
   const [hole, setHole] = useState(null)
@@ -56,7 +63,7 @@ export default function QuickPayCoachMark({ targetRef }) {
     const observer = new IntersectionObserver(([entry]) => {
       clearTimeout(timer)
       if (entry.isIntersecting) timer = setTimeout(() => { observer.disconnect(); setOpen(true) }, OPEN_DELAY_MS)
-    }, { threshold: 0.9 })
+    }, { threshold: 0.6 })
     observer.observe(target)
     return () => { clearTimeout(timer); observer.disconnect() }
   }, [targetRef])
@@ -66,7 +73,10 @@ export default function QuickPayCoachMark({ targetRef }) {
     if (!open) return
     const current = measureHole(targetRef.current)
     if (!current) return
-    const desiredTop = compact ? 96 : Math.max(444, Math.min(570, window.innerHeight - current.height - 72))
+    const viewport = window.innerHeight
+    const desiredTop = compact
+      ? Math.max(16, Math.min(96, viewport - current.height - 20 - COMPACT_BUBBLE_ESTIMATE))
+      : Math.max(444, Math.min(570, viewport - current.height - 72))
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollBy({ top: current.top - desiredTop, behavior: reduceMotion ? 'auto' : 'smooth' })
   }, [open, compact])

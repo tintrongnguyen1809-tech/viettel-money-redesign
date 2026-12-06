@@ -31,7 +31,7 @@ export default function FaqPage({ onDownload }) {
 
   return (
     <main className="faq-page container">
-      <nav className="faq-breadcrumb" aria-label="Breadcrumb">
+      <nav className="breadcrumb faq-breadcrumb" aria-label="Breadcrumb">
         <a href="/">Trang chủ</a><span aria-hidden="true">/</span>
         <a href="/ho-tro">Hỗ trợ</a><span aria-hidden="true">/</span>
         <span aria-current="page">Hỏi đáp và tư vấn</span>

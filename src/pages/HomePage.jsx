@@ -534,7 +534,9 @@ function RegistrationGuide({ support = false }) {
 function SupportPage() {
   return <main className="support-page">
     <header className="support-banner"><h1>Hướng dẫn dịch vụ</h1><p>Hệ thống hỗ trợ hoàn toàn miễn phí qua tổng đài và trực tuyến<br />Mạng lưới hơn 200.000 điểm giao dịch trên toàn quốc</p></header>
-    <small><a href="/">Trang chủ</a> / Hỗ trợ</small>
+    <nav className="breadcrumb container" aria-label="Breadcrumb">
+      <a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Hỗ trợ</span>
+    </nav>
     <RegistrationGuide support />
     {/* Figma: Support FAQ — Giải đáp thường gặp (3081:34475). 6 câu đầu của trang Hỏi đáp (Kevin chọn 06/12/2026, có câu trả lời nguyên văn từ viettelmoney.vn) */}
     <section className="support-faq container" id="faq"><h2>Giải đáp thường gặp</h2>

@@ -598,7 +598,11 @@ dialog :is(p, form, img) { margin-top: 16px; }
 .guide-all { text-decoration: none; }
 .support-banner { min-height: clamp(190px,20vw,320px); text-align: center; display: grid; align-content: center; color: white; background: #e03 url('/figma/support-banner.png') center / cover; }
 .support-banner h1 { font-size: clamp(32px,4vw,56px); }
-.support-page > small { display: block; margin: 4px 1%; }
+/* Breadcrumb dùng chung (Figma component Breadcrumb): Roboto 14, mục đã qua màu đỏ, dấu "/" và trang hiện tại màu xám */
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--color-text-secondary); font: 400 14px/1.3 var(--font-body); }
+.breadcrumb a { color: var(--color-primary); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.support-page > .breadcrumb { padding-top: 24px; }
 .support-page .content-section.guide { border: 0; box-shadow: none; min-height: auto; padding-bottom: 88px; }
 /* Figma 3081:34475: tiêu đề FS Magistral Medium 40, 6 câu dropdown, nút Xem tất cả 52px */
 .support-faq { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 92px clamp(0px, 8.5vw, 72px); }

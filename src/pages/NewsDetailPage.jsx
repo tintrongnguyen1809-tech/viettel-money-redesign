@@ -1,3 +1,4 @@
+import Button from '../components/Button.jsx'
 import './news.css'
 
 const newsRelated = [
@@ -38,6 +39,55 @@ const promoRelated = [
   },
 ]
 
+// Trang chính thức có bảng 134 tuyến (đã kiểm tra 06/12/2026)
+const BUS_ROUTES_URL = 'https://viettelmoney.vn/mua-ve-xe-buyt/'
+
+// Hướng dẫn trong bài xe buýt — Figma "Guide / Thanh toán mua vé xe buýt" (3081:34311)
+const busGuideTabs = [
+  ['Đăng ký/Đăng nhập', '/ho-tro'],
+  ['5 cách nạp tiền vào Viettel Money', '/ho-tro'],
+  ['Thanh toán mua vé xe buýt', null],
+]
+const busGuideSteps = [
+  'Khách hàng lên chuyến xe buýt phù hợp với lộ trình di chuyển',
+  'Mở ứng dụng Viettel Money → Chọn icon “QR thanh toán”',
+  'Nhập mật khẩu để lấy mã QR thanh toán',
+  'Hướng mã QR vào đầu đọc thiết bị trên xe buýt',
+  'Khách hàng nhận vé giấy từ máy in và bắt đầu chuyến đi.',
+]
+
+function BusGuide({ navigateTo }) {
+  return (
+    <section className="bus-guide" aria-labelledby="bus-guide-title">
+      <h2 id="bus-guide-title">Hướng dẫn thanh toán mua vé xe buýt tại TP.HCM</h2>
+      {/* Dùng lại tab mũi tên của khối hướng dẫn trang chủ (cùng component Step Tab trong Figma); 2 tab đầu mở trang Hỗ trợ */}
+      <div className="guide-labels" role="group" aria-label="Chủ đề hướng dẫn">
+        {busGuideTabs.map(([label, href]) => href
+          ? <button type="button" key={label} aria-pressed="false" onClick={e => navigateTo(e, href)}>{label}</button>
+          : <button type="button" key={label} aria-pressed="true">{label}</button>)}
+      </div>
+      <div className="bus-guide-row">
+        <img className="bus-guide-mockup" src="/figma/promotions/bus-guide-mockup.png" alt="Quét mã QR Viettel Money trên thiết bị xe buýt — Thanh toán quét mã QR nhanh chóng, tiện lợi" loading="lazy" />
+        <ol className="bus-guide-steps">
+          {busGuideSteps.map((step, index) => <li key={step}><span aria-hidden="true">{index + 1}</span>{step}</li>)}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+// Đoạn chữ có in đậm / đường dẫn: chuỗi thường, { b } in đậm, { href, label } link đỏ (b: true để vừa đậm vừa link)
+function Rich({ parts }) {
+  return parts.map((part, index) => {
+    if (typeof part === 'string') return part
+    if (part.href) {
+      const link = <a key={index} className="news-inline-link" href={part.href} target="_blank" rel="noopener noreferrer">{part.label}</a>
+      return part.b ? <strong key={index}>{link}</strong> : link
+    }
+    return <strong key={index}>{part.b}</strong>
+  })
+}
+
 const articles = {
   visa: {
     parentLabel: 'Thương hiệu',
@@ -77,30 +127,93 @@ const articles = {
       { type: 'p', text: 'Danh hiệu Công ty Fintech Tiêu biểu là cột mốc để Viettel Money tiếp tục đầu tư công nghệ, đa dạng dịch vụ và nâng cao chất lượng trải nghiệm, đồng hành cùng Việt Nam trên hành trình vươn mình thành nền kinh tế số.' },
     ],
   },
+  // Figma: Promotion Detail — Xe buýt (3081:34274). Chữ lấy đúng từ Figma.
   bus: {
     parentLabel: 'Khuyến mãi',
     parentHref: '/khuyen-mai',
-    relatedTitle: 'Ưu đãi khác',
+    relatedTitle: 'Tin tức khác',
     relatedHref: '/khuyen-mai',
     related: promoRelated,
     title: 'Đi xe buýt miễn phí tại TP.HCM cùng Viettel Money',
     blocks: [
       { type: 'lead', text: 'Đi xe buýt không tốn tiền vé, quét mã QR tiện lợi cùng Viettel Money! Từ ngày 01/07 đến hết ngày 31/12/2026, TP.HCM triển khai chính sách hỗ trợ 100% giá vé trên 134 tuyến xe buýt nội tỉnh. Hành khách có thể sử dụng Viettel Money để quét mã QR, xác thực lượt đi ngay trên xe mà không cần thanh toán tiền vé đối với các tuyến thuộc chương trình.' },
       { type: 'p', text: 'Cùng Viettel Money tìm hiểu chính sách xe buýt miễn phí tại TP.HCM, danh sách tuyến áp dụng và cách sử dụng ứng dụng để mỗi chuyến đi thêm thuận tiện!' },
-      { type: 'image', src: '/figma/promotions/promo-bus.png', alt: 'Đi xe buýt miễn phí tại TP.HCM cùng Viettel Money' },
+      { type: 'image', src: '/figma/promotions/promo-bus.png', alt: 'Đi xe buýt miễn phí tại TP.HCM cùng Viettel Money', variant: 'wide' },
+      { type: 'button', label: 'Khám phá ngay' },
+      { type: 'hr' },
       { type: 'h2', text: '1. TP.HCM miễn phí 100% giá vé trên 134 tuyến xe buýt' },
-      { type: 'p', text: 'Nhằm khuyến khích người dân sử dụng phương tiện giao thông công cộng, TP.HCM triển khai chính sách hỗ trợ toàn bộ giá vé trên 134 tuyến xe buýt nội tỉnh từ ngày 01/07 đến hết ngày 31/12/2026. Chính sách áp dụng cho tất cả hành khách đi trên các tuyến thuộc danh mục, không phân biệt độ tuổi, nghề nghiệp hay nơi cư trú.' },
+      { type: 'p', text: 'Nhằm khuyến khích người dân sử dụng phương tiện giao thông công cộng, TP.HCM triển khai chính sách hỗ trợ toàn bộ giá vé trên 134 tuyến xe buýt nội tỉnh từ ngày 01/07 đến hết ngày 31/12/2026.' },
+      { type: 'p', text: 'Chính sách áp dụng cho tất cả hành khách đi trên các tuyến thuộc danh mục, không phân biệt độ tuổi, nghề nghiệp hay nơi cư trú.' },
+      { type: 'p', text: 'Chương trình được triển khai theo hai giai đoạn:' },
       { type: 'ul', items: [
-        'Giai đoạn 1 (01/07–30/09/2026): Hành khách được miễn phí 100% giá vé, chưa bắt buộc xác thực hoặc định danh khi lên xe.',
-        'Giai đoạn 2 (01/10–31/12/2026): Tiếp tục miễn phí 100% giá vé, đồng thời yêu cầu hành khách xác thực lượt đi thông qua căn cước, VNeID, thẻ ngân hàng hoặc ví điện tử Viettel Money.',
+        [{ b: 'Giai đoạn 1 (01/07–30/09/2026):' }, ' Hành khách được miễn phí 100% giá vé, chưa bắt buộc xác thực hoặc định danh khi lên xe.'],
+        [{ b: 'Giai đoạn 2 (01/10–31/12/2026):' }, ' Tiếp tục miễn phí 100% giá vé, đồng thời yêu cầu hành khách xác thực lượt đi thông qua căn cước, VNeID, thẻ ngân hàng, ví điện tử như ', { b: 'Viettel Money' }, ' hoặc các phương thức được chấp nhận khác.'],
       ] },
-      { type: 'h2', text: '2. Hướng dẫn xác thực lượt đi bằng Viettel Money' },
-      { type: 'image', src: '/figma/promotions/promo-bus-guide.png', alt: 'Hướng dẫn quét QR Viettel Money trên xe buýt' },
-      { type: 'ol', items: [
-        'Mở ứng dụng Viettel Money trên điện thoại.',
-        'Chọn tính năng Quét mã QR trên màn hình chính.',
-        'Quét mã QR đặt tại cửa lên xe buýt để xác thực lượt đi 0 đồng.',
-      ] },
+      { type: 'p', text: 'Như vậy, từ ngày 01/10/2026, hành khách vẫn được đi xe buýt miễn phí trên các tuyến đủ điều kiện nhưng cần thực hiện xác thực khi lên xe theo hướng dẫn của đơn vị vận hành.' },
+      { type: 'hr' },
+      { type: 'h3', text: 'Những tuyến xe buýt nào tại TP.HCM được miễn phí?' },
+      { type: 'p', text: 'Chính sách áp dụng cho 134 tuyến xe buýt nội tỉnh, gồm 109 tuyến được ngân sách hỗ trợ kinh phí hoạt động và 25 tuyến không được trợ giá.' },
+      { type: 'p', text: 'Lưu ý, chính sách không áp dụng với một số loại hình như xe buýt liên tỉnh, xe buýt thoáng nóc phục vụ khách du lịch và các tuyến kết nối trung tâm đô thị, khu du lịch với cảng hàng không.' },
+      { type: 'p', parts: [{ b: 'Xem danh sách đầy đủ 134 tuyến xe buýt miễn phí tại:' }, ' ', { href: BUS_ROUTES_URL, label: 'viettelmoney.vn/mua-ve-xe-buyt' }] },
+      { type: 'hr' },
+      { type: 'h2', text: '2. Đi xe buýt miễn phí bằng Viettel Money có gì tiện lợi?' },
+      { type: 'p', text: 'Bên cạnh các phương thức xác thực được chấp nhận khác, hành khách có thể sử dụng ứng dụng Viettel Money để ghi nhận lượt đi khi sử dụng dịch vụ xe buýt tại TP.HCM.' },
+      { type: 'h3', text: 'Quét QR nhanh chóng ngay trên xe' },
+      { type: 'p', text: 'Thay vì chuẩn bị vé giấy trước chuyến đi, hành khách có thể mở ứng dụng Viettel Money, lấy mã QR và đưa đến thiết bị đọc mã trên xe buýt.' },
+      { type: 'p', text: 'Thao tác quét mã giúp ghi nhận lượt sử dụng dịch vụ theo quy trình của đơn vị vận hành.' },
+      { type: 'h3', text: 'Không cần thanh toán tiền vé trên tuyến được hỗ trợ' },
+      { type: 'p', text: 'Trong thời gian triển khai chính sách, hành khách sử dụng các tuyến xe buýt thuộc danh mục được hỗ trợ 100% giá vé.' },
+      { type: 'p', text: 'Việc quét mã QR bằng Viettel Money nhằm phục vụ xác thực và ghi nhận lượt đi, không làm phát sinh tiền vé đối với chuyến đi đủ điều kiện miễn phí.' },
+      { type: 'h3', text: 'Thuận tiện cho hành trình hằng ngày' },
+      { type: 'p', text: 'Đối với học sinh, sinh viên, người đi làm hoặc hành khách thường xuyên sử dụng xe buýt, Viettel Money mang đến thêm một lựa chọn xác thực bằng điện thoại, giúp việc di chuyển trở nên chủ động và thuận tiện hơn.' },
+      { type: 'hr' },
+      { type: 'h2', text: '3. Hướng dẫn đi xe buýt miễn phí bằng Viettel Money' },
+      { type: 'bus-guide' },
+      { type: 'p', text: 'Bạn có thể sử dụng Viettel Money để quét mã QR trên thiết bị xe buýt theo các bước sau:' },
+      { type: 'h3', text: 'Bước 1: Tải và đăng nhập Viettel Money' },
+      { type: 'p', text: 'Tải ứng dụng Viettel Money trên App Store hoặc Google Play. Nếu chưa có tài khoản, hãy đăng ký bằng số điện thoại, xác thực OTP và hoàn tất xác thực thông tin theo hướng dẫn.' },
+      { type: 'h3', text: 'Bước 2: Lựa chọn tuyến xe buýt phù hợp' },
+      { type: 'p', text: 'Tra cứu tuyến xe, điểm đón và hành trình di chuyển. Kiểm tra tuyến xe có thuộc danh sách 134 tuyến đang được hỗ trợ 100% giá vé hay không.' },
+      { type: 'h3', text: 'Bước 3: Mở tính năng QR thanh toán' },
+      { type: 'p', text: 'Khi lên xe, mở ứng dụng Viettel Money và chọn biểu tượng “QR thanh toán” tại màn hình chính.' },
+      { type: 'h3', text: 'Bước 4: Lấy mã QR và quét trên xe' },
+      { type: 'p', text: 'Nhập mật khẩu ứng dụng để hiển thị mã QR, sau đó hướng mã QR đến đầu đọc của thiết bị trên xe buýt theo hướng dẫn của nhân viên phục vụ.' },
+      { type: 'h3', text: 'Bước 5: Hoàn tất xác thực và bắt đầu chuyến đi' },
+      { type: 'p', text: 'Sau khi thiết bị ghi nhận thành công, nhận vé giấy từ máy in nếu hệ thống cung cấp và bắt đầu hành trình.' },
+      { type: 'p', text: 'Với các tuyến thuộc chính sách hỗ trợ 100% giá vé, hành khách không phải trả tiền vé cho lượt đi đủ điều kiện.' },
+      { type: 'p', parts: [{ b: 'Lưu ý:' }, ' Quy trình thao tác có thể được điều chỉnh theo thiết bị và hướng dẫn vận hành thực tế trên từng tuyến. Hãy làm theo chỉ dẫn của nhân viên phục vụ nếu gặp khó khăn trong quá trình quét mã.'] },
+      { type: 'hr' },
+      { type: 'h2', text: '4. Những lưu ý khi đi xe buýt miễn phí tại TP.HCM' },
+      { type: 'p', text: 'Để sử dụng dịch vụ thuận tiện, hành khách cần lưu ý một số thông tin:' },
+      { type: 'h3', text: 'Kiểm tra tuyến xe trước khi di chuyển' },
+      { type: 'p', text: 'Không phải tất cả các tuyến xe buýt tại TP.HCM đều thuộc chương trình. Hành khách nên tra cứu danh sách tuyến áp dụng trước chuyến đi.' },
+      { type: 'h3', text: 'Thực hiện xác thực khi lên xe' },
+      { type: 'p', text: 'Từ ngày 01/10/2026, hành khách cần xác thực lượt sử dụng dịch vụ bằng một trong các phương thức được chấp nhận để hưởng chính sách miễn phí.' },
+      { type: 'h3', text: 'Chuẩn bị ứng dụng trước chuyến đi' },
+      { type: 'p', text: 'Nếu lựa chọn Viettel Money, hành khách nên đăng nhập và kiểm tra tính năng QR thanh toán trước khi lên xe nhằm hạn chế gián đoạn thao tác.' },
+      { type: 'h3', text: 'Tuân thủ quy định trên phương tiện' },
+      { type: 'p', text: 'Hành khách cần xếp hàng, lên xuống xe đúng quy định, giữ gìn vệ sinh chung và ưu tiên chỗ ngồi cho người cao tuổi, người khuyết tật, phụ nữ mang thai và trẻ nhỏ.' },
+      { type: 'button', label: 'Vào Viettel Money ngay' },
+      { type: 'hr' },
+      { type: 'h2', text: '5. Câu hỏi thường gặp về đi xe buýt miễn phí cùng Viettel Money' },
+      { type: 'h3', text: 'Đi xe buýt tại TP.HCM có được miễn phí hoàn toàn không?' },
+      { type: 'p', text: 'Có. Từ ngày 01/07 đến hết ngày 31/12/2026, TP.HCM hỗ trợ 100% giá vé đối với hành khách trên 134 tuyến xe buýt nội tỉnh thuộc danh mục áp dụng. Hành khách không phải trả tiền vé khi đáp ứng điều kiện của chính sách.' },
+      { type: 'h3', text: 'Quét mã QR bằng Viettel Money có bị trừ tiền không?' },
+      { type: 'p', text: 'Đối với lượt đi trên tuyến thuộc chương trình hỗ trợ 100% giá vé, thao tác quét mã để ghi nhận lượt đi không làm phát sinh tiền vé theo chính sách áp dụng.' },
+      { type: 'h3', text: 'Làm sao biết tuyến xe buýt nào được miễn phí?' },
+      { type: 'p', parts: ['Hành khách có thể xem danh sách 134 tuyến xe buýt tại trang ', { href: BUS_ROUTES_URL, label: 'Mua vé xe buýt – Viettel Money' }, ', sử dụng ứng dụng MultiGo hoặc tra cứu thông tin từ Trung tâm Quản lý Giao thông công cộng TP.HCM.'] },
+      { type: 'h3', text: 'Không có tài khoản ngân hàng có đi xe buýt miễn phí được không?' },
+      { type: 'p', text: 'Có. Chính sách hỗ trợ giá vé không yêu cầu hành khách bắt buộc có tài khoản ngân hàng. Bạn có thể lựa chọn phương thức xác thực phù hợp theo hướng dẫn của đơn vị vận hành.' },
+      { type: 'h3', text: 'Nếu không xác thực được lượt đi, tôi cần làm gì?' },
+      { type: 'p', text: 'Hành khách nên thông báo ngay cho nhân viên phục vụ hoặc lái xe để được hướng dẫn. Ngoài ra, có thể liên hệ Tổng đài 1022, nhấn phím 9, để được hỗ trợ các vấn đề liên quan đến hoạt động xe buýt tại TP.HCM.' },
+      { type: 'hr' },
+      { type: 'h2', text: '6. Viettel Money đồng hành cùng những chuyến xe xanh' },
+      { type: 'p', text: 'Việc TP.HCM triển khai miễn phí vé xe buýt là một bước tiến trong nỗ lực khuyến khích người dân lựa chọn phương tiện giao thông công cộng, hướng đến giảm ùn tắc và xây dựng đô thị xanh.' },
+      { type: 'p', text: 'Đồng hành cùng chính sách này, Viettel Money góp phần mang đến trải nghiệm xác thực điện tử thuận tiện, giúp hành khách tiếp cận phương thức thanh toán và sử dụng dịch vụ giao thông hiện đại.' },
+      { type: 'p', parts: [{ b: 'Đi xe buýt không tốn tiền – Thêm kết nối, thêm trải nghiệm cùng Viettel Money!' }] },
+      { type: 'p', text: 'Tải hoặc mở ứng dụng Viettel Money, chuẩn bị mã QR và trải nghiệm những chuyến xe buýt miễn phí tại TP.HCM ngay hôm nay.' },
+      { type: 'button', label: 'Vào Viettel Money ngay' },
+      { type: 'p', parts: [{ href: BUS_ROUTES_URL, label: 'Xem hướng dẫn và danh sách tuyến xe buýt tại Viettel Money', b: true }] },
     ],
   },
   'promo-25k': {
@@ -174,7 +287,10 @@ export default function NewsDetailPage({ slug = 'visa', onDemo, onDownload }) {
             if (block.type === 'h2') return <h2 key={index} className="news-subheading">{block.text}</h2>
             if (block.type === 'h3') return <h3 key={index} className="news-subheading-sm">{block.text}</h3>
             if (block.type === 'strong-p') return <p key={index}><strong>{block.label}</strong> {block.text}</p>
-            if (block.type === 'ul') return <ul key={index} className="news-list">{block.items.map(item => <li key={item}>{item}</li>)}</ul>
+            if (block.type === 'hr') return <hr key={index} className="news-divider" />
+            if (block.type === 'button') return <div key={index} className="news-button-row"><Button className="news-button" onClick={onDownload}>{block.label}</Button></div>
+            if (block.type === 'bus-guide') return <BusGuide key={index} navigateTo={navigateTo} />
+            if (block.type === 'ul') return <ul key={index} className="news-list">{block.items.map((item, i) => <li key={i}>{Array.isArray(item) ? <Rich parts={item} /> : item}</li>)}</ul>
             if (block.type === 'ol') return <ol key={index} className="news-list">{block.items.map(item => <li key={item}>{item}</li>)}</ol>
             if (block.type === 'image') {
               return (
@@ -183,7 +299,7 @@ export default function NewsDetailPage({ slug = 'visa', onDemo, onDownload }) {
                 </figure>
               )
             }
-            return <p key={index}>{block.text}</p>
+            return <p key={index}>{block.parts ? <Rich parts={block.parts} /> : block.text}</p>
           })}
 
           <aside className="news-app-cta">

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import Button from '../components/Button.jsx'
 import './about.css'
 
@@ -34,6 +35,11 @@ const productCards = [
 ]
 
 export default function AboutPage({ onDownload, onDemo }) {
+  // Trang dựng sau khi tải nên trình duyệt không tự cuộn tới #san-pham (link "Sản phẩm" ở footer).
+  useEffect(() => {
+    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
+  }, [])
+
   return (
     <main className="about-page">
       <section className="about-hero" aria-label="Giới thiệu Viettel Money">
@@ -145,7 +151,7 @@ export default function AboutPage({ onDownload, onDemo }) {
         </div>
       </section>
 
-      <section className="about-products container">
+      <section className="about-products container" id="san-pham">
         <div className="about-products-copy">
           <img className="about-mist" src="/figma/about/mist.svg" alt="" />
           <span className="about-eyebrow">SẢN PHẨM</span>

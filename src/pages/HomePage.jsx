@@ -583,15 +583,52 @@ function SecurityVisual({ biometric }) {
   </svg>
 }
 
+// Figma: component set "Security Bar" — State=Collapsed (1985:2486) ⇄ Tab 1/2/3 (2353:2552…).
+// Mặc định thu gọn như instance trên Homepage; bấm thanh → mở Tab 1; "Thu gọn" → về thanh.
+const securityBarItems = [
+  ['security-VuesaxLinearLock.svg', 'An toàn thông tin', 'Sinh trắc học khuôn mặt tăng bảo mật cho giao dịch chuyển, nạp, rút tiền và thanh toán trực tuyến.'],
+  ['security-VuesaxLinearShieldTick.svg', 'Tiêu chuẩn bảo mật', 'Đạt chứng nhận ISO 27001:2013 về an toàn thông tin và PCI DSS 3.2.1 level 2 về dữ liệu thẻ thanh toán.'],
+]
+
 function Security() {
   const topics = ['Liên kết ngân hàng', 'Bảo mật sinh trắc học', 'Đạt chuẩn quốc tế']
-  const [active, setActive] = useState(0)
+  const [active, setActive] = useState(null)
+  const barRef = useRef(null)
+  const tabsRef = useRef(null)
+  const toggled = useRef(false)
+  const expanded = active !== null
+
+  // Chuyển focus theo trạng thái để người dùng bàn phím không bị "rơi" khỏi khối vừa đổi.
+  useEffect(() => {
+    if (!toggled.current) return
+    toggled.current = false
+    if (expanded) tabsRef.current?.querySelector('button')?.focus()
+    else barRef.current?.focus()
+  }, [expanded])
+
+  const toggle = next => { toggled.current = true; setActive(next) }
+
+  if (!expanded) return (
+    <section className="security security-bar" id="an-toan-bao-mat">
+      <button ref={barRef} type="button" className="security-bar-toggle" aria-expanded="false" aria-controls="security-panel" onClick={() => toggle(0)}>
+        <span className="security-bar-items">
+          {securityBarItems.map(([icon, title, text]) => (
+            <span className="security-bar-item" key={title}>
+              <span className="security-bar-icon"><img src={`/figma/${icon}`} alt="" /></span>
+              <span><strong>{title}</strong><span>{text}</span></span>
+            </span>
+          ))}
+        </span>
+        <img className="security-bar-hint" src="/figma/security-ArrowDown.svg" alt="" />
+      </button>
+    </section>
+  )
 
   return (
-    <section className="security content-section">
+    <section className="security content-section" id="an-toan-bao-mat">
       <h2>An toàn bảo mật</h2>
-      <div className="container panel security-panel security-expanded">
-        <div className="security-tabs">
+      <div className="container panel security-panel security-expanded" id="security-panel">
+        <div className="security-tabs" ref={tabsRef}>
           {topics.map((item, index) => (
             <button type="button" key={item} aria-pressed={active === index} onClick={() => setActive(index)}>
               <img src={numberedAsset('9-Artwork', index, 'svg')} alt="" loading="lazy" />{item}
@@ -611,11 +648,11 @@ function Security() {
               ))}
             </div>
           </div>
-        ) : active !== null && <div className="security-detail security-extra">
+        ) : <div className="security-detail security-extra">
           <ul>{securityNotes[active - 1].map(note => <li key={note}>{note}</li>)}</ul>
           <SecurityVisual biometric={active === 1} />
         </div>}
-        {active !== null && <button className="security-return" type="button" onClick={() => setActive(null)}>Thu gọn ↑</button>}
+        <button className="security-return" type="button" aria-expanded="true" aria-controls="security-panel" onClick={() => toggle(null)}>Thu gọn ↑</button>
       </div>
     </section>
   )

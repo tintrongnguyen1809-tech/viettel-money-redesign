@@ -962,3 +962,15 @@
   .about-stage-glow, .about-stage-sparkle, .about-chip { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Số liệu: vòng nguyệt quế nở ra, số/chữ trượt lên theo từng ô (lệch 0,15s); số "63" đếm từ 0 bằng JS */
+.about-laurel-grid.is-armed .about-laurel-item img { opacity: 0; transform: scale(.82) rotate(-8deg); }
+.about-laurel-grid.is-armed .about-laurel-item strong span,
+.about-laurel-grid.is-armed .about-laurel-item > span { display: inline-block; opacity: 0; transform: translateY(24px); }
+.about-laurel-grid.is-counting .about-laurel-item img { opacity: 1; transform: none; transition: opacity .6s ease-out var(--stat-delay), transform .9s cubic-bezier(.2, .8, .2, 1.1) var(--stat-delay); }
+.about-laurel-grid.is-counting .about-laurel-item strong span,
+.about-laurel-grid.is-counting .about-laurel-item > span { opacity: 1; transform: none; transition: opacity .5s ease-out calc(var(--stat-delay) + .2s), transform .7s cubic-bezier(.2, .7, .2, 1) calc(var(--stat-delay) + .2s); }
+.about-laurel-grid.is-counting .about-laurel-item > span { transition-delay: calc(var(--stat-delay) + .35s); }
+.about-laurel-item strong { font-variant-numeric: tabular-nums; }
+/* Số bọc thêm <span> để chạy hiệu ứng — giữ nguyên kiểu chữ của <strong>, không ăn style nhãn ".about-laurel-item span" */
+.about-laurel-item strong span { all: unset; display: inline-block; font: inherit; color: inherit; letter-spacing: inherit; }

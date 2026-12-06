@@ -102,11 +102,64 @@ function useTypedChips(stageRef) {
   return typed
 }
 
+// Số liệu: giá trị là số (vd. "63") thì đếm từ 0 lên khi cuộn tới; giá trị là chữ ("Hàng chục triệu")
+// không có con số gốc để đếm nên trượt lên như mặt đồng hồ số. Vòng nguyệt quế nở ra cùng lúc.
+function useCountUp(ref, target, duration = 1600) {
+  const isNumber = /^\d+$/.test(target)
+  const [value, setValue] = useState(() => (isNumber && !reducedMotion() ? 0 : Number(target)))
+  useEffect(() => {
+    const element = ref.current
+    if (!isNumber || !element || reducedMotion() || !('IntersectionObserver' in window)) { setValue(Number(target)); return undefined }
+    let frame
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      const start = performance.now()
+      const tick = now => {
+        const progress = Math.min(1, (now - start) / duration)
+        setValue(Math.round(Number(target) * (1 - (1 - progress) ** 3)))
+        if (progress < 1) frame = requestAnimationFrame(tick)
+      }
+      frame = requestAnimationFrame(tick)
+    }, { threshold: 0.5 })
+    observer.observe(element)
+    return () => { observer.disconnect(); cancelAnimationFrame(frame) }
+  }, [ref, target, isNumber, duration])
+  return isNumber ? value : target
+}
+
+function StatItem({ value, label, index }) {
+  const ref = useRef(null)
+  const shown = useCountUp(ref, value)
+  return (
+    <div ref={ref} className="about-laurel-item" style={{ '--stat-delay': `${index * 0.15}s` }}>
+      <img src="/figma/about/laurel.png" alt="" loading="lazy" />
+      {/* Trình đọc màn hình đọc giá trị cuối, không đọc từng số đang chạy */}
+      <strong aria-label={value}><span aria-hidden="true">{shown}</span></strong>
+      <span>{label}</span>
+    </div>
+  )
+}
+
 export default function AboutPage({ onDownload, onDemo }) {
   const pageRef = useRef(null)
   const stageRef = useRef(null)
   useRevealText(pageRef)
   const typed = useTypedChips(stageRef)
+  const statsRef = useRef(null)
+  // Gắn is-counting khi lưới số liệu hiện để chạy hiệu ứng nở vòng nguyệt quế và trượt chữ.
+  useEffect(() => {
+    const grid = statsRef.current
+    if (!grid || reducedMotion() || !('IntersectionObserver' in window)) return undefined
+    grid.classList.add('is-armed')
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      grid.classList.add('is-counting')
+      observer.disconnect()
+    }, { threshold: 0.3 })
+    observer.observe(grid)
+    return () => observer.disconnect()
+  }, [])
 
   // Trang dựng sau khi tải nên trình duyệt không tự cuộn tới #san-pham (link "Sản phẩm" ở footer).
   useEffect(() => {
@@ -209,14 +262,8 @@ export default function AboutPage({ onDownload, onDemo }) {
           <span className="about-eyebrow">SỐ LIỆU TIÊU BIỂU</span>
           <h2>Viettel Money trong những con số</h2>
         </header>
-        <div className="about-laurel-grid">
-          {stats.map(([value, label]) => (
-            <div key={label} className="about-laurel-item">
-              <img src="/figma/about/laurel.png" alt="" loading="lazy" />
-              <strong>{value}</strong>
-              <span>{label}</span>
-            </div>
-          ))}
+        <div className="about-laurel-grid" ref={statsRef}>
+          {stats.map(([value, label], index) => <StatItem key={label} value={value} label={label} index={index} />)}
         </div>
       </section>
 

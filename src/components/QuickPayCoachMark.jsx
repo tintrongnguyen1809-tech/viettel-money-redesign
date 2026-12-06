@@ -5,9 +5,8 @@ import useMediaQuery from '../useMediaQuery.js'
 import './coach-mark.css'
 
 // Figma: Desktop - Prototype › "Coach mark — Dịch vụ nhanh" (3599:30292).
-// Hiện một lần mỗi phiên (giống biến Onboarding/Đã xem Dịch vụ nhanh của prototype),
+// Hiện mỗi lần vào hoặc quay lại trang chủ (theo yêu cầu của Kevin, 06/12/2026),
 // khi khối Thanh toán tiện ích nhanh lọt vào màn hình, trễ 0,6s như trigger After delay.
-const STORAGE_KEY = 'vm-coach-quick-pay'
 const OPEN_DELAY_MS = 600
 const HOLE_PADDING = { x: 36, y: 32 }
 const VIEWPORT_GAP = 8
@@ -16,16 +15,6 @@ const VIEWPORT_GAP = 8
 // Màn hẹp hoặc thấp hơn dùng bản gọn: bong bóng ngay dưới vùng rọi.
 const COMPACT_COACH_QUERY = '(max-width: 1023px), (max-height: 699px)'
 const COMPACT_BUBBLE_ESTIMATE = 230
-
-// Thêm ?huong-dan vào địa chỉ để xem lại hướng dẫn dù đã xem trong phiên này (tiện khi duyệt thiết kế).
-function alreadySeen() {
-  if (new URLSearchParams(location.search).has('huong-dan')) return false
-  try { return sessionStorage.getItem(STORAGE_KEY) === '1' } catch { return false }
-}
-
-function markSeen() {
-  try { sessionStorage.setItem(STORAGE_KEY, '1') } catch { /* trình duyệt chặn storage: chỉ ẩn trong lần này */ }
-}
 
 // Vùng rọi ôm sát chữ tiêu đề và 5 tag (không lấy cả khối rộng 1280px), giống lỗ 692×228 trong Figma.
 function measureHole(target) {
@@ -55,10 +44,18 @@ export default function QuickPayCoachMark({ targetRef }) {
   const [leaving, setLeaving] = useState(false)
   const [hole, setHole] = useState(null)
   const confirmRef = useRef(null)
+  // Tăng mỗi khi trình duyệt trả lại trang từ bộ nhớ đệm (nút Back/Forward) — lúc đó React không dựng lại trang.
+  const [visit, setVisit] = useState(0)
+
+  useEffect(() => {
+    const onPageShow = (event) => { if (event.persisted) { setOpen(false); setLeaving(false); setVisit((count) => count + 1) } }
+    window.addEventListener('pageshow', onPageShow)
+    return () => window.removeEventListener('pageshow', onPageShow)
+  }, [])
 
   useEffect(() => {
     const target = targetRef.current
-    if (!target || alreadySeen()) return undefined
+    if (!target) return undefined
     let timer
     const observer = new IntersectionObserver(([entry]) => {
       clearTimeout(timer)
@@ -66,7 +63,7 @@ export default function QuickPayCoachMark({ targetRef }) {
     }, { threshold: 0.6 })
     observer.observe(target)
     return () => { clearTimeout(timer); observer.disconnect() }
-  }, [targetRef])
+  }, [targetRef, visit])
 
   // Đưa vùng được rọi về vị trí như Figma (đỉnh ở y570 trên màn 900px) để bong bóng phía trên còn chỗ hiển thị.
   useEffect(() => {
@@ -100,7 +97,6 @@ export default function QuickPayCoachMark({ targetRef }) {
   }, [open])
 
   const close = () => {
-    markSeen()
     setLeaving(true)
     setTimeout(() => { setOpen(false); setLeaving(false) }, 300)
   }

@@ -114,9 +114,12 @@ function Hero({ onDownload }) {
         <button type="button" aria-label="Banner trước" onClick={() => move(-1)}><img src={asset('1-VuesaxLinearArrowCircleRight.svg')} alt="" /></button>
         <button type="button" aria-label="Banner tiếp theo" onClick={() => move(1)}><img src={asset('1-VuesaxLinearArrowCircleRight.svg')} alt="" /></button>
       </div>
-      <div className="carousel-position" style={{ '--slide': slide }} aria-live="polite" aria-atomic="true">
-        <span className="carousel-announcement">Banner {slide + 1} / 4</span>
-        {titles.map((title, index) => <i key={title} className={index === slide ? 'selected' : ''} />)}
+      <div className="carousel-position" style={{ '--slide': slide }}>
+        <span className="carousel-announcement" aria-live="polite" aria-atomic="true">Banner {slide + 1} / {titles.length}</span>
+        {/* Chấm phân trang bấm được: chuyển thẳng tới banner tương ứng */}
+        {titles.map((title, index) => (
+          <button key={title} type="button" className={index === slide ? 'selected' : ''} aria-label={`Banner ${index + 1}: ${title}`} aria-current={index === slide ? 'true' : undefined} onClick={() => setSlide(index)} />
+        ))}
       </div>
     </section>
   )

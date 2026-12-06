@@ -558,12 +558,16 @@ dialog :is(p, form, img) { margin-top: 16px; }
 .carousel-controls img { width: 100%; }
 .carousel-controls button:first-child img { transform: rotate(180deg); }
 .carousel-position { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; }
-.carousel-position i { width: 6px; height: 6px; border-radius: 6px; background: #cfd3d8; }
+.carousel-position button { position: relative; width: 6px; height: 6px; padding: 0; border: 0; border-radius: 6px; background: #cfd3d8; cursor: pointer; }
+/* Vùng bấm 24px quanh chấm 6px để dễ chạm trên điện thoại */
+.carousel-position button::before { content: ''; position: absolute; inset: -9px -3px; }
+.carousel-position button:hover:not(.selected) { background: #a9aeb5; }
+.carousel-position button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
 .carousel-position .selected { width: 20px; }
-.carousel-position::after { content: ''; position: absolute; left: 0; width: 20px; height: 6px; border-radius: 6px; background: var(--color-primary); transform: translateX(calc(var(--slide) * 12px)); }
+.carousel-position::after { content: ''; position: absolute; left: 0; width: 20px; height: 6px; border-radius: 6px; background: var(--color-primary); transform: translateX(calc(var(--slide) * 12px)); pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
   .carousel-position::after { transition: transform 320ms cubic-bezier(.22,.75,.25,1); }
-  .carousel-position i { transition: width 320ms cubic-bezier(.22,.75,.25,1); }
+  .carousel-position button { transition: width 320ms cubic-bezier(.22,.75,.25,1); }
 }
 .carousel-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 960px) {

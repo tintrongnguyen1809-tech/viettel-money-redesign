@@ -78,11 +78,8 @@ function FloatingField({
             onMouseDown={e => e.preventDefault()}
             onClick={() => setRevealed(r => !r)}
           >
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
-              <circle cx="12" cy="12" r="3" />
-              {revealed && <path d="M4 4l16 16" />}
-            </svg>
+            {/* Cùng icon Figma với trang đổi mật khẩu: gạch chéo khi đang ẩn, mắt mở khi đang hiện */}
+            <img src={`/figma/profile/${revealed ? 'eye' : 'eye-slash'}.svg`} alt="" width="20" height="20" />
           </button>
         ) : value && onClear ? (
           <button

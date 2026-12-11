@@ -8,7 +8,7 @@ const greetings = [
 
 function reply(message) {
   const topic = message.toLocaleLowerCase('vi')
-  if (/giúp|làm được gì|tính năng|chức năng|hỗ trợ gì/.test(topic)) {
+  if (/giúp|làm được gì|tính năng|chức năng|dịch vụ|hỗ trợ gì/.test(topic)) {
     return 'Bạn có thể nạp điện thoại, mua data hoàn tiền, thanh toán hóa đơn, chuyển và nhận tiền miễn phí, đổi voucher bằng điểm Viettel ++.'
   }
   if (/data|gói|nạp/.test(topic)) {
@@ -35,6 +35,7 @@ export default function FloatingSupport() {
   const [messages, setMessages] = useState(() => greetings.map(text => ({ text, user: false })))
   const log = useRef(null)
   const launcher = useRef(null)
+  const fileInput = useRef(null)
   const replyTimer = useRef(null)
 
   useEffect(() => {
@@ -55,17 +56,30 @@ export default function FloatingSupport() {
     requestAnimationFrame(() => launcher.current?.focus())
   }
 
+  function post(text, answer) {
+    setMessages(previous => [...previous, { text, user: true }])
+    setTyping(true)
+    clearTimeout(replyTimer.current)
+    replyTimer.current = setTimeout(() => {
+      setMessages(previous => [...previous, { text: answer, user: false }])
+      setTyping(false)
+    }, 550)
+  }
+
   function send(event) {
     event.preventDefault()
     const text = draft.trim()
     if (!text || typing) return
-    setMessages(previous => [...previous, { text, user: true }])
+    post(text, reply(text))
     setDraft('')
-    setTyping(true)
-    replyTimer.current = setTimeout(() => {
-      setMessages(previous => [...previous, { text: reply(text), user: false }])
-      setTyping(false)
-    }, 550)
+  }
+
+  function sendImage(event) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (file && !typing) {
+      post(`Đã gửi ảnh: ${file.name}`, 'Mình là trợ lý demo nên chưa xem được ảnh. Bạn mô tả giúp mình nội dung cần hỗ trợ nhé!')
+    }
   }
 
   return (
@@ -82,7 +96,7 @@ export default function FloatingSupport() {
               <img src="/figma/chat-chevron-down.svg" alt="" width="24" height="24" />
             </button>
           </header>
-          <div ref={log} className="chat-log" role="log">
+          <div ref={log} className="chat-log" role="log" aria-live="polite">
             <p className="chat-timestamp">{openedAt}</p>
             {messages.map(({ text, user }, index) => (
               <div key={index} className={user ? 'chat-line from-user' : 'chat-line'}>
@@ -109,11 +123,12 @@ export default function FloatingSupport() {
             <button
               type="button"
               className="chat-icon-btn"
-              aria-label="Đính kèm hình ảnh"
-              title="Tính năng đính kèm ảnh (demo)"
+              aria-label="Gửi ảnh"
+              onClick={() => fileInput.current?.click()}
             >
               <img src="/figma/chat-image.svg" alt="" width="24" height="24" />
             </button>
+            <input ref={fileInput} type="file" accept="image/*" hidden onChange={sendImage} />
             <input
               autoFocus
               aria-label="Tin nhắn"

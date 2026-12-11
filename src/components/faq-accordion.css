@@ -1,0 +1,20 @@
+/* Figma: Support FAQ dropdown (2304:10118/10124) + FAQ Answer (2815:2787) */
+.faq-acc { display: flex; flex-direction: column; width: 100%; background: var(--color-surface); text-align: left; }
+.faq-acc-item { border-bottom: 2px solid var(--color-border); }
+.faq-acc-question {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%; min-height: 61px; padding: 16px; border: 0; background: none; cursor: pointer;
+  color: var(--color-text); font: 500 18px/1.3 var(--font-body); text-align: left;
+}
+.faq-acc-question img { flex: none; width: 24px; height: 24px; }
+.faq-acc-item.is-open .faq-acc-question { color: var(--color-primary); }
+.faq-acc-question:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+.faq-acc-answer { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 15px 20px; }
+.faq-acc-text { margin: 0; color: var(--color-text); font: 400 16px/1.3 var(--font-body); white-space: pre-line; }
+.faq-acc-text a { color: var(--color-primary); text-decoration: underline; }
+.faq-acc-copy { padding: 0; border: 0; background: none; color: var(--color-primary); font: 500 14px/1.3 var(--font-body); cursor: pointer; }
+
+@media (max-width: 767px) {
+  .faq-acc-question { font-size: 16px; }
+  .faq-acc-text { font-size: 14px; }
+}

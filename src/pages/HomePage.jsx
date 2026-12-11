@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import Button from '../components/Button.jsx'
 import Input from '../components/Input.jsx'
 import QuickPurchaseForm from '../components/QuickPurchaseForm.jsx'
+import QuickPayCoachMark from '../components/QuickPayCoachMark.jsx'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import FloatingSupport from '../components/FloatingSupport.jsx'
@@ -15,8 +16,11 @@ import PromotionPage from './PromotionPage.jsx'
 import NewsPage from './NewsPage.jsx'
 import NewsDetailPage from './NewsDetailPage.jsx'
 import FaqPage from './FaqPage.jsx'
+import FaqAccordion from '../components/FaqAccordion.jsx'
+import { commonFaqs, FAQ_PAGE_PATH } from '../faqData.js'
 import AboutPage from './AboutPage.jsx'
 import { signOutDemo } from '../demoSession.js'
+import useMediaQuery, { COMPACT_QUERY, MOBILE_QUERY } from '../useMediaQuery.js'
 import './access.css'
 
 const promotions = [
@@ -47,14 +51,82 @@ const phoneServices = ['Nạp data', 'Nạp ĐT', 'Mua Thẻ ĐT', 'ĐT trả sa
 const asset = (name) => `/figma/${name}`
 const numberedAsset = (name, index, extension) => asset(`${name}${index || ''}.${extension}`)
 
+// Tự chuyển banner mỗi 3,5s (Kevin yêu cầu 06/12/2026). Dừng khi rê chuột/focus vào banner,
+// khi tab bị ẩn, hoặc khi người dùng bật "giảm chuyển động". Bấm chuyển tay thì đếm lại từ đầu.
+const HERO_AUTOPLAY_MS = 3500
+
+// Banner 2–4 trên tablet/mobile theo Figma "Mobile / Home — Hero Carousel" (2997:13125) và
+// "Tablet / Home — Hero Carousel" (2997:12334): khung 560px, chữ góc trên trái, ảnh neo đáy phải.
+function CompactCampaign({ slide, onDownload }) {
+  const brand = <strong className="cm-brand"><img src={asset('1-VmHeroIconVm.png')} alt="" />viettel money</strong>
+  if (slide === 1) return (
+    <div className="cm cm--loan">
+      <img className="cm-loan-art" src={asset('banner-2.png')} alt="" />
+      <div className="cm-copy">
+        {brand}
+        <span className="cm-category">GIẢI PHÁP TÀI CHÍNH</span>
+        <h1>Vay tiền linh hoạt</h1>
+        <p>Khám phá các khoản vay từ đối tác và xem điều kiện đăng ký trên ứng dụng Viettel Money.</p>
+        <div className="cm-actions">
+          <Button onClick={onDownload}>Xem lựa chọn vay</Button>
+          <button type="button" className="cm-link" onClick={onDownload}>Tìm hiểu thêm <span aria-hidden="true">→</span></button>
+        </div>
+        <small>Lãi suất, phí và điều kiện tùy từng sản phẩm vay.</small>
+      </div>
+    </div>
+  )
+  if (slide === 2) return (
+    <div className="cm cm--flight">
+      <span className="cm-crop cm-plane" aria-hidden="true"><img src={asset('banner-3.png')} alt="" /></span>
+      <span className="cm-crop cm-attendant" aria-hidden="true"><img src={asset('banner-3.png')} alt="" /></span>
+      <div className="cm-copy">
+        {brand}
+        <h1>BÍ QUYẾT</h1>
+        <p className="cm-search"><img src={asset('0-VuesaxLinearSearchApple.svg')} alt="" />MUA VÉ MÁY BAY GIÁ RẺ</p>
+        <p>10 MẸO GIÚP TIẾT KIỆM TỐI ĐA</p>
+      </div>
+    </div>
+  )
+  return (
+    <div className="cm cm--savings">
+      <span className="cm-crop cm-savings-art" aria-hidden="true"><img src={asset('banner-4.png')} alt="" /></span>
+      <div className="cm-copy">
+        {brand}
+        <div className="cm-rate">
+          <div className="cm-rate-lead"><Button onClick={onDownload}>TÍCH LŨY</Button><span>LỜI TỚI</span></div>
+          <h1 aria-label="9,2 phần trăm mỗi năm"><b>9,2</b><span><strong>%</strong>Năm</span></h1>
+        </div>
+        <p>Nhận tiền lời mỗi ngày - Thao tác dễ dàng - An toàn tuyệt đối</p>
+      </div>
+    </div>
+  )
+}
+
 function Hero({ onDownload }) {
   const [slide, setSlide] = useState(0)
-  const titles = ['Tài chính số', 'Vay tiền linh hoạt', 'Banner 3', 'Tích lũy']
+  const [paused, setPaused] = useState(false)
+  const compact = useMediaQuery(COMPACT_QUERY)
+  const titles = ['Tài chính số', 'Vay tiền linh hoạt', 'Bí quyết mua vé máy bay giá rẻ', 'Tích lũy']
+  const touchStart = useRef(null)
   function move(step) {
     setSlide(current => (current + step + titles.length) % titles.length)
   }
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const timer = setTimeout(() => { if (!document.hidden) move(1) }, HERO_AUTOPLAY_MS)
+    return () => clearTimeout(timer)
+  }, [slide, paused])
+  function endSwipe(event) {
+    if (touchStart.current === null) return
+    const distance = event.changedTouches[0].clientX - touchStart.current
+    touchStart.current = null
+    if (Math.abs(distance) > 40) move(distance < 0 ? 1 : -1)
+  }
   return (
-    <section className="hero" aria-label="Banner nổi bật">
+    <section className="hero" aria-label="Banner nổi bật" aria-roledescription="carousel"
+      onPointerEnter={event => { if (event.pointerType === 'mouse') setPaused(true) }} onPointerLeave={event => { if (event.pointerType === 'mouse') setPaused(false) }}
+      onFocus={event => { if (event.target.matches(':focus-visible')) setPaused(true) }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false) }}
+      onTouchStart={event => { touchStart.current = event.touches[0].clientX }} onTouchEnd={endSwipe}>
       {slide === 0 ? <>
       <img className="hero-photo" src={asset('1-BgPhoto.png')} alt="" />
       <img className="hero-overlay" src={asset('1-OverlayGradient.svg')} alt="" />
@@ -67,8 +139,8 @@ function Hero({ onDownload }) {
           <h1 id="hero-title">Tài chính số <span>Cho mọi người Việt</span></h1>
           <p>Kết nối nhịp sống Việt qua chuyển tiền, thanh toán QR và nạp tiền. An toàn, dễ dàng, dành cho tất cả mọi người.</p>
           <div className="actions">
-            <Button href="#gioi-thieu">Tìm hiểu thêm <img src={asset('1-VuesaxLinearArrowRight.svg')} alt="" /></Button>
-            <Button variant="glass" onClick={onDownload}><img src={asset('1-Download.svg')} alt="" /> Tải ứng dụng</Button>
+            <Button variant="ghost" href="#gioi-thieu">Tìm hiểu thêm <img src={asset('1-VuesaxLinearArrowRight.svg')} alt="" /></Button>
+            <Button onClick={onDownload}><img src={asset('1-Download.svg')} alt="" /> Tải ứng dụng</Button>
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
@@ -76,7 +148,7 @@ function Hero({ onDownload }) {
           <div className="hero-qr"><img src={asset('1-VietqrImage1.png')} alt="" /><div><strong>VietQR</strong><br />Quét — Trả ngay</div></div>
         </div>
       </div>
-      </> : (
+      </> : compact ? <CompactCampaign slide={slide} onDownload={onDownload} /> : (
         <div className={`campaign campaign--${slide + 1}`}>
           <img className="campaign-art" src={asset(`banner-${slide + 1}.png`)} alt={slide === 2 ? titles[slide] : ''} />
           {slide === 1 && <div className="campaign-copy">
@@ -103,9 +175,12 @@ function Hero({ onDownload }) {
         <button type="button" aria-label="Banner trước" onClick={() => move(-1)}><img src={asset('1-VuesaxLinearArrowCircleRight.svg')} alt="" /></button>
         <button type="button" aria-label="Banner tiếp theo" onClick={() => move(1)}><img src={asset('1-VuesaxLinearArrowCircleRight.svg')} alt="" /></button>
       </div>
-      <div className="carousel-position" style={{ '--slide': slide }} aria-live="polite" aria-atomic="true">
-        <span className="carousel-announcement">Banner {slide + 1} / 4</span>
-        {titles.map((title, index) => <i key={title} className={index === slide ? 'selected' : ''} />)}
+      <div className="carousel-position" style={{ '--slide': slide }}>
+        <span className="carousel-announcement" aria-live="polite" aria-atomic="true">Banner {slide + 1} / {titles.length}</span>
+        {/* Chấm phân trang bấm được: chuyển thẳng tới banner tương ứng */}
+        {titles.map((title, index) => (
+          <button key={title} type="button" className={index === slide ? 'selected' : ''} aria-label={`Banner ${index + 1}: ${title}`} aria-current={index === slide ? 'true' : undefined} onClick={() => setSlide(index)} />
+        ))}
       </div>
     </section>
   )
@@ -116,10 +191,12 @@ function QuickServices({ onDownload, onDemo }) {
   const [phoneService, setPhoneService] = useState(phoneServices[0])
   const [phone, setPhone] = useState('')
   const canPreview = /^0\d{9}$/.test(phone)
+  const categoriesRef = useRef(null)
 
   return (
     <section className="container quick-services" id="dich-vu">
-      <div className="service-categories">
+      <QuickPayCoachMark targetRef={categoriesRef} />
+      <div className="service-categories" ref={categoriesRef}>
         <h2>Thanh toán tiện ích nhanh</h2>
         <div className="service-list">
           {services.map((item, index) => (
@@ -179,6 +256,7 @@ function Benefits() {
                   type="button"
                   key={title}
                   className={`benefit-item ${isFocused ? 'is-focused' : ''}`}
+                  style={{ '--item-order': featureIndex * 2 }}
                   aria-pressed={isFocused}
                   onClick={() => setActive(current => (current === featureIndex ? null : featureIndex))}
                 >
@@ -190,7 +268,8 @@ function Benefits() {
             })}
           </div>
         ))}
-        <div className={`benefit-phone ${active !== null ? 'is-feature' : ''}`}>
+        {/* Mobile (Figma 2691:7668): điện thoại ở đầu khi chưa chọn, nằm ngay dưới mục đang chọn khi có chọn */}
+        <div className={`benefit-phone ${active !== null ? 'is-feature' : ''}`} style={{ '--phone-order': active === null ? -1 : active * 2 + 1 }}>
           <div>
             <img
               src={asset(active !== null ? `3-Feature${active}.png` : '3-Image17.png')}
@@ -206,7 +285,7 @@ function Benefits() {
 
 function Products({ onDemo }) {
   return (
-    <section className="container content-section">
+    <section className="container content-section products">
       <h2>Sản phẩm</h2>
       <p className="section-intro">Viettel Money cung cấp cho Khách hàng những sản phẩm với tính năng nổi trội</p>
       <div className="product-grid">
@@ -233,8 +312,40 @@ function Products({ onDemo }) {
   )
 }
 
+// Chấm phân trang cho hàng thẻ cuộn ngang trên mobile (Figma: Carousel → Pagination)
+function CarouselDots({ track, itemCount }) {
+  const [pages, setPages] = useState(1)
+  const [page, setPage] = useState(0)
+  useEffect(() => {
+    const element = track.current
+    if (!element) return
+    const update = () => {
+      const total = Math.max(1, Math.round(element.scrollWidth / element.clientWidth))
+      const maxScroll = element.scrollWidth - element.clientWidth
+      setPages(total)
+      setPage(maxScroll > 0 ? Math.round(element.scrollLeft / maxScroll * (total - 1)) : 0)
+    }
+    update()
+    element.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      element.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [track, itemCount])
+  if (pages < 2) return null
+  const goTo = index => {
+    const element = track.current
+    element.scrollTo({ left: (element.scrollWidth - element.clientWidth) * index / (pages - 1), behavior: 'smooth' })
+  }
+  return <div className="carousel-dots">
+    {Array.from({ length: pages }, (_, index) => <button type="button" key={index} aria-label={`Trang ${index + 1}`} aria-current={index === page ? 'true' : undefined} onClick={() => goTo(index)} />)}
+  </div>
+}
+
 function StorySection({ title, stories, imageGroup, filters = [], id, moreHref, cardLinks = {}, onDemo }) {
   const [filter, setFilter] = useState(filters[0])
+  const track = useRef(null)
   const visibleStories = stories.map((story, index) => ({ story, index }))
     .filter(({ story }) => filter === filters[0] || story[2] === filter)
 
@@ -253,7 +364,7 @@ function StorySection({ title, stories, imageGroup, filters = [], id, moreHref, 
           {filters.map((item) => <Button key={item} variant={item === filter ? 'primary' : 'outline'} aria-pressed={item === filter} onClick={() => setFilter(item)}>{item}</Button>)}
         </div>
       )}
-      <div className="story-grid">
+      <div className="story-grid" ref={track}>
         {visibleStories.map(({ story: [headline, date], index }) => {
           const target = cardLinks[index]
           return (
@@ -276,6 +387,7 @@ function StorySection({ title, stories, imageGroup, filters = [], id, moreHref, 
           )
         })}
       </div>
+      <CarouselDots track={track} itemCount={visibleStories.length} />
       {moreHref ? (
         <Button href={moreHref} onClick={e => navigateTo(moreHref, e)}>Xem thêm</Button>
       ) : (
@@ -286,15 +398,17 @@ function StorySection({ title, stories, imageGroup, filters = [], id, moreHref, 
 }
 
 function GettingStarted() {
+  const track = useRef(null)
   return (
     <>
       <section className="container content-section partners">
         <h2>Đối tác của Viettel Money</h2>
-        <div className="partner-grid">
+        <div className="partner-grid" ref={track}>
           {Array.from({ length: 5 }, (_, index) => (
             <div className="panel" key={index}><img src={numberedAsset('7-Logo', index, 'png')} alt="" loading="lazy" /></div>
           ))}
         </div>
+        <CarouselDots track={track} itemCount={5} />
       </section>
       <RegistrationGuide />
     </>
@@ -424,15 +538,48 @@ const guides = [
 function RegistrationGuide({ support = false }) {
   const [active, setActive] = useState(1)
   const [tab, setTab] = useState(0)
+  const compact = useMediaQuery(COMPACT_QUERY)
   const steps = guides[tab].steps
-  const selected = steps[(active || 1) - 1]
+  const current = active || 1
+  const selected = steps[current - 1]
+  const openFlow = index => { if (index !== tab) { setTab(index); setActive(1) } }
+
+  if (compact) return (
+      <section className="container content-section guide guide--compact">
+        {!support && <h2>Trở thành khách hàng của Viettel Money</h2>}
+        <div className="guide-panel">
+          {guides.map((guide, index) => {
+            const open = index === tab
+            return <div key={guide.name}>
+              <button type="button" className="guide-flow-toggle" aria-expanded={open} aria-controls={`guide-flow-${index}`} onClick={() => openFlow(index)}>{guide.name}</button>
+              {open && <div className="guide-step" id={`guide-flow-${index}`}>
+                <ol className="guide-stepper" aria-label={`Các bước ${guide.name}`}>
+                  {steps.map((step, i) => <li key={step.label}>
+                    <button type="button" aria-current={current === i + 1 ? 'step' : undefined} aria-label={`Bước ${i + 1}: ${step.label}`} onClick={() => setActive(i + 1)}>{i + 1}</button>
+                  </li>)}
+                </ol>
+                <h3 className="guide-step-title" aria-live="polite">{selected.label}</h3>
+                <div className="guide-carousel">
+                  <button type="button" className="guide-arrow guide-arrow--prev" aria-label="Bước trước" disabled={current === 1} onClick={() => setActive(current - 1)} />
+                  <div className="guide-phone"><div className="guide-screen">
+                    <img src={asset(selected.image)} alt={selected.label} loading="lazy" />
+                  </div></div>
+                  <button type="button" className="guide-arrow guide-arrow--next" aria-label="Bước tiếp theo" disabled={current === steps.length} onClick={() => setActive(current + 1)} />
+                </div>
+                {selected.description && <p className="guide-step-desc">{selected.description}</p>}
+              </div>}
+            </div>
+          })}
+        </div>
+        {!support && <a className="guide-all" href="/ho-tro">Xem tất cả</a>}
+      </section>
+  )
+
   return (
       <section className="container content-section guide">
         {!support && <h2>Trở thành khách hàng của Viettel Money</h2>}
         <div className="guide-labels" role="group" aria-label="Chủ đề hướng dẫn">
-          {guides.map((guide, index) => <button type="button" key={guide.name} aria-pressed={index === tab} onClick={() => {
-            if (index !== tab) { setTab(index); setActive(1) }
-          }}>{guide.name}</button>)}
+          {guides.map((guide, index) => <button type="button" key={guide.name} aria-pressed={index === tab} onClick={() => openFlow(index)}>{guide.name}</button>)}
         </div>
         <div className="guide-body">
           <div className="guide-phone"><div className="guide-screen">
@@ -451,23 +598,19 @@ function RegistrationGuide({ support = false }) {
 function SupportPage() {
   return <main className="support-page">
     <header className="support-banner"><h1>Hướng dẫn dịch vụ</h1><p>Hệ thống hỗ trợ hoàn toàn miễn phí qua tổng đài và trực tuyến<br />Mạng lưới hơn 200.000 điểm giao dịch trên toàn quốc</p></header>
-    <small><a href="/">Trang chủ</a> / Hỗ trợ</small>
+    <nav className="breadcrumb container" aria-label="Breadcrumb">
+      <a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Hỗ trợ</span>
+    </nav>
     <RegistrationGuide support />
+    {/* Figma: Support FAQ — Giải đáp thường gặp (3081:34475). 6 câu đầu của trang Hỏi đáp (Kevin chọn 06/12/2026, có câu trả lời nguyên văn từ viettelmoney.vn) */}
     <section className="support-faq container" id="faq"><h2>Giải đáp thường gặp</h2>
-      <ul>{supportQuestions.map(question => <li key={question}>{question}</li>)}</ul>
-      <span className="guide-all">Xem tất cả</span>
+      <FaqAccordion items={supportFaqs} />
+      <Button className="support-faq-all" href={FAQ_PAGE_PATH}>Xem tất cả</Button>
     </section>
   </main>
 }
 
-const supportQuestions = [
-  "1. Tôi muốn đổi thông tin cá nhân trên Viettel Money được không?",
-  "2. Hướng dẫn nâng cấp gói dịch vụ Viettel Money?",
-  "3. Làm sao để nạp tiền vào tài khoản ViettelPay?",
-  "4. Tôi quên mật khẩu đăng nhập Viettel Money có cách nào cấp lại mật khẩu không?",
-  "5. Cách xem lại thẻ cào đã mua trên Viettel Money?",
-  "6. Hạn mức chuyển tiền trên Viettel Money là bao nhiêu vậy?"
-]
+const supportFaqs = commonFaqs.slice(0, 6).map((item, index) => ({ ...item, number: index + 1 }))
 
 const securityNotes = [
   [
@@ -502,15 +645,52 @@ function SecurityVisual({ biometric }) {
   </svg>
 }
 
+// Figma: component set "Security Bar" — State=Collapsed (1985:2486) ⇄ Tab 1/2/3 (2353:2552…).
+// Mặc định thu gọn như instance trên Homepage; bấm thanh → mở Tab 1; "Thu gọn" → về thanh.
+const securityBarItems = [
+  ['security-VuesaxLinearLock.svg', 'An toàn thông tin', 'Sinh trắc học khuôn mặt tăng bảo mật cho giao dịch chuyển, nạp, rút tiền và thanh toán trực tuyến.'],
+  ['security-VuesaxLinearShieldTick.svg', 'Tiêu chuẩn bảo mật', 'Đạt chứng nhận ISO 27001:2013 về an toàn thông tin và PCI DSS 3.2.1 level 2 về dữ liệu thẻ thanh toán.'],
+]
+
 function Security() {
   const topics = ['Liên kết ngân hàng', 'Bảo mật sinh trắc học', 'Đạt chuẩn quốc tế']
-  const [active, setActive] = useState(0)
+  const [active, setActive] = useState(null)
+  const barRef = useRef(null)
+  const tabsRef = useRef(null)
+  const toggled = useRef(false)
+  const expanded = active !== null
+
+  // Chuyển focus theo trạng thái để người dùng bàn phím không bị "rơi" khỏi khối vừa đổi.
+  useEffect(() => {
+    if (!toggled.current) return
+    toggled.current = false
+    if (expanded) tabsRef.current?.querySelector('button')?.focus()
+    else barRef.current?.focus()
+  }, [expanded])
+
+  const toggle = next => { toggled.current = true; setActive(next) }
+
+  if (!expanded) return (
+    <section className="security security-bar" id="an-toan-bao-mat">
+      <button ref={barRef} type="button" className="security-bar-toggle" aria-expanded="false" aria-controls="security-panel" onClick={() => toggle(0)}>
+        <span className="security-bar-items">
+          {securityBarItems.map(([icon, title, text]) => (
+            <span className="security-bar-item" key={title}>
+              <span className="security-bar-icon"><img src={`/figma/${icon}`} alt="" /></span>
+              <span><strong>{title}</strong><span>{text}</span></span>
+            </span>
+          ))}
+        </span>
+        <img className="security-bar-hint" src="/figma/security-ArrowDown.svg" alt="" />
+      </button>
+    </section>
+  )
 
   return (
-    <section className="security content-section">
+    <section className="security content-section" id="an-toan-bao-mat">
       <h2>An toàn bảo mật</h2>
-      <div className="container panel security-panel security-expanded">
-        <div className="security-tabs">
+      <div className="container panel security-panel security-expanded" id="security-panel">
+        <div className="security-tabs" ref={tabsRef}>
           {topics.map((item, index) => (
             <button type="button" key={item} aria-pressed={active === index} onClick={() => setActive(index)}>
               <img src={numberedAsset('9-Artwork', index, 'svg')} alt="" loading="lazy" />{item}
@@ -530,13 +710,27 @@ function Security() {
               ))}
             </div>
           </div>
-        ) : active !== null && <div className="security-detail security-extra">
+        ) : <div className="security-detail security-extra">
           <ul>{securityNotes[active - 1].map(note => <li key={note}>{note}</li>)}</ul>
           <SecurityVisual biometric={active === 1} />
         </div>}
-        {active !== null && <button className="security-return" type="button" onClick={() => setActive(null)}>Thu gọn ↑</button>}
+        <button className="security-return" type="button" aria-expanded="true" aria-controls="security-panel" onClick={() => toggle(null)}>Thu gọn ↑</button>
       </div>
     </section>
+  )
+}
+
+function MobileDownloadBar({ onDownload }) {
+  const mobile = useMediaQuery(MOBILE_QUERY)
+  const [open, setOpen] = useState(true)
+  if (!mobile || !open) return null
+  return (
+    <aside className="download-bar" aria-label="Tải ứng dụng Viettel Money">
+      <button type="button" className="download-bar-close" aria-label="Đóng thanh tải ứng dụng" onClick={() => setOpen(false)}>×</button>
+      <img src={asset('0-HeaderIcon.png')} alt="Viettel Money" />
+      <p>Thanh toán nhanh hơn, nhận thêm nhiều ưu đãi mỗi ngày.</p>
+      <Button onClick={onDownload}>Tải ngay</Button>
+    </aside>
   )
 }
 
@@ -598,8 +792,10 @@ export default function HomePage() {
           <GettingStarted />
         </div>
         <Security />
+        <MobileDownloadBar onDownload={onDownload} />
       </main>}
-      <Footer onDownload={onDownload} initiallyExpanded={!payment && !loginPage && !registerPage && !loginSuccess} />
+      {faqPage && <Security />}
+      <Footer onDownload={onDownload} initiallyExpanded={!payment && !loginPage && !registerPage && !loginSuccess && !aboutPage} />
       {(isHomePage || paymentStatusPage) && <FloatingSupport />}
       {!loginPage && !registerPage && !loginSuccess && <a className="back-to-top icon-button" href="#top" aria-label="Về đầu trang"><img src={asset('13-SimpleLineIconsArrowUp.svg')} alt="" /></a>}
       <dialog ref={logoutDialog} className="logout-dialog" aria-labelledby="logout-title" aria-describedby="logout-message">

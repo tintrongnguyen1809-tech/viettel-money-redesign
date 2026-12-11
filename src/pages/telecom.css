@@ -165,7 +165,7 @@
 .telecom-divider {
   width: 1px;
   align-self: stretch;
-  background: var(--color-border);
+  background: var(--color-brand-100);
 }
 
 .telecom-workspace {
@@ -1054,4 +1054,39 @@
     padding: 0 12px;
     font-size: 16px;
   }
+}
+
+/* ===== Desktop ≥ 768px — khoảng cách lưới gói cước theo Figma (3081:32536) ===== */
+@media (min-width: 768px) {
+  .telecom-plan-grid { row-gap: 60px; padding-top: 16px; }
+  .telecom-plan-dots { padding-top: 29px; }
+}
+
+/* ===== Mobile < 768px — Figma: Telecom Services (Mobile) 2665:13081 ===== */
+@media (max-width: 767px) {
+  .telecom-sidebar h1, .telecom-workspace h2 { font-weight: 500; font-size: 20px; }
+  .telecom-sidebar h1 { margin-bottom: 24px; }
+  .telecom-workspace h2 { margin-bottom: 20px; }
+  .telecom-nav-list { gap: 8px; scrollbar-width: none; }
+  .telecom-nav-list::-webkit-scrollbar { display: none; }
+  .telecom-nav-item { width: 268px; height: 56px; padding: 0 16px; font-size: 18px; }
+
+  /* Hàng thẻ cuộn ngang, thẻ 153×94 không có thanh "Xem chi tiết" */
+  .telecom-plan-section { gap: 12px; }
+  .telecom-carousel-viewport { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .telecom-carousel-viewport::-webkit-scrollbar { display: none; }
+  .telecom-carousel-track { gap: 8px; }
+  .telecom-carousel-slide { flex: 0 0 auto; width: auto; scroll-snap-align: start; }
+  .telecom-plan-grid { grid-template-columns: repeat(5, 153px); gap: 66px 8px; padding-top: 0; }
+  .telecom-plan-card { height: 94px; justify-content: center; }
+  .telecom-plan-card:hover { transform: none; }
+  .telecom-plan-detail-bar { display: none; }
+  .telecom-plan-hot { top: 7px; right: 8px; padding: 1px 3px; font-size: 14px; }
+  .telecom-plan-body { gap: 12px; padding: 8px; }
+  .telecom-plan-name { font-size: 14px; }
+  .telecom-plan-cap small { white-space: nowrap; }
+  .telecom-plan-metrics { gap: 12px; }
+  .telecom-plan-cap b, .telecom-plan-price b { font-size: 14px; }
+  .telecom-plan-price small { font-size: 14px; font-weight: 400; }
+  .telecom-plan-dots { padding-top: 0; }
 }

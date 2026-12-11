@@ -48,7 +48,7 @@ function VerifyChange({ onClose, onVerified }) {
 function PasswordField({ label, value, onChange, hint }) {
   const [visible, setVisible] = useState(false)
   return <div className="password-control"><Input label={label} placeholder={label === 'Nhập mật khẩu cũ' ? 'Nhập lại mật khẩu cũ' : 'Nhập lại mật khẩu mới'} type={visible ? 'text' : 'password'} value={value} onChange={onChange} required autoComplete="off" />
-    <button className="password-eye" type="button" aria-label={visible ? `Ẩn ${label.toLowerCase()}` : `Hiện ${label.toLowerCase()}`} aria-pressed={visible} onClick={() => setVisible(!visible)}><img src={asset('33890-imgVuesaxLinearEye')} alt="" /></button>
+    <button className="password-eye" type="button" aria-label={`${visible ? 'Ẩn' : 'Hiện'} ${label.replace(/^Nhập /, '').toLowerCase()}`} aria-pressed={visible} onClick={() => setVisible(!visible)}>{/* Figma Atoms: vuesax/linear/eye-slash khi đang ẩn, vuesax/linear/eye khi đang hiện */}<img src={asset(visible ? 'eye' : 'eye-slash')} alt="" /></button>
     {hint && <small>{hint}</small>}
   </div>
 }

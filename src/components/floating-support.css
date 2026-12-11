@@ -21,9 +21,9 @@
 .from-user p { flex: 0 1 auto; max-width: 312px; background: var(--color-primary); border: 0; color: var(--color-surface); }
 .chat-form { display: flex; align-items: center; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--color-border); background: var(--color-surface); transition: border-color 150ms ease; }
 .chat-form:focus-within { border-top-color: #f892a8; }
-.chat-form input { flex: 1; min-width: 0; border: 0; padding: 0; font: 500 16px/1.3 var(--font-body); color: var(--color-text); background: transparent; }
-.chat-form input:focus { outline: none; }
-.chat-form input::placeholder { color: var(--color-text-secondary); }
+.chat-form input[aria-label="Tin nhắn"] { flex: 1; min-width: 0; border: 0; padding: 0; font: 500 16px/1.3 var(--font-body); color: var(--color-text); background: transparent; }
+.chat-form input[aria-label="Tin nhắn"]:focus { outline: none; }
+.chat-form input[aria-label="Tin nhắn"]::placeholder { color: var(--color-text-secondary); }
 .chat-icon-btn { display: grid; place-items: center; width: 24px; height: 24px; flex-shrink: 0; }
 .chat-icon-btn:disabled { opacity: .45; cursor: default; }
 @media (max-width: 640px) {

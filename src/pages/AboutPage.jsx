@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import Button from '../components/Button.jsx'
 import './about.css'
 
@@ -33,16 +34,159 @@ const productCards = [
   },
 ]
 
-export default function AboutPage({ onDownload, onDemo }) {
+// Mây mobile theo Figma "Hero visual" (2676:19200): Clouds (2676:19140) + Mây che đáy thúng (2676:19157).
+// [x, y, rộng, cao, độ mờ đục, độ nhoè] — toạ độ trong ô ảnh (358×255 mobile, 373×299 tablet);
+// bỏ các đám mây nằm ngoài cả hai ô.
+const heroClouds = [
+  [-51, -26, 221, 111, 0.95, 15], [51, -38, 196, 102, 0.9, 15], [162, -17, 162, 85, 0.8, 15], [298, -47, 179, 98, 0.85, 15],
+  [-68, 60, 179, 94, 0.7, 15], [-43, 164, 153, 77, 0.55, 15], [239, 239, 179, 72, 0.6, 15],
+  [-85, 273, 298, 111, 0.95, 15], [128, 290, 324, 102, 0.95, 15],
+  [-65, 231, 196, 60, 0.96, 12], [114, 210, 221, 68, 0.96, 12], [241, 201, 153, 60, 0.96, 12], [24, 227, 179, 51, 0.96, 12],
+]
+
+// Mây desktop theo Figma Hero (3081:34660): Clouds (3081:34662) + Mây che đáy thúng (3081:34679).
+// [x, y, rộng, cao, độ mờ đục, độ nhoè] trên khung 1440×810 (gồm thanh điều hướng 82px).
+// Dải mây dày ở đáy che mép hero, chuyển mềm sang nền trắng của phần Trợ lý AI.
+const desktopClouds = [
+  [-120, -60, 520, 260, 0.95, 36], [120, -90, 460, 240, 0.9, 36], [380, -40, 380, 200, 0.8, 36], [700, -110, 420, 230, 0.85, 36],
+  [-160, 140, 420, 220, 0.7, 36], [-100, 386, 360, 180, 0.55, 36], [1060, -40, 460, 230, 0.9, 36], [1180, 170, 360, 200, 0.75, 36],
+  [-153, 542, 460, 140, 0.96, 28], [267, 492, 520, 160, 0.96, 28], [565, 472, 360, 140, 0.96, 28], [57, 532, 420, 120, 0.96, 28],
+  [-200, 640, 700, 260, 0.95, 36], [300, 680, 760, 240, 0.95, 36], [900, 650, 700, 260, 0.95, 36], [1250, 590, 420, 240, 0.9, 36], [560, 560, 420, 170, 0.6, 36],
+]
+const NAV_HEIGHT = 82
+
+const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// Chữ trượt lên khi cuộn tới: mỗi tiêu đề kéo theo các phần tử anh em (nhãn, đoạn mô tả), lần lượt cách nhau 0,12s.
+function useRevealText(rootRef) {
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root || reducedMotion() || !('IntersectionObserver' in window)) return undefined
+    const targets = new Set()
+    root.querySelectorAll('h1, h2').forEach(heading => {
+      ;[...heading.parentElement.children].forEach((element, index) => {
+        if (element.matches('h1, h2, p, .about-eyebrow')) {
+          element.classList.add('reveal')
+          element.style.setProperty('--reveal-delay', `${index * 0.12}s`)
+          targets.add(element)
+        }
+      })
+    })
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return
+      entry.target.classList.add('is-revealed')
+      observer.unobserve(entry.target)
+    }), { threshold: 0.2 })
+    targets.forEach(element => observer.observe(element))
+    return () => observer.disconnect()
+  }, [rootRef])
+}
+
+// Nhãn quanh mascot gõ từng chữ như đang chat, khi khối Trợ lý AI lọt vào màn hình.
+function useTypedChips(stageRef) {
+  const [typed, setTyped] = useState(() => (reducedMotion() ? Infinity : 0))
+  useEffect(() => {
+    const stage = stageRef.current
+    if (!stage || typed === Infinity || !('IntersectionObserver' in window)) { setTyped(Infinity); return undefined }
+    let timer
+    const total = Math.max(...assistantChips.map(label => label.length))
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      let count = 0
+      timer = setInterval(() => { count += 1; setTyped(count); if (count >= total) clearInterval(timer) }, 45)
+    }, { threshold: 0.4 })
+    observer.observe(stage)
+    return () => { observer.disconnect(); clearInterval(timer) }
+  }, [stageRef])
+  return typed
+}
+
+// Số liệu: giá trị là số (vd. "63") thì đếm từ 0 lên khi cuộn tới; giá trị là chữ ("Hàng chục triệu")
+// không có con số gốc để đếm nên trượt lên như mặt đồng hồ số. Vòng nguyệt quế nở ra cùng lúc.
+function useCountUp(ref, target, duration = 1600) {
+  const isNumber = /^\d+$/.test(target)
+  const [value, setValue] = useState(() => (isNumber && !reducedMotion() ? 0 : Number(target)))
+  useEffect(() => {
+    const element = ref.current
+    if (!isNumber || !element || reducedMotion() || !('IntersectionObserver' in window)) { setValue(Number(target)); return undefined }
+    let frame
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      const start = performance.now()
+      const tick = now => {
+        const progress = Math.min(1, (now - start) / duration)
+        setValue(Math.round(Number(target) * (1 - (1 - progress) ** 3)))
+        if (progress < 1) frame = requestAnimationFrame(tick)
+      }
+      frame = requestAnimationFrame(tick)
+    }, { threshold: 0.5 })
+    observer.observe(element)
+    return () => { observer.disconnect(); cancelAnimationFrame(frame) }
+  }, [ref, target, isNumber, duration])
+  return isNumber ? value : target
+}
+
+function StatItem({ value, label, index }) {
+  const ref = useRef(null)
+  const shown = useCountUp(ref, value)
   return (
-    <main className="about-page">
+    <div ref={ref} className="about-laurel-item" style={{ '--stat-delay': `${index * 0.15}s` }}>
+      <img src="/figma/about/laurel.png" alt="" loading="lazy" />
+      {/* Trình đọc màn hình đọc giá trị cuối, không đọc từng số đang chạy */}
+      <strong aria-label={value}><span aria-hidden="true">{shown}</span></strong>
+      <span>{label}</span>
+    </div>
+  )
+}
+
+export default function AboutPage({ onDownload, onDemo }) {
+  const pageRef = useRef(null)
+  const stageRef = useRef(null)
+  useRevealText(pageRef)
+  const typed = useTypedChips(stageRef)
+  const statsRef = useRef(null)
+  // Gắn is-counting khi lưới số liệu hiện để chạy hiệu ứng nở vòng nguyệt quế và trượt chữ.
+  useEffect(() => {
+    const grid = statsRef.current
+    if (!grid || reducedMotion() || !('IntersectionObserver' in window)) return undefined
+    grid.classList.add('is-armed')
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      grid.classList.add('is-counting')
+      observer.disconnect()
+    }, { threshold: 0.3 })
+    observer.observe(grid)
+    return () => observer.disconnect()
+  }, [])
+
+  // Trang dựng sau khi tải nên trình duyệt không tự cuộn tới #san-pham (link "Sản phẩm" ở footer).
+  useEffect(() => {
+    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
+  }, [])
+
+  return (
+    <main className="about-page" ref={pageRef}>
       <section className="about-hero" aria-label="Giới thiệu Viettel Money">
-        <img className="about-hero-cutout" src="/figma/about/hero-cutout.png" alt="" />
-        <img className="about-cloud about-cloud--1" src="/figma/about/cloud.svg" alt="" />
-        <img className="about-cloud about-cloud--2" src="/figma/about/cloud.svg" alt="" />
-        <div className="about-app-glass" aria-hidden="true">
-          <div className="about-app-badge">
-            <img src="/figma/1-VmHeroIconVm.png" alt="" />
+        <div className="about-hero-visual" aria-hidden="true">
+          <img className="about-hero-cutout" src="/figma/about/hero-cutout.png" alt="" />
+          <img className="about-cloud about-cloud--1" src="/figma/about/cloud.svg" alt="" />
+          <img className="about-cloud about-cloud--2" src="/figma/about/cloud.svg" alt="" />
+          <div className="about-hero-sky" aria-hidden="true">
+            {desktopClouds.map(([x, y, w, h, opacity, blur]) => (
+              <span key={`${x},${y}`} style={{ left: `${x / 14.4}%`, top: y - NAV_HEIGHT, width: `${w / 14.4}%`, height: h, opacity, filter: `blur(${blur}px)` }} />
+            ))}
+          </div>
+          <div className="about-hero-clouds">
+            {heroClouds.map(([x, y, w, h, opacity, blur]) => (
+              <span key={`${x},${y}`} style={{ left: x, top: y, width: w, height: h, opacity, filter: `blur(${blur}px)` }} />
+            ))}
+          </div>
+          <div className="about-app-glass">
+            <div className="about-app-badge">
+              <img src="/figma/1-VmHeroIconVm.png" alt="" />
+            </div>
           </div>
         </div>
         <div className="container about-hero-inner">
@@ -74,14 +218,16 @@ export default function AboutPage({ onDownload, onDemo }) {
             Hỏi đáp bằng ngôn ngữ tự nhiên, theo dõi giao dịch và nhận nhắc lịch thanh toán, ưu đãi – gọn trong một cuộc trò chuyện.
           </p>
         </div>
-        <div className="about-stage">
+        <div className="about-stage" ref={stageRef}>
           <img className="about-stage-glow" src="/figma/about/glow.svg" alt="" />
           <img className="about-stage-orb" src="/figma/about/orb.png" alt="" />
           <img className="about-stage-mascot" src="/figma/assistant.png" alt="Trợ lý ảo Viettel Money" />
           <img className="about-stage-sparkle" src="/figma/about/sparkle.svg" alt="" />
           {assistantChips.map((label, idx) => (
-            <span key={label} className={`about-chip about-chip--${idx + 1}`}>
-              {label}
+            // Chữ ẩn giữ sẵn bề rộng nhãn để khi gõ không bị nhảy khung.
+            <span key={label} className={`about-chip about-chip--${idx + 1}${typed < label.length ? ' is-typing' : ''}`} aria-label={label}>
+              <span className="about-chip-ghost" aria-hidden="true">{label}</span>
+              <span className="about-chip-typed" aria-hidden="true">{label.slice(0, typed)}</span>
             </span>
           ))}
         </div>
@@ -116,14 +262,8 @@ export default function AboutPage({ onDownload, onDemo }) {
           <span className="about-eyebrow">SỐ LIỆU TIÊU BIỂU</span>
           <h2>Viettel Money trong những con số</h2>
         </header>
-        <div className="about-laurel-grid">
-          {stats.map(([value, label]) => (
-            <div key={label} className="about-laurel-item">
-              <img src="/figma/about/laurel.png" alt="" loading="lazy" />
-              <strong>{value}</strong>
-              <span>{label}</span>
-            </div>
-          ))}
+        <div className="about-laurel-grid" ref={statsRef}>
+          {stats.map(([value, label], index) => <StatItem key={label} value={value} label={label} index={index} />)}
         </div>
       </section>
 
@@ -143,7 +283,7 @@ export default function AboutPage({ onDownload, onDemo }) {
         </div>
       </section>
 
-      <section className="about-products container">
+      <section className="about-products container" id="san-pham">
         <div className="about-products-copy">
           <img className="about-mist" src="/figma/about/mist.svg" alt="" />
           <span className="about-eyebrow">SẢN PHẨM</span>

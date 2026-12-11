@@ -81,8 +81,42 @@ dialog.bank-card-modal { width: min(494px,calc(100% - 32px)); border: 1px solid 
 .history-search { display: flex; align-items: center; gap: 12px; width: min(635px,100%); height: 56px; padding: 16px; border: 1px solid var(--color-border); border-radius: 10px; }
 .history-search input { min-width: 0; width: 100%; border: 0; outline: none; font: 500 18px/1.3 var(--font-body); }
 .history-search:focus-within { border-color: #111; }
-.history-filters { display: flex; gap: 20px; flex-wrap: wrap; }
-.history-filters select { max-width: 100%; appearance: none; border: 0; border-radius: 6px; background: #f3f4f5 url('/figma/profile/34024-imgVuesaxLinearArrowDown.svg') right 8px center no-repeat; padding: 7px 32px 7px 12px; font: 400 16px/24px var(--font-body); height: 38px; }
+.history-filters { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.history-filter { position: relative; }
+.history-filter-chip { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 7px 12px; border: 1px solid transparent; border-radius: 6px; background: #f3f4f5; color: #000; font: 400 16px/1.3 var(--font-body); white-space: nowrap; }
+.history-filter-chip.is-chosen { background: #feedf1; border-color: #f892a8; color: var(--color-primary); font-weight: 500; }
+.history-filter-popover { position: absolute; top: calc(100% + 13px); left: 0; z-index: 30; display: flex; flex-direction: column; gap: 25px; padding: 15px; border-radius: 12px; background: var(--color-surface); box-shadow: var(--shadow-panel); min-width: 350px; }
+.history-filter-popover h3 { margin: 0; font: 500 18px/1.3 var(--font-body); color: #000; }
+.filter-date-wrap { position: relative; }
+.filter-date-range { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.filter-date-box { display: flex; align-items: center; gap: 8px; width: 155px; height: 56px; padding: 0 12px 0 16px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); cursor: text; }
+.filter-date-box.is-focused { border-color: #f892a8; }
+.filter-date-box > div { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.3; color: var(--color-text-secondary); }
+.filter-date-box small { font-size: 12px; font-weight: 300; }
+.filter-date-box input { width: 100%; min-width: 0; border: 0; padding: 0; background: transparent; font: 500 16px/1.3 var(--font-body); color: var(--color-text-secondary); outline: none; }
+.filter-date-box input:focus { color: var(--color-text); }
+.filter-date-box input::placeholder { color: var(--color-text-secondary); opacity: 1; }
+.filter-calendar { position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 40; padding: 14px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); box-shadow: var(--shadow-panel); display: grid; gap: 10px; }
+.filter-calendar-head { display: flex; align-items: center; justify-content: space-between; font: 500 15px/1.3 var(--font-body); color: var(--color-text); }
+.filter-calendar-head button { width: 28px; height: 28px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); color: var(--color-text); font-size: 18px; line-height: 1; display: grid; place-items: center; }
+.filter-calendar-weekdays, .filter-calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.filter-calendar-weekdays span { font: 500 12px/1.3 var(--font-body); color: var(--color-text-secondary); padding-block: 4px; }
+.filter-calendar-day { height: 32px; border: 0; border-radius: 8px; background: transparent; font: 400 14px/1 var(--font-body); color: var(--color-text); display: grid; place-items: center; }
+.filter-calendar-day:hover { background: #feedf1; color: var(--color-primary); }
+.filter-calendar-day.is-outside { color: var(--color-disabled); }
+.filter-calendar-day.is-today { border: 1px solid #f892a8; font-weight: 600; }
+.filter-calendar-day.is-selected { background: var(--color-primary); color: var(--color-surface); font-weight: 600; }
+.filter-checkbox-list { display: flex; flex-direction: column; gap: 20px; padding-inline: 15px; }
+.filter-checkbox-row { position: relative; display: flex; align-items: center; gap: 10px; cursor: pointer; font: 400 16px/1.3 var(--font-body); color: #000; white-space: nowrap; }
+.filter-checkbox-row input { position: absolute; opacity: 0; width: 24px; height: 24px; margin: 0; cursor: pointer; }
+.filter-checkbox-box { width: 24px; height: 24px; border: 1.5px solid var(--color-border); border-radius: 7px; display: grid; place-items: center; flex-shrink: 0; background: var(--color-surface); }
+.filter-checkbox-row input:checked + .filter-checkbox-box { background: var(--color-primary); border-color: var(--color-primary); }
+.filter-checkbox-row input:focus-visible + .filter-checkbox-box { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.filter-divider { margin: 0; border: 0; border-top: 1px solid var(--color-border); width: 100%; }
+.filter-actions { display: flex; align-items: center; gap: 20px; }
+.filter-btn-clear, .filter-btn-apply { width: 150px; height: 40px; border-radius: 10px; font: 500 18px/1.3 var(--font-body); display: inline-flex; align-items: center; justify-content: center; }
+.filter-btn-clear { border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); }
+.filter-btn-apply { border: 0; background: var(--color-primary); color: var(--color-surface); }
 .transaction-grid { display: grid; grid-template-columns: repeat(2,minmax(0,460px)); gap: 20px; }
 .transaction-card { display: flex; flex-direction: column; justify-content: center; gap: 24px; min-height: 290px; padding: 24px; border: 1px solid var(--color-border); border-radius: 16px; box-shadow: 0 13px 8.2px #00000014; }
 .transaction-body { display: flex; align-items: stretch; gap: 12px; }

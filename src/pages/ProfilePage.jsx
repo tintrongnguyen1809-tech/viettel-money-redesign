@@ -134,16 +134,361 @@ const transactionInfo = {
   card: { service: 'Mua thẻ điện thoại', detail: 'Viettel · 500.000đ', amount: '100.000đ', state: 'Thành công', action: 'Xem mã thẻ', icon: 'card' },
   pending: { service: 'Nạp điện thoại', detail: 'Mệnh giá 100.000đ', amount: '100.000đ', state: 'Đang xử lý', action: 'Xem chi tiết giao dịch', icon: 'phone' },
 }
+const serviceOptions = ['Mua gói Data', 'Nạp điện thoại', 'Mua thẻ điện thoại']
+const statusOptions = [
+  { label: 'Hoàn thành', match: 'Thành công' },
+  { label: 'Đang xử lý', match: 'Đang xử lý' },
+  { label: 'Thất bại', match: 'Thất bại' },
+]
+const timeOptions = [
+  { label: '3 ngày trước', months: ['11'] },
+  { label: '7 ngày trước', months: ['11'] },
+  { label: '15 ngày trước', months: ['11'] },
+  { label: '30 ngày trước', months: ['11'] },
+  { label: '90 ngày trước', months: ['11', '10', '09'] },
+]
+
+function formatDateDMY(date) {
+  const day = String(date.getDate()).padStart(2, '0')
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  return `${day}/${month}/${date.getFullYear()}`
+}
+
+function parseDateDMY(value) {
+  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value.trim())
+  if (!match) return null
+  const day = Number(match[1])
+  const month = Number(match[2])
+  const year = Number(match[3])
+  const parsed = new Date(year, month - 1, day)
+  if (parsed.getFullYear() !== year || parsed.getMonth() !== month - 1 || parsed.getDate() !== day) return null
+  return parsed
+}
+
+function getMonthCells(year, month) {
+  const firstDay = new Date(year, month, 1)
+  const startOffset = (firstDay.getDay() + 6) % 7
+  const totalDays = new Date(year, month + 1, 0).getDate()
+  const totalCells = Math.ceil((startOffset + totalDays) / 7) * 7
+  return Array.from({ length: totalCells }, (_, idx) => {
+    const date = new Date(year, month, idx - startOffset + 1)
+    return { date, currentMonth: date.getMonth() === month }
+  })
+}
+
+function MonthCalendar({ selectedDate, today, onSelect }) {
+  const initial = selectedDate || today
+  const [viewYear, setViewYear] = useState(initial.getFullYear())
+  const [viewMonth, setViewMonth] = useState(initial.getMonth())
+
+  useEffect(() => {
+    if (!selectedDate) return
+    setViewYear(selectedDate.getFullYear())
+    setViewMonth(selectedDate.getMonth())
+  }, [selectedDate])
+
+  function shiftMonth(delta) {
+    const next = new Date(viewYear, viewMonth + delta, 1)
+    setViewYear(next.getFullYear())
+    setViewMonth(next.getMonth())
+  }
+
+  const cells = getMonthCells(viewYear, viewMonth)
+  const selectedKey = selectedDate ? formatDateDMY(selectedDate) : ''
+  const todayKey = formatDateDMY(today)
+
+  return (
+    <div className="filter-calendar" role="region" aria-label="Chọn ngày trong tháng">
+      <div className="filter-calendar-head">
+        <button type="button" aria-label="Tháng trước" onClick={() => shiftMonth(-1)}>‹</button>
+        <strong>Tháng {viewMonth + 1}, {viewYear}</strong>
+        <button type="button" aria-label="Tháng sau" onClick={() => shiftMonth(1)}>›</button>
+      </div>
+      <div className="filter-calendar-weekdays">
+        {['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(d => <span key={d}>{d}</span>)}
+      </div>
+      <div className="filter-calendar-grid">
+        {cells.map(({ date, currentMonth }) => {
+          const key = formatDateDMY(date)
+          const isSelected = key === selectedKey
+          const isToday = key === todayKey
+          return (
+            <button
+              key={key}
+              type="button"
+              className={`filter-calendar-day ${currentMonth ? '' : 'is-outside'} ${isToday ? 'is-today' : ''} ${isSelected ? 'is-selected' : ''}`}
+              onClick={() => onSelect(date)}
+            >
+              {date.getDate()}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+function FilterCheckbox({ checked, label, onToggle }) {
+  return (
+    <label className="filter-checkbox-row">
+      <input type="checkbox" checked={checked} onChange={onToggle} />
+      <span className="filter-checkbox-box" aria-hidden="true">
+        {checked && (
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+            <path d="M1.5 5L5.2 8.5L12.5 1.5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        )}
+      </span>
+      <span>{label}</span>
+    </label>
+  )
+}
+
 function History({ onSaved }) {
   const [query, setQuery] = useState('')
-  const [filters, setFilters] = useState(['', '', ''])
+  const [openFilter, setOpenFilter] = useState(null)
+  const [applied, setApplied] = useState({ service: [], status: [], time: [] })
+  const [draft, setDraft] = useState({ service: [], status: [], time: [] })
+  const [today, setToday] = useState(() => new Date())
+  const [fromEdited, setFromEdited] = useState(false)
+  const [dateDraft, setDateDraft] = useState(() => ({ from: formatDateDMY(new Date()), to: '' }))
+  const [appliedDate, setAppliedDate] = useState({ from: '', fromActive: false, to: '' })
+  const [activeDateField, setActiveDateField] = useState(null)
   const [page, setPage] = useState(1)
   const [detail, setDetail] = useState(null)
-  const rows = transactionRows.filter(r => r.id.toLowerCase().includes(query.toLowerCase()) && (!filters[0] || transactionInfo[r.kind].service === filters[0]) && (!filters[1] || transactionInfo[r.kind].state === filters[1]) && (!filters[2] || r.month === filters[2]))
+  const filterBarRef = useRef(null)
+  const dateWrapRef = useRef(null)
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const now = new Date()
+      setToday(now)
+      setDateDraft(prev => (fromEdited ? prev : { ...prev, from: formatDateDMY(now) }))
+    }, 30000)
+    return () => clearInterval(timer)
+  }, [fromEdited])
+
+  useEffect(() => {
+    if (!openFilter) return
+    const onPointerDown = event => {
+      if (filterBarRef.current && !filterBarRef.current.contains(event.target)) {
+        setOpenFilter(null)
+        setActiveDateField(null)
+        return
+      }
+      if (activeDateField && dateWrapRef.current && !dateWrapRef.current.contains(event.target)) {
+        setActiveDateField(null)
+      }
+    }
+    const onKeyDown = event => {
+      if (event.key === 'Escape') {
+        if (activeDateField) setActiveDateField(null)
+        else setOpenFilter(null)
+      }
+    }
+    document.addEventListener('mousedown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [openFilter, activeDateField])
+
+  function togglePopover(key) {
+    if (openFilter === key) {
+      setOpenFilter(null)
+      setActiveDateField(null)
+      return
+    }
+    setDraft(prev => ({ ...prev, [key]: applied[key] }))
+    if (key === 'time') {
+      const now = new Date()
+      setToday(now)
+      setDateDraft({
+        from: appliedDate.fromActive ? appliedDate.from : formatDateDMY(now),
+        to: appliedDate.to,
+      })
+      setFromEdited(appliedDate.fromActive)
+      setActiveDateField(null)
+    }
+    setOpenFilter(key)
+  }
+
+  function toggleDraftItem(key, value) {
+    setDraft(prev => {
+      const list = prev[key]
+      const next = list.includes(value) ? list.filter(item => item !== value) : [...list, value]
+      return { ...prev, [key]: next }
+    })
+  }
+
+  function clearFilter(key) {
+    setDraft(prev => ({ ...prev, [key]: [] }))
+    setApplied(prev => ({ ...prev, [key]: [] }))
+    if (key === 'time') {
+      const now = new Date()
+      setToday(now)
+      setFromEdited(false)
+      setDateDraft({ from: formatDateDMY(now), to: '' })
+      setAppliedDate({ from: '', fromActive: false, to: '' })
+      setActiveDateField(null)
+    }
+    setPage(1)
+    setOpenFilter(null)
+  }
+
+  function applyFilter(key) {
+    setApplied(prev => ({ ...prev, [key]: draft[key] }))
+    if (key === 'time') {
+      setAppliedDate({
+        from: dateDraft.from,
+        fromActive: fromEdited,
+        to: dateDraft.to,
+      })
+      setActiveDateField(null)
+    }
+    setPage(1)
+    setOpenFilter(null)
+  }
+
+  const allowedMonths = applied.time.length
+    ? new Set(applied.time.flatMap(label => timeOptions.find(opt => opt.label === label)?.months || []))
+    : null
+  const fromDateBound = appliedDate.fromActive ? parseDateDMY(appliedDate.from) : null
+  const toDateBound = appliedDate.to ? parseDateDMY(appliedDate.to) : null
+
+  const rows = transactionRows.filter(r => {
+    const info = transactionInfo[r.kind]
+    const matchQuery = r.id.toLowerCase().includes(query.toLowerCase())
+    const matchService = !applied.service.length || applied.service.includes(info.service)
+    const matchStatus = !applied.status.length || applied.status.some(label => statusOptions.find(opt => opt.label === label)?.match === info.state)
+    const matchTime = !allowedMonths || allowedMonths.has(r.month)
+    const rowDate = new Date(2026, Number(r.month) - 1, 7)
+    const matchFrom = !fromDateBound || rowDate >= fromDateBound
+    const matchTo = !toDateBound || rowDate <= toDateBound
+    return matchQuery && matchService && matchStatus && matchTime && matchFrom && matchTo
+  })
   const pages = Math.max(1, Math.ceil(rows.length / 8))
+
   return <div className="history-content">
     <div className="history-search"><img src={asset('34024-imgVuesaxLinearSearchNormal')} alt="" /><input aria-label="Nhập mã giao dịch" placeholder="Nhập mã giao dịch" value={query} onChange={e => { setQuery(e.target.value); setPage(1) }} /></div>
-    <div className="history-filters">{[['Dịch vụ', 'Mua gói Data', 'Nạp điện thoại', 'Mua thẻ điện thoại'], ['Trạng thái', 'Thành công', 'Thất bại', 'Đang xử lý'], ['Thời gian', '11', '10', '09']].map(([label, ...options], i) => <select key={label} aria-label={label} value={filters[i]} onChange={e => { setFilters(filters.map((v, j) => j === i ? e.target.value : v)); setPage(1) }}><option value="">{label}</option>{options.map(v => <option key={v} value={v}>{i === 2 ? `Tháng ${v}/2026` : v}</option>)}</select>)}</div>
+    <div className="history-filters" ref={filterBarRef}>
+      {[
+        { key: 'service', label: 'Dịch vụ', title: 'Lọc Dịch Vụ' },
+        { key: 'status', label: 'Trạng thái', title: 'Lọc Trạng Thái' },
+        { key: 'time', label: 'Thời gian', title: 'Lọc Thời Gian' },
+      ].map(({ key, label, title }) => {
+        const chosen = key === 'time'
+          ? applied.time.length > 0 || appliedDate.fromActive || Boolean(appliedDate.to)
+          : applied[key].length > 0
+        const expanded = openFilter === key
+        return (
+          <div className="history-filter" key={key}>
+            <button
+              type="button"
+              className={`history-filter-chip ${chosen ? 'is-chosen' : ''}`}
+              aria-expanded={expanded}
+              onClick={() => togglePopover(key)}
+            >
+              <span>{label}</span>
+              <img
+                src={chosen ? '/figma/profile/filter-arrow-down-active.svg' : '/figma/profile/filter-arrow-down.svg'}
+                alt=""
+                width="24"
+                height="24"
+              />
+            </button>
+            {expanded && (
+              <div className="history-filter-popover" role="dialog" aria-label={title}>
+                <h3>{title}</h3>
+                {key === 'time' && (
+                  <div className="filter-date-wrap" ref={dateWrapRef}>
+                    <div className="filter-date-range">
+                      <label className={`filter-date-box ${activeDateField === 'from' ? 'is-focused' : ''}`}>
+                        <div>
+                          <small>Từ ngày</small>
+                          <input
+                            type="text"
+                            aria-label="Từ ngày"
+                            placeholder="dd/mm/yyyy"
+                            value={dateDraft.from}
+                            onFocus={() => setActiveDateField('from')}
+                            onClick={() => setActiveDateField('from')}
+                            onChange={e => {
+                              setFromEdited(true)
+                              setDateDraft(prev => ({ ...prev, from: e.target.value }))
+                            }}
+                          />
+                        </div>
+                        <img src="/figma/profile/filter-arrow-down-muted.svg" alt="" width="24" height="24" />
+                      </label>
+                      <label className={`filter-date-box ${activeDateField === 'to' ? 'is-focused' : ''}`}>
+                        <div>
+                          <small>Đến ngày</small>
+                          <input
+                            type="text"
+                            aria-label="Đến ngày"
+                            placeholder="Hôm nay"
+                            value={dateDraft.to}
+                            onFocus={() => setActiveDateField('to')}
+                            onClick={() => setActiveDateField('to')}
+                            onChange={e => setDateDraft(prev => ({ ...prev, to: e.target.value }))}
+                          />
+                        </div>
+                        <img src="/figma/profile/filter-arrow-down-muted.svg" alt="" width="24" height="24" />
+                      </label>
+                    </div>
+                    {activeDateField && (
+                      <MonthCalendar
+                        selectedDate={parseDateDMY(dateDraft[activeDateField])}
+                        today={today}
+                        onSelect={picked => {
+                          const formatted = formatDateDMY(picked)
+                          if (activeDateField === 'from') setFromEdited(true)
+                          setDateDraft(prev => ({ ...prev, [activeDateField]: formatted }))
+                          setActiveDateField(null)
+                        }}
+                      />
+                    )}
+                  </div>
+                )}
+                <div className="filter-checkbox-list">
+                  {key === 'service' && serviceOptions.map(item => (
+                    <FilterCheckbox
+                      key={item}
+                      checked={draft.service.includes(item)}
+                      label={item}
+                      onToggle={() => toggleDraftItem('service', item)}
+                    />
+                  ))}
+                  {key === 'status' && statusOptions.map(item => (
+                    <FilterCheckbox
+                      key={item.label}
+                      checked={draft.status.includes(item.label)}
+                      label={item.label}
+                      onToggle={() => toggleDraftItem('status', item.label)}
+                    />
+                  ))}
+                  {key === 'time' && timeOptions.map(item => (
+                    <FilterCheckbox
+                      key={item.label}
+                      checked={draft.time.includes(item.label)}
+                      label={item.label}
+                      onToggle={() => toggleDraftItem('time', item.label)}
+                    />
+                  ))}
+                </div>
+                <hr className="filter-divider" />
+                <div className="filter-actions">
+                  <button type="button" className="filter-btn-clear" onClick={() => clearFilter(key)}>Xóa</button>
+                  <button type="button" className="filter-btn-apply" onClick={() => applyFilter(key)}>Áp dụng</button>
+                </div>
+              </div>
+            )}
+          </div>
+        )
+      })}
+    </div>
     <div className="transaction-grid">{rows.slice((page - 1) * 8, page * 8).map(row => { const info = transactionInfo[row.kind]; return <article className={`transaction-card transaction-${row.kind}`} key={row.id}>
       <div className="transaction-body"><div className="transaction-icon"><img src={info.icon === 'data' ? '/figma/profile/34024-imgImage12.png' : asset(`34024-${info.icon === 'card' ? 'imgArtwork1' : 'imgArtwork'}`)} alt="" /></div>
         <dl><div><dt>Thuê bao nhận</dt><dd>097**** 321 - Vợ</dd></div><div><dt>Số tiền</dt><dd>{info.amount}</dd></div><div className="transaction-date"><dt>Ngày giao dịch</dt><dd>14:30 · 07/{row.month}/2026</dd></div><div><dt>{info.service}</dt><dd>{info.detail}</dd></div><div><dt>Trạng thái</dt><dd className="transaction-state">{info.state}</dd></div><div><dt>Mã giao dịch</dt><dd><button className="copy-transaction" aria-label={`Sao chép ${row.id}`} onClick={async () => { try { await navigator.clipboard.writeText(row.id); onSaved('Đã sao chép mã giao dịch.') } catch { onSaved(`Mã giao dịch: ${row.id}`) } }}><img src={asset('34024-imgVuesaxLinearCopy')} alt="" /><span>{row.id}</span></button></dd></div></dl>
@@ -157,8 +502,8 @@ function History({ onSaved }) {
 
 export default function ProfilePage({ onLogout }) {
   const [tab, setTab] = useState(currentTab)
-  const [email, setEmail] = useState('example123@gmail.com')
-  const [savedEmail, setSavedEmail] = useState('example123@gmail.com')
+  const [email, setEmail] = useState('')
+  const [savedEmail, setSavedEmail] = useState('')
   const [contacts, setContacts] = useState([{ id: 1, phone: '090-123-4567', name: 'Vợ' }])
   const [cards, setCards] = useState([{ id: 1, last4: '4738', name: 'NGUYEN VAN TIN' }, { id: 2, last4: '5613', name: 'NGUYEN VAN TIN' }])
   const [selected, setSelected] = useState(1)
@@ -173,7 +518,7 @@ export default function ProfilePage({ onLogout }) {
     <nav className="profile-breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span>›</span><span>{sections[index][1]}</span></nav>
     <div className="profile-layout"><aside className="profile-sidebar"><h2>Xin chào, Tín</h2><nav aria-label="Tài khoản">{sections.map(([id, title, icon]) => <a href={`/ho-so#${id}`} key={id} aria-current={tab === id ? 'page' : undefined}><img src={asset(`33845-imgVuesaxLinear${icon}`)} alt="" />{title}</a>)}<hr /><button onClick={onLogout}><img src={asset('33845-imgVuesaxLinearLogout')} alt="" />Đăng xuất</button></nav></aside>
       <section className="profile-workspace" aria-labelledby="profile-heading"><h1 id="profile-heading">{titles[index]}</h1>
-        {tab === 'thong-tin' && <form className="profile-form" onSubmit={e => { e.preventDefault(); if (email === savedEmail) setNotice('Thông tin đã được lưu.'); else setModal('email') }}><Input label="Tên" value="Nguyễn Văn Tín" disabled /><Input label="Số điện thoại" value="0901234567" disabled /><Input label="Email" type="email" required value={email} onChange={e => { setEmail(e.target.value); setNotice('') }} /><Button type="submit">Lưu thay đổi</Button></form>}
+        {tab === 'thong-tin' && <form className="profile-form" onSubmit={e => { e.preventDefault(); if (email === savedEmail) setNotice('Thông tin đã được lưu.'); else setModal('email') }}><Input label="Tên" value="Nguyễn Văn Tín" disabled /><Input label="Số điện thoại" value="0901234567" disabled /><Input label="Email" type="email" placeholder="example123@gmail.com" required value={email} onChange={e => { setEmail(e.target.value); setNotice('') }} /><Button type="submit">Lưu thay đổi</Button></form>}
         {tab === 'thanh-toan' && <PaymentMethods {...{ cards, setCards, selected, setSelected }} onSaved={setNotice} />}
         {tab === 'lich-su' && <History onSaved={setNotice} />}
         {tab === 'danh-ba' && <Contacts {...{ contacts, setContacts }} onSaved={setNotice} />}

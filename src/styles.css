@@ -66,6 +66,7 @@ h3 { font-size: 24px; }
   color: var(--color-text);
   font-weight: 400;
 }
+.field input::placeholder { color: var(--color-disabled); }
 .field input:focus { border-color: var(--color-primary); outline: 1px solid var(--color-primary); }
 .quick-purchase .field input:focus { outline: none; border-color: var(--color-border); caret-color: var(--color-text); }
 .quick-purchase .field input[aria-invalid=true] { border-color: var(--color-primary); }

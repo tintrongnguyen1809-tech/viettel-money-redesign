@@ -8,53 +8,149 @@ const greetings = [
 
 function reply(message) {
   const topic = message.toLocaleLowerCase('vi')
-  if (/data|gói|nạp/.test(topic)) return 'Ở mục Thanh toán tiện ích nhanh, chọn Điện thoại → Nạp data. Nhập 10 chữ số rồi nhấn Enter để xem các gói mẫu.'
-  if (/tải|app|ứng dụng|qr/.test(topic)) return 'Bạn có thể quét mã ở mục Quét QR tải app để mở trang tải ứng dụng.'
-  return 'Mình là trợ lý demo. Bạn muốn tìm hiểu cách nạp data hay tải ứng dụng Viettel Money?'
+  if (/giúp|làm được gì|tính năng|chức năng|hỗ trợ gì/.test(topic)) {
+    return 'Bạn có thể nạp điện thoại, mua data hoàn tiền, thanh toán hóa đơn, chuyển và nhận tiền miễn phí, đổi voucher bằng điểm Viettel ++.'
+  }
+  if (/data|gói|nạp/.test(topic)) {
+    return 'Ở mục Thanh toán tiện ích nhanh, chọn Điện thoại → Nạp data. Nhập 10 chữ số rồi nhấn Enter để xem các gói mẫu.'
+  }
+  if (/tải|app|ứng dụng|qr/.test(topic)) {
+    return 'Bạn có thể nhấn nút "Tải Viettel Money" trên thanh điều hướng để mở mã QR tải ứng dụng.'
+  }
+  if (/thanh toán|hóa đơn|điện|nước/.test(topic)) {
+    return 'Viettel Money hỗ trợ thanh toán hóa đơn điện, nước, internet, truyền hình và nhiều dịch vụ thiết yếu khác.'
+  }
+  return 'Cảm ơn bạn đã nhắn tin! Bạn có thể hỏi về nạp điện thoại, mua data, thanh toán hóa đơn hoặc tải ứng dụng Viettel Money.'
 }
 
-export default function FloatingSupport({ hideQr = false }) {
-  const [qr, setQr] = useState(() => (typeof window !== 'undefined' ? window.innerWidth > 768 : true))
+function formatTime(date) {
+  return date.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', hour12: false })
+}
+
+export default function FloatingSupport() {
   const [chat, setChat] = useState(false)
   const [draft, setDraft] = useState('')
+  const [typing, setTyping] = useState(false)
+  const [openedAt, setOpenedAt] = useState(() => formatTime(new Date()))
   const [messages, setMessages] = useState(() => greetings.map(text => ({ text, user: false })))
   const log = useRef(null)
   const launcher = useRef(null)
+  const replyTimer = useRef(null)
+
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight
-  }, [messages, chat])
+  }, [messages, chat, typing])
+
+  useEffect(() => () => {
+    if (replyTimer.current) clearTimeout(replyTimer.current)
+  }, [])
+
+  function openChat() {
+    setOpenedAt(formatTime(new Date()))
+    setChat(true)
+  }
+
   function closeChat() {
     setChat(false)
     requestAnimationFrame(() => launcher.current?.focus())
   }
+
   function send(event) {
     event.preventDefault()
     const text = draft.trim()
-    if (!text) return
-    setMessages(previous => [...previous, { text, user: true }, { text: reply(text), user: false }])
+    if (!text || typing) return
+    setMessages(previous => [...previous, { text, user: true }])
     setDraft('')
+    setTyping(true)
+    replyTimer.current = setTimeout(() => {
+      setMessages(previous => [...previous, { text: reply(text), user: false }])
+      setTyping(false)
+    }, 550)
   }
-  return <aside className="floating-support" aria-label="Tiện ích Viettel Money">
-    {chat ? <section className="chat-window" aria-label="Hỗ trợ trực tuyến" onKeyDown={e => { if (e.key === 'Escape') closeChat() }}>
-      <header><img src="/figma/assistant.png" alt="" /><strong>Hỗ trợ trực tuyến</strong><button onClick={closeChat} aria-label="Thu gọn chat">⌄</button></header>
-      <div ref={log} className="chat-log" role="log">{messages.map(({ text, user }, index) =>
-        <div key={index} className={user ? 'chat-line from-user' : 'chat-line'}>
-          {!user && <img src="/figma/assistant.png" alt="" />}<p>{text}</p>
-        </div>)}</div>
-      <form onSubmit={send}><input autoFocus aria-label="Tin nhắn" placeholder="Nhập tin nhắn" value={draft} onChange={e => setDraft(e.target.value)} />
-        <button disabled={!draft.trim()} aria-label="Gửi tin nhắn"><img src="/figma/chat-send.svg" alt="" /></button></form>
-    </section> : <>
-      {!hideQr && (qr ? <section className="qr-panel">
-        <button className="qr-close" aria-label="Thu gọn mã QR" onClick={() => setQr(false)}>×</button>
-        <strong>QUÉT MÃ TẢI APP NGAY</strong><h2>Trải nghiệm ứng dụng Viettel Money</h2>
-        <p>Quét mã để tải ứng dụng, lưu danh bạ và nhận ưu đãi hấp dẫn.</p>
-        <img src="/figma/11-QrViettelmoneyVn.svg" alt="Mã QR tải ứng dụng Viettel Money" />
-        <small>Mở camera của bạn để quét mã</small>
-      </section> : <button className="qr-chip" onClick={() => setQr(true)}><img src="/figma/qr-small.svg" alt="" />Quét QR tải app</button>)}
-      <button ref={launcher} className={`chat-launcher ${hideQr ? 'chat-launcher--with-prompt' : ''}`} aria-label="Mở chat hỗ trợ" onClick={() => setChat(true)}>
-        {hideQr && <span className="chat-prompt-bubble"><span>Bạn cần trợ giúp? Để<br />mình hỗ trợ ngay nhé!</span><img className="chat-prompt-tail" src="/figma/chat-tail.svg" alt="" /></span>}
-        <img className="chat-mascot" src="/figma/assistant.png" alt="" />
-      </button>
-    </>}
-  </aside>
+
+  return (
+    <aside className="floating-support" aria-label="Tiện ích Viettel Money">
+      {chat ? (
+        <section
+          className="chat-window"
+          aria-label="Hỗ trợ trực tuyến"
+          onKeyDown={e => { if (e.key === 'Escape') closeChat() }}
+        >
+          <header>
+            <strong>Hỗ trợ trực tuyến</strong>
+            <button type="button" onClick={closeChat} aria-label="Thu gọn trợ lý">
+              <img src="/figma/chat-chevron-down.svg" alt="" width="24" height="24" />
+            </button>
+          </header>
+          <div ref={log} className="chat-log" role="log">
+            <p className="chat-timestamp">{openedAt}</p>
+            {messages.map(({ text, user }, index) => (
+              <div key={index} className={user ? 'chat-line from-user' : 'chat-line'}>
+                <p>{text}</p>
+                {!user && (
+                  <span className="chat-avatar" aria-hidden="true">
+                    <img src="/figma/assistant.png" alt="" />
+                  </span>
+                )}
+              </div>
+            ))}
+            {typing && (
+              <div className="chat-line" aria-label="Trợ lý đang nhập">
+                <div className="chat-typing-bubble">
+                  <img src="/figma/chat-typing-dots.svg" alt="" width="36" height="8" />
+                </div>
+                <span className="chat-avatar" aria-hidden="true">
+                  <img src="/figma/assistant.png" alt="" />
+                </span>
+              </div>
+            )}
+          </div>
+          <form className="chat-form" onSubmit={send}>
+            <button
+              type="button"
+              className="chat-icon-btn"
+              aria-label="Đính kèm hình ảnh"
+              title="Tính năng đính kèm ảnh (demo)"
+            >
+              <img src="/figma/chat-image.svg" alt="" width="24" height="24" />
+            </button>
+            <input
+              autoFocus
+              aria-label="Tin nhắn"
+              placeholder="Nhập tin nhắn"
+              value={draft}
+              onChange={e => setDraft(e.target.value)}
+            />
+            <button
+              type="submit"
+              className="chat-icon-btn"
+              disabled={!draft.trim() || typing}
+              aria-label="Gửi tin nhắn"
+            >
+              <img
+                src={typing ? '/figma/chat-send-muted.svg' : '/figma/chat-send-active.svg'}
+                alt=""
+                width="24"
+                height="24"
+              />
+            </button>
+          </form>
+        </section>
+      ) : (
+        <button
+          ref={launcher}
+          type="button"
+          className="chat-launcher chat-launcher--with-prompt"
+          aria-label="Mở chat hỗ trợ"
+          onClick={openChat}
+        >
+          <span className="chat-prompt-bubble">
+            <span>Bạn cần trợ giúp? Để<br />mình hỗ trợ ngay nhé!</span>
+            <img className="chat-prompt-tail" src="/figma/chat-tail.svg" alt="" width="12" height="16" />
+          </span>
+          <img className="chat-mascot" src="/figma/assistant.png" alt="" width="64" height="64" />
+        </button>
+      )}
+    </aside>
+  )
 }

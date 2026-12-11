@@ -552,6 +552,7 @@ export default function HomePage() {
     return () => window.removeEventListener('popstate', sync)
   }, [])
   const cleanPath = paymentPath.replace(/\/$/, '')
+  const isHomePage = cleanPath === '' || cleanPath === '/index.html'
   const loginPage = cleanPath === '/dang-nhap'
   const registerPage = cleanPath === '/dang-ky'
   const loginSuccess = cleanPath === '/dang-nhap-thanh-cong'
@@ -568,6 +569,7 @@ export default function HomePage() {
   const faqPage = cleanPath === '/cau-hoi-thuong-gap'
   const aboutPage = cleanPath === '/gioi-thieu'
   const payment = paymentPath.startsWith('/thanh-toan')
+  const paymentStatusPage = cleanPath === '/thanh-toan/thanh-cong' || cleanPath === '/thanh-toan/dang-xu-ly'
   const profilePage = window.location.pathname.startsWith('/ho-so')
   const dialog = useRef(null)
   const [dialogType, setDialogType] = useState('download')
@@ -598,8 +600,8 @@ export default function HomePage() {
         <Security />
       </main>}
       <Footer onDownload={onDownload} initiallyExpanded={!payment && !loginPage && !registerPage && !loginSuccess} />
-      {!loginPage && !registerPage && !loginSuccess && <>{!payment && <FloatingSupport hideQr={telecomPage || promotionPage || newsPage || faqPage || aboutPage} />}
-      <a className="back-to-top icon-button" href="#top" aria-label="Về đầu trang"><img src={asset('13-SimpleLineIconsArrowUp.svg')} alt="" /></a></>}
+      {(isHomePage || paymentStatusPage) && <FloatingSupport />}
+      {!loginPage && !registerPage && !loginSuccess && <a className="back-to-top icon-button" href="#top" aria-label="Về đầu trang"><img src={asset('13-SimpleLineIconsArrowUp.svg')} alt="" /></a>}
       <dialog ref={logoutDialog} className="logout-dialog" aria-labelledby="logout-title" aria-describedby="logout-message">
         <h2 id="logout-title">Thông báo !</h2>
         <button className="guide-close" type="button" aria-label="Đóng" onClick={() => logoutDialog.current.close()}>×</button>

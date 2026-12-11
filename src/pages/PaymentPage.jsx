@@ -89,22 +89,70 @@ export default function PaymentPage({ path }) {
         ['Mã giao dịch', id],
         ['Nội dung', reference],
       ]
-  if (path === '/thanh-toan/dang-xu-ly') return <main className="pay-success pay-processing">
-    <img src={art('processing.svg')} alt="" width="180" />
-    <h1>Giao dịch đang xử lý</h1>
-    <p>Giao dịch của bạn đang được xử lý. Vui lòng chờ kết quả trong 3 - 5 phút.</p>
-    <Summary title="Chi tiết giao dịch" rows={summaryRows} />
-    <section className="pay-box processing-support"><h3>Liên hệ hỗ trợ</h3><a href="/#ho-tro">Câu hỏi thường gặp</a><b>Tổng đài: 1800 9000</b><small>Email: viettelmoney@viettel.com.vn</small></section>
-    <div className="processing-actions"><Button href="/" variant="outline">Về trang chủ</Button><Button onClick={() => setChecked(true)}>Kiểm tra trạng thái</Button></div>
-    {checked && <small role="status">Giao dịch demo đang được xử lý.</small>}
+  if (path === '/thanh-toan/dang-xu-ly') return <main className="pay-success-page">
+    <div className="pay-web-banner">
+      <div className="pay-web-banner-inner">
+        <img width="54" height="54" src={art('imgQrGcViettelmoneyVn.svg')} alt="QR tải ứng dụng" />
+        <div>
+          <p className="pay-web-banner-title">Trải nghiệm ứng dụng <strong>Viettel Money</strong></p>
+          <p className="pay-web-banner-desc">Quét mã để tải ứng dụng, lưu danh bạ và nhận ưu đãi hấp dẫn.</p>
+        </div>
+      </div>
+    </div>
+    <section className="pay-success pay-success-result pay-processing">
+      <div className="pay-status-head">
+        <img className="pay-receipt" src={art('processing.svg')} alt="" width="240" height="160" />
+        <h1>Giao dịch đang xử lý</h1>
+        <p>Giao dịch của bạn đang được xử lý. Vui lòng chờ kết quả trong 3 - 5 phút.</p>
+      </div>
+      <Summary title="Chi tiết giao dịch" rows={summaryRows} />
+      <section className="pay-support-card">
+        <h3>Liên hệ hỗ trợ</h3>
+        <a href="/#ho-tro">Câu hỏi thường gặp</a>
+        <b>Tổng đài: 1800 9000</b>
+        <small>Email: viettelmoney@viettel.com.vn</small>
+      </section>
+      <div className="processing-actions">
+        <Button href="/" variant="outline">Về trang chủ</Button>
+        <Button onClick={() => setChecked(true)}>Kiểm tra trạng thái</Button>
+      </div>
+      {checked && <small role="status">Giao dịch demo đang được xử lý.</small>}
+    </section>
   </main>
-  if (path === '/thanh-toan/thanh-cong') return <main className="pay-success">
-    <div className="pay-banner"><img src={art('imgMinhHangDngDanhBVauDai.svg')} alt="" /><div><h2>Trải nghiệm ứng dụng Viettel Money</h2><p>Quét mã để tải ứng dụng, lưu danh bạ và nhận ưu đãi hấp dẫn.</p><img width="72" src={art('imgQrGcViettelmoneyVn.svg')} alt="QR tải ứng dụng" /></div></div>
-    <img className="pay-receipt" src={art('imgEditableVectorArtwork.svg')} alt="" /><h1>Giao dịch thành công</h1>
-    <Summary title="Chi tiết giao dịch" rows={summaryRows} />
-    <div className="pay-receipt-note"><a href="#tai-hoa-don" onClick={e => e.preventDefault()}>↓ Tải ảnh lịch sử giao dịch về máy</a><small>(Hình lịch sử giao dịch đã tự động tải về máy)</small></div>
-    <section className="pay-box processing-support"><h3>Liên hệ hỗ trợ</h3><a href="/#ho-tro">Câu hỏi thường gặp</a><b>Tổng đài: 1800 9000</b><small>Email: viettelmoney@viettel.com.vn</small></section>
-    <div className="processing-actions"><Button href="/ho-so#lich-su" variant="outline">Xem lịch sử giao dịch</Button><Button href="/">Về trang chủ</Button></div>
+  if (path === '/thanh-toan/thanh-cong') return <main className="pay-success-page">
+    <div className="pay-web-banner">
+      <div className="pay-web-banner-inner">
+        <img width="54" height="54" src={art('imgQrGcViettelmoneyVn.svg')} alt="QR tải ứng dụng" />
+        <div>
+          <p className="pay-web-banner-title">Trải nghiệm ứng dụng <strong>Viettel Money</strong></p>
+          <p className="pay-web-banner-desc">Quét mã để tải ứng dụng, lưu danh bạ và nhận ưu đãi hấp dẫn.</p>
+        </div>
+      </div>
+    </div>
+    <section className="pay-success pay-success-result">
+      <div className="pay-status-head">
+        <img className="pay-receipt" src={art('imgEditableVectorArtwork.svg')} alt="" width="240" height="160" />
+        <h1>Giao dịch thành công</h1>
+      </div>
+      <Summary title="Chi tiết giao dịch" rows={summaryRows} />
+      <div className="pay-receipt-note">
+        <a href="#tai-hoa-don" onClick={e => e.preventDefault()}>
+          <img src={art('download-red.svg')} alt="" width="24" height="24" />
+          <span>Tải ảnh lịch sử giao dịch về máy</span>
+        </a>
+        <small>(Hình lịch sử giao dịch đã tự động tải về máy)</small>
+      </div>
+      <section className="pay-support-card">
+        <h3>Liên hệ hỗ trợ</h3>
+        <a href="/#ho-tro">Câu hỏi thường gặp</a>
+        <b>Tổng đài: 1800 9000</b>
+        <small>Email: viettelmoney@viettel.com.vn</small>
+      </section>
+      <div className="processing-actions">
+        <Button href="/ho-so#lich-su" variant="outline">Xem lịch sử giao dịch</Button>
+        <Button href="/">Về trang chủ</Button>
+      </div>
+    </section>
   </main>
   return <main className={`pay-page ${qrLoading ? 'is-loading' : ''}`}>
     {qrLoading && (

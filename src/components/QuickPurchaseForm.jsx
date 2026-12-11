@@ -2,6 +2,7 @@ import { useState } from 'react'
 import PackageDetail from './PackageDetail.jsx'
 import Button from './Button.jsx'
 import Input from './Input.jsx'
+import { demoPhoneNumber, isDemoSignedIn } from '../demoSession.js'
 
 const packages = [
   ['7N_TMDT', '35GB', 7, '70.000đ', '2.700đ'],
@@ -33,12 +34,14 @@ function formatPhoneNumber(raw) {
 export default function QuickPurchaseForm({ service, onDemo }) {
   const isData = service === 'Nạp data'
   const isCard = service === 'Mua Thẻ ĐT'
-  const [phone, setPhone] = useState('')
+  const signedIn = isDemoSignedIn()
+  const initialPhone = signedIn ? formatPhoneNumber(demoPhoneNumber) : ''
+  const [phone, setPhone] = useState(initialPhone)
   const [phoneFocused, setPhoneFocused] = useState(false)
   const [error, setError] = useState(false)
-  const [confirmed, setConfirmed] = useState(false)
+  const [confirmed, setConfirmed] = useState(signedIn && isData)
   const [carrier, setCarrier] = useState('')
-  const [choice, setChoice] = useState('')
+  const [choice, setChoice] = useState(signedIn && isData ? packages[0][0] : '')
   const [group, setGroup] = useState('Gói đề xuất')
   const phoneDigits = phone.replace(/\D/g, '')
   const valid = /^\d{10}$/.test(phoneDigits)
@@ -51,7 +54,8 @@ export default function QuickPurchaseForm({ service, onDemo }) {
   }
 
   return <><form className="quick-purchase" onSubmit={event => { event.preventDefault(); if (!ready) return; if (isData) setDetail(packages.find(([name]) => name === choice)); else onDemo() }}>
-    {isCard ? <Choices variant="carrier" label="Chọn nhà mạng" options={['Viettel', 'MobiFone', 'Vinaphone']} selected={carrier} onSelect={setCarrier} /> : <>
+    {isCard && <Choices variant="carrier" label="Chọn nhà mạng" options={['Viettel', 'MobiFone', 'Vinaphone']} selected={carrier} onSelect={setCarrier} />}
+    {!isCard && <>
       <div className="field quick-phone-group">
         <span>{isData ? 'Điền SĐT để mua gói (*)' : 'Điền thông tin'}</span>
         <label className={`quick-floating-field ${phoneFocused || phone ? 'is-floating' : ''} ${error ? 'has-error' : ''}`}>

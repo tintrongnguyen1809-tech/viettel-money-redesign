@@ -3,6 +3,7 @@ import Button from '../components/Button.jsx'
 import PackageDetail from '../components/PackageDetail.jsx'
 import './telecom.css'
 import useMediaQuery, { MOBILE_QUERY } from '../useMediaQuery.js'
+import { demoPhoneNumber, getDemoEmail, isDemoSignedIn } from '../demoSession.js'
 
 const sidebarItems = [
   { id: 'data', label: 'Data 4G/5G', breadcrumb: 'Mua data' },
@@ -316,13 +317,14 @@ function PlanCarouselSection({ section, onSelectPlan }) {
 
 export default function TelecomServicePage({ search, onDemo }) {
   const [activeTab, setActiveTab] = useState(() => getTabFromSearch(search))
-  const [phone, setPhone] = useState('')
+  const signedIn = isDemoSignedIn()
+  const [phone, setPhone] = useState(() => signedIn ? formatPhoneNumber(demoPhoneNumber) : '')
   const [phoneFocused, setPhoneFocused] = useState(false)
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(() => signedIn ? getDemoEmail() : '')
   const [customerCode, setCustomerCode] = useState('')
   const [phoneError, setPhoneError] = useState(false)
   const [loadingPlans, setLoadingPlans] = useState(false)
-  const [confirmed, setConfirmed] = useState(false)
+  const [confirmed, setConfirmed] = useState(() => signedIn && getTabFromSearch(search) === 'data')
   const [carrierIndex, setCarrierIndex] = useState(0)
   const [carrierMenuOpen, setCarrierMenuOpen] = useState(false)
   const [appliedFilters, setAppliedFilters] = useState(emptyFilters)
@@ -335,6 +337,14 @@ export default function TelecomServicePage({ search, onDemo }) {
   useEffect(() => {
     setActiveTab(getTabFromSearch(search))
   }, [search])
+
+  useEffect(() => {
+    if (signedIn && (activeTab === 'data' || activeTab === 'topup')) {
+      setPhone(formatPhoneNumber(demoPhoneNumber))
+      setPhoneError(false)
+      if (activeTab === 'data') setConfirmed(true)
+    }
+  }, [activeTab, signedIn])
 
   useEffect(() => {
     if (!openFilter) return

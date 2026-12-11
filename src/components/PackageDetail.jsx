@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from './Button.jsx'
 import './packageDetail.css'
+import { getDemoEmail, isDemoSignedIn } from '../demoSession.js'
 
 export default function PackageDetail({ plan, phone, carrier = 'VIETTEL', onClose, onPurchase }) {
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(() => isDemoSignedIn() ? getDemoEmail() : '')
   const [loading, setLoading] = useState(false)
   const ref = useRef(null)
   const [recipient, setRecipient] = useState(phone)

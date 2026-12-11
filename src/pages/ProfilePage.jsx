@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from '../components/Button.jsx'
+import { getDemoEmail, saveDemoEmail } from '../demoSession.js'
 import Input from '../components/Input.jsx'
 import { isDemoSignedIn } from '../demoSession.js'
 import './profile.css'
@@ -502,8 +503,8 @@ function History({ onSaved }) {
 
 export default function ProfilePage({ onLogout }) {
   const [tab, setTab] = useState(currentTab)
-  const [email, setEmail] = useState('')
-  const [savedEmail, setSavedEmail] = useState('')
+  const [email, setEmail] = useState(getDemoEmail)
+  const [savedEmail, setSavedEmail] = useState(getDemoEmail)
   const [contacts, setContacts] = useState([{ id: 1, phone: '090-123-4567', name: 'Vợ' }])
   const [cards, setCards] = useState([{ id: 1, last4: '4738', name: 'NGUYEN VAN TIN' }, { id: 2, last4: '5613', name: 'NGUYEN VAN TIN' }])
   const [selected, setSelected] = useState(1)
@@ -526,7 +527,7 @@ export default function ProfilePage({ onLogout }) {
         {notice && <p className="profile-notice" role="status">{notice}</p>}
       </section>
     </div>
-    {modal === 'email' && <Modal title="Xác thực địa chỉ email" onClose={() => setModal(null)}><p>Mô phỏng gửi liên kết xác thực đến địa chỉ email:</p><strong className="verification-email">{email}</strong><p>Vui lòng xác thực để hoàn tất cập nhật thông tin Viettel Money.</p><Button variant="outline" onClick={() => setNotice('Đã mô phỏng gửi lại email xác thực.')}>Gửi lại email xác thực</Button><p>Bạn nhập sai thông tin? <button className="text-action" onClick={() => setModal(null)}>Thay đổi thông tin</button></p><div className="email-caution"><strong><img src={asset('34118-imgVuesaxLinearWarning2')} alt="" />Lưu ý quan trọng!</strong><p>Bản demo không gửi email thật. Bấm bên dưới để mô phỏng mở liên kết xác thực.</p></div><button className="text-action" onClick={() => { setSavedEmail(email); setModal('success') }}>Mô phỏng xác thực thành công</button>{notice && <small role="status">{notice}</small>}</Modal>}
+    {modal === 'email' && <Modal title="Xác thực địa chỉ email" onClose={() => setModal(null)}><p>Mô phỏng gửi liên kết xác thực đến địa chỉ email:</p><strong className="verification-email">{email}</strong><p>Vui lòng xác thực để hoàn tất cập nhật thông tin Viettel Money.</p><Button variant="outline" onClick={() => setNotice('Đã mô phỏng gửi lại email xác thực.')}>Gửi lại email xác thực</Button><p>Bạn nhập sai thông tin? <button className="text-action" onClick={() => setModal(null)}>Thay đổi thông tin</button></p><div className="email-caution"><strong><img src={asset('34118-imgVuesaxLinearWarning2')} alt="" />Lưu ý quan trọng!</strong><p>Bản demo không gửi email thật. Bấm bên dưới để mô phỏng mở liên kết xác thực.</p></div><button className="text-action" onClick={() => { saveDemoEmail(email); setSavedEmail(email); setModal('success') }}>Mô phỏng xác thực thành công</button>{notice && <small role="status">{notice}</small>}</Modal>}
     {modal === 'otp' && <VerifyChange onClose={() => setModal(null)} onVerified={() => { passwordDone.current?.(); setModal('success') }} />}
     {modal === 'success' && <Modal title="Xác thực thành công" onClose={() => setModal(null)}><span className="success-badge" aria-hidden="true">✓</span><p>Thông tin demo đã được cập nhật thành công.</p></Modal>}
   </main>

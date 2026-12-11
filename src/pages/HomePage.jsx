@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react'
 import Button from '../components/Button.jsx'
 import Input from '../components/Input.jsx'
 import QuickPurchaseForm from '../components/QuickPurchaseForm.jsx'
-import QuickPayCoachMark from '../components/QuickPayCoachMark.jsx'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import FloatingSupport from '../components/FloatingSupport.jsx'
@@ -191,12 +190,10 @@ function QuickServices({ onDownload, onDemo }) {
   const [phoneService, setPhoneService] = useState(phoneServices[0])
   const [phone, setPhone] = useState('')
   const canPreview = /^0\d{9}$/.test(phone)
-  const categoriesRef = useRef(null)
 
   return (
     <section className="container quick-services" id="dich-vu">
-      <QuickPayCoachMark targetRef={categoriesRef} />
-      <div className="service-categories" ref={categoriesRef}>
+      <div className="service-categories">
         <h2>Thanh toán tiện ích nhanh</h2>
         <div className="service-list">
           {services.map((item, index) => (
